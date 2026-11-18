@@ -33,3 +33,4 @@ A second, unpaired TV holds the pairing code `PAREAR23`, valid for 30 days after
 | `npm run typecheck` | Type checks the app |
 | `npm test` | Runs the `node:test` specs |
 | `npm run supabase:reset` | Rebuilds the local database from migrations and seed |
+| `npm run supabase:types` | Regenerates `shared/types/database.ts` from the local database |

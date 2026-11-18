@@ -13,7 +13,8 @@
     "test": "node --test \"test/**/*.test.ts\"",
     "supabase:start": "supabase start",
     "supabase:stop": "supabase stop",
-    "supabase:reset": "supabase db reset"
+    "supabase:reset": "supabase db reset",
+    "supabase:types": "supabase gen types --lang typescript --schema public > shared/types/database.ts"
   },
   "dependencies": {
     "@nuxt/ui": "^4.12.2",
