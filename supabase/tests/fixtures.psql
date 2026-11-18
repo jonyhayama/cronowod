@@ -1,0 +1,155 @@
+create extension if not exists pgtap with schema extensions;
+
+create schema tests;
+
+grant usage on schema tests to anon, authenticated, service_role;
+
+create table tests.fixtures (
+  name text primary key,
+  id uuid not null,
+  is_anonymous boolean
+);
+
+grant select on tests.fixtures to anon, authenticated, service_role;
+
+create function tests.remember(name text, id uuid, is_anonymous boolean default null) returns uuid
+language sql
+as $$
+  insert into tests.fixtures (name, id, is_anonymous)
+  values (remember.name, remember.id, remember.is_anonymous)
+  returning id
+$$;
+
+create function tests.id_of(name text) returns uuid
+language sql stable
+as $$
+  select id from tests.fixtures where fixtures.name = id_of.name
+$$;
+
+create function tests.create_user(name text, is_anonymous boolean default false) returns uuid
+language sql
+as $$
+  with created as (
+    insert into auth.users (id, aud, role, email, is_anonymous)
+    values (
+      gen_random_uuid(),
+      'authenticated',
+      'authenticated',
+      case when create_user.is_anonymous then null else replace(create_user.name, ' ', '-') || '@tests.local' end,
+      create_user.is_anonymous
+    )
+    returning id
+  )
+  select tests.remember(create_user.name, id, create_user.is_anonymous) from created
+$$;
+
+create function tests.create_gym(name text) returns uuid
+language sql
+as $$
+  with gym as (insert into public.gyms (name) values (create_gym.name) returning id)
+  select tests.remember(create_gym.name, id) from gym
+$$;
+
+create function tests.add_member(gym text, member text, role public.member_role) returns uuid
+language sql
+as $$
+  with member as (
+    insert into public.members (gym_id, user_id, role, display_name)
+    values (tests.id_of(add_member.gym), tests.id_of(add_member.member), add_member.role, add_member.member)
+    returning id
+  )
+  select id from member
+$$;
+
+create function tests.pair_screen(gym text, device text, name text) returns uuid
+language sql
+as $$
+  with screen as (
+    insert into public.screens (gym_id, device_user_id, name)
+    values (tests.id_of(pair_screen.gym), tests.id_of(pair_screen.device), pair_screen.name)
+    returning id
+  )
+  select tests.remember(pair_screen.name, id) from screen
+$$;
+
+create function tests.create_workout(gym text, title text) returns uuid
+language sql
+as $$
+  with workout as (
+    insert into public.workouts (gym_id, title, timer)
+    values (tests.id_of(create_workout.gym), create_workout.title, '{"type": "amrap", "durationSeconds": 600}')
+    returning id
+  )
+  select tests.remember(create_workout.title, id) from workout
+$$;
+
+create function tests.authenticate_as(name text) returns void
+language plpgsql
+as $$
+declare
+  identity tests.fixtures;
+begin
+  select * into strict identity from tests.fixtures where fixtures.name = authenticate_as.name;
+  perform set_config('role', 'authenticated', true);
+  perform set_config(
+    'request.jwt.claims',
+    json_build_object('sub', identity.id, 'role', 'authenticated', 'is_anonymous', identity.is_anonymous)::text,
+    true
+  );
+end;
+$$;
+
+create function tests.sign_out() returns void
+language plpgsql
+as $$
+begin
+  perform set_config('role', 'anon', true);
+  perform set_config('request.jwt.claims', '{"role": "anon"}', true);
+end;
+$$;
+
+create function tests.authenticate_as_service_role() returns void
+language plpgsql
+as $$
+begin
+  perform set_config('role', 'service_role', true);
+  perform set_config('request.jwt.claims', '{"role": "service_role"}', true);
+end;
+$$;
+
+create function tests.clear_authentication() returns void
+language plpgsql
+as $$
+begin
+  perform set_config('role', 'postgres', true);
+  perform set_config('request.jwt.claims', '', true);
+end;
+$$;
+
+do $$
+begin
+  perform tests.create_user('admin');
+  perform tests.create_user('coach');
+  perform tests.create_user('other gym admin');
+  perform tests.create_user('outsider');
+  perform tests.create_user('tv', is_anonymous => true);
+  perform tests.create_user('unpaired tv', is_anonymous => true);
+  perform tests.create_user('other gym tv', is_anonymous => true);
+
+  perform tests.create_gym('Box');
+  perform tests.create_gym('Other Box');
+
+  perform tests.add_member('Box', 'admin', 'admin');
+  perform tests.add_member('Box', 'coach', 'coach');
+  perform tests.add_member('Other Box', 'other gym admin', 'admin');
+
+  perform tests.pair_screen('Box', 'tv', 'Box TV');
+  perform tests.pair_screen('Other Box', 'other gym tv', 'Other Box TV');
+
+  perform tests.create_workout('Box', 'Box Workout');
+  perform tests.create_workout('Other Box', 'Other Box Workout');
+
+  insert into public.pairing_codes (code, device_user_id, expires_at)
+  values ('ABCD2345', tests.id_of('unpaired tv'), now() + interval '10 minutes');
+end;
+$$;
