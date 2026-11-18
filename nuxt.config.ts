@@ -12,6 +12,13 @@ export default defineNuxtConfig({
 
   css: ['~/assets/css/main.css'],
 
+  runtimeConfig: {
+    public: {
+      supabaseUrl: '',
+      supabasePublishableKey: ''
+    }
+  },
+
   devServer: {
     port: 3100
   },

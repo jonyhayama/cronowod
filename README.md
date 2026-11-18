@@ -8,11 +8,12 @@ Requires Node 24 and Docker.
 
 ```bash
 npm install
+cp .env.example .env
 npm run supabase:start
 npm run dev
 ```
 
-The app runs at `http://localhost:3100`. Stop the local Supabase stack with `npm run supabase:stop`.
+`.env.example` holds the local stack's URL and publishable key, which are the same on every machine. The app runs at `http://localhost:3100`. Stop the local Supabase stack with `npm run supabase:stop`.
 
 ### Local logins (local only)
 

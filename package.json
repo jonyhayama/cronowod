@@ -19,6 +19,7 @@
   },
   "dependencies": {
     "@nuxt/ui": "^4.12.2",
+    "@supabase/supabase-js": "^2.119.0",
     "@vueuse/core": "^14.4.0",
     "nuxt": "^4.5.2",
     "tailwindcss": "^4.3.5"
