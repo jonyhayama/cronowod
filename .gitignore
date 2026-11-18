@@ -22,3 +22,6 @@ logs
 .env
 .env.*
 !.env.example
+
+# Plans, handoffs and decisions (repo is public)
+.docs/temp
