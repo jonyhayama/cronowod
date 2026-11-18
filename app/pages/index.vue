@@ -15,6 +15,7 @@ const credentials = reactive<Credentials>({ email: '', password: '' })
 const captchaToken = ref<string | null>(null)
 const captcha = useTemplateRef('captcha')
 
+const route = useRoute()
 const { signIn, mustChangePassword } = useAuth()
 const toast = useToast()
 
@@ -27,7 +28,7 @@ const submit = async (event: FormSubmitEvent<Credentials>) => {
   if (!captchaToken.value) return
   try {
     await signIn(event.data.email.trim(), event.data.password, captchaToken.value)
-    await navigateTo(signedInPathOf(mustChangePassword.value))
+    await navigateTo(signedInRouteOf(mustChangePassword.value, route.query[REDIRECT_QUERY]))
   } catch (error) {
     toast.add({ title: errorMessageOf(error), color: 'error' })
     captcha.value?.reset()

@@ -10,9 +10,9 @@ export default defineNuxtRouteMiddleware(async (to) => {
   if (access === 'public') return
 
   const { user, mustChangePassword, signOut } = useAuth()
-  if (access === 'guest') return user.value ? navigateTo(signedInPathOf(mustChangePassword.value)) : undefined
-  if (!user.value) return navigateTo(LOGIN_PATH)
-  if (mustChangePassword.value && to.path !== PASSWORD_PATH) return navigateTo(PASSWORD_PATH)
+  if (access === 'guest') return user.value ? navigateTo(signedInRouteOf(mustChangePassword.value, to.query[REDIRECT_QUERY])) : undefined
+  if (!user.value) return navigateTo(loginRouteFor(to.fullPath))
+  if (mustChangePassword.value && to.path !== PASSWORD_PATH) return navigateTo(signedInRouteOf(true, to.fullPath))
   if (access === 'account') return
 
   const membership = await useMembership().refresh(user.value.id)
