@@ -28,6 +28,20 @@ const display = computed<TimerDisplay>((previous) => {
   const current = timerDisplayOf(timer.value, state.value, nowMs.value)
   return previous && sameTimerDisplay(previous, current) ? previous : current
 })
+
+const { unlock: unlockAudio, beep } = useBeeper()
+
+watch(display, (current, previous) => {
+  const cue = timerCueOf(previous, current)
+  if (cue) beep(cue)
+})
+
+const started = ref(false)
+
+const startTv = () => {
+  started.value = true
+  Promise.allSettled([unlockAudio()])
+}
 </script>
 
 <template>
@@ -40,6 +54,10 @@ const display = computed<TimerDisplay>((previous) => {
       :timer="timer"
       :display="display"
       :beside-workout="!!workoutText"
+    />
+    <TimerStartOverlay
+      v-if="!started"
+      @start="startTv"
     />
     <component
       :is="DevControls"
