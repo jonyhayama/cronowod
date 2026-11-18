@@ -12,6 +12,10 @@ export default defineNuxtConfig({
 
   css: ['~/assets/css/main.css'],
 
+  devServer: {
+    port: 3100
+  },
+
   compatibilityDate: '2026-11-18',
 
   eslint: {

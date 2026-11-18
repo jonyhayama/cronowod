@@ -12,7 +12,7 @@ npm run supabase:start
 npm run dev
 ```
 
-The app runs at `http://localhost:3000`. Stop the local Supabase stack with `npm run supabase:stop`.
+The app runs at `http://localhost:3100`. Stop the local Supabase stack with `npm run supabase:stop`.
 
 ### Local logins (local only)
 
