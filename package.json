@@ -15,7 +15,7 @@
     "supabase:stop": "supabase stop",
     "supabase:reset": "supabase db reset",
     "supabase:test": "supabase test db",
-    "supabase:test:functions": "node --test \"test/supabase/**/*.test.ts\"",
+    "supabase:test:functions": "node --test --test-concurrency=1 \"test/supabase/**/*.test.ts\"",
     "supabase:types": "supabase gen types --lang typescript --schema public > shared/types/database.ts"
   },
   "dependencies": {

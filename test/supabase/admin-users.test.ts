@@ -4,10 +4,12 @@ import {
   type Account,
   accessTokenOf,
   addMember,
+  anonymousSessionOf,
   callAdminUsers,
   createAccount,
   createGym,
   deleteTestData,
+  deleteUsers,
   failureOf,
   serviceClient,
   signIn,
@@ -28,6 +30,8 @@ let adminToken: string
 let coachToken: string
 let otherGymAdminToken: string
 let outsiderToken: string
+let tvUserId: string
+let tvToken: string
 
 before(async () => {
   gymId = await createGym(service, 'Box')
@@ -46,9 +50,15 @@ before(async () => {
   coachToken = await accessTokenOf(coach)
   otherGymAdminToken = await accessTokenOf(otherGymAdmin)
   outsiderToken = await accessTokenOf(outsider)
+  const tvSession = await anonymousSessionOf()
+  tvUserId = tvSession.user.id
+  tvToken = tvSession.access_token
 })
 
-after(() => deleteTestData(service, [gymId, otherGymId]))
+after(async () => {
+  await deleteUsers(service, [tvUserId])
+  await deleteTestData(service, [gymId, otherGymId])
+})
 
 const addCoachToGym = async (label: string) => {
   const account = await createAccount(service, label)
@@ -75,6 +85,10 @@ test('rejects a request that carries no signed-in user', async () => {
 test('rejects a token that is not a valid JWT', async () => {
   const response = await callAdminUsers('not-a-jwt', { action: 'list_members', gym_id: gymId })
   assert.equal(response.status, 401)
+})
+
+test('rejects an anonymous user, such as a TV', async () => {
+  assert.deepEqual(failureOf(await callAdminUsers(tvToken, { action: 'list_members', gym_id: gymId })), { status: 403, code: 'anonymous_caller' })
 })
 
 test('rejects an unknown action', async () => {

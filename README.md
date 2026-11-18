@@ -19,6 +19,8 @@ npm run dev
 
 Nobody can sign up: an admin adds coaches on `/admin/coaches`, and the `admin-users` Edge Function creates the account with a temporary password that the coach changes on first sign-in. `npm run supabase:start` serves the function locally.
 
+Sign-ups are switched on in `supabase/config.toml` only because TVs sign in anonymously. The `before_user_created` hook (`private.allow_only_anonymous_sign_ups`) rejects every other sign-up, while accounts created through the admin API never reach it.
+
 ### Local logins (local only)
 
 `supabase/seed.sql` loads a gym, an admin, a coach, a paired TV and sample workouts into the local database. These accounts exist only there: `supabase db push` skips the seed unless it gets `--include-seed`, so never pass that flag.

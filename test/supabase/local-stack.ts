@@ -65,6 +65,21 @@ export const accessTokenOf = async (account: Account) => {
   return session.access_token
 }
 
+export const signInAnonymously = async () => {
+  const client = publicClient()
+  const { data, error } = await client.auth.signInAnonymously()
+  return { client, session: data.session, error }
+}
+
+export const anonymousSessionOf = async () => {
+  const { session, error } = await signInAnonymously()
+  if (error || !session) throw error ?? new Error('could not sign in anonymously')
+  return session
+}
+
+export const deleteUsers = (service: SupabaseClient, userIds: string[]) =>
+  Promise.all(userIds.map(userId => service.auth.admin.deleteUser(userId)))
+
 export const callAdminUsers = async (accessToken: string | null, body: unknown): Promise<FunctionResponse> => {
   const response = await fetch(ADMIN_USERS_URL, {
     method: 'POST',
@@ -80,10 +95,14 @@ export const callAdminUsers = async (accessToken: string | null, body: unknown):
 
 export const failureOf = ({ status, body }: FunctionResponse) => ({ status, code: body.code })
 
-export const deleteTestData = async (service: SupabaseClient, gymIds: string[]) => {
-  await service.from('gyms').delete().in('id', gymIds)
+export const deleteTestAccounts = async (service: SupabaseClient) => {
   const { data, error } = await service.auth.admin.listUsers({ perPage: 1000 })
   if (error) throw error
   const testUsers = data.users.filter(user => user.email?.endsWith(`@${TEST_EMAIL_DOMAIN}`))
-  await Promise.all(testUsers.map(user => service.auth.admin.deleteUser(user.id)))
+  await deleteUsers(service, testUsers.map(user => user.id))
+}
+
+export const deleteTestData = async (service: SupabaseClient, gymIds: string[]) => {
+  await service.from('gyms').delete().in('id', gymIds)
+  await deleteTestAccounts(service)
 }
