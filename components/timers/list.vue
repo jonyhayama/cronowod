@@ -1,3 +1,0 @@
-<template>
-  <timers-stopwatch />
-</template>
