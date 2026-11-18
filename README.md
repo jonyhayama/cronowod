@@ -15,6 +15,10 @@ npm run dev
 
 `.env.example` holds the local stack's URL and publishable key, which are the same on every machine. The app runs at `http://localhost:3100`. Stop the local Supabase stack with `npm run supabase:stop`.
 
+### Coach accounts
+
+Nobody can sign up: an admin creates coach accounts through the `admin-users` Edge Function, which hands back a temporary password that the coach changes on first sign-in. `npm run supabase:start` serves the function locally.
+
 ### Local logins (local only)
 
 `supabase/seed.sql` loads a gym, an admin, a coach, a paired TV and sample workouts into the local database. These accounts exist only there: `supabase db push` skips the seed unless it gets `--include-seed`, so never pass that flag.
@@ -35,4 +39,5 @@ A second, unpaired TV holds the pairing code `PAREAR23`, valid for 30 days after
 | `npm test` | Runs the `node:test` specs |
 | `npm run supabase:reset` | Rebuilds the local database from migrations and seed |
 | `npm run supabase:test` | Runs the pgTAP database tests in `supabase/tests` |
+| `npm run supabase:test:functions` | Calls the locally served Edge Functions as each kind of user (needs `npm run supabase:start`) |
 | `npm run supabase:types` | Regenerates `shared/types/database.ts` from the local database |
