@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useFullscreen, useWakeLock } from '@vueuse/core'
+
 definePageMeta({
   colorMode: 'dark'
 })
@@ -36,11 +38,14 @@ watch(display, (current, previous) => {
   if (cue) beep(cue)
 })
 
+const { request: requestWakeLock } = useWakeLock()
+const { enter: enterFullscreen } = useFullscreen()
+
 const started = ref(false)
 
 const startTv = () => {
   started.value = true
-  Promise.allSettled([unlockAudio()])
+  Promise.allSettled([unlockAudio(), requestWakeLock('screen'), enterFullscreen()])
 }
 </script>
 
