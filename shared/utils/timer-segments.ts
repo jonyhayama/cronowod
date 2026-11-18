@@ -1,4 +1,4 @@
-import type { CountdownTimer, TimerConfig } from './timer-config.ts'
+import type { AmrapTimer, CountdownTimer, ForTimeTimer, TimerConfig } from './timer-config.ts'
 
 export type TimerSegmentPhase = 'work' | 'rest'
 
@@ -20,10 +20,14 @@ const segmentOf = (phase: TimerSegmentPhase, round: number | null, seconds: numb
   counting
 })
 
-const countdownSegmentsOf = (timer: CountdownTimer) => [segmentOf('work', null, timer.durationSeconds, 'down')]
+const forTimeSegmentsOf = (timer: ForTimeTimer) => [segmentOf('work', null, timer.capSeconds ?? Infinity, 'up')]
+
+const durationSegmentsOf = (timer: AmrapTimer | CountdownTimer) => [segmentOf('work', null, timer.durationSeconds, 'down')]
 
 export const timerSegmentsOf = (timer: TimerConfig): TimerSegment[] => {
   switch (timer.type) {
-    case 'countdown': return countdownSegmentsOf(timer)
+    case 'for_time': return forTimeSegmentsOf(timer)
+    case 'amrap':
+    case 'countdown': return durationSegmentsOf(timer)
   }
 }
