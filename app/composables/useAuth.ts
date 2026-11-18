@@ -4,7 +4,7 @@ export const useAuth = () => {
   const { clear: clearMembership } = useMembership()
   const { setOwnPassword } = useAdminUsers()
 
-  const user = computed(() => session.value?.user ?? null)
+  const user = computed(() => session.value && !session.value.user.is_anonymous ? session.value.user : null)
   const mustChangePassword = computed(() => user.value?.app_metadata.must_change_password === true)
 
   const signIn = async (email: string, password: string, captchaToken: string) => {

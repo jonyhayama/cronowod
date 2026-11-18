@@ -34,12 +34,12 @@ const FIELDS_ALLOWING_ZERO: DevField[] = ['capSeconds', 'restSeconds', 'leadInSe
 
 const TYPE_OPTIONS = Object.entries(TIMER_TYPE_LABELS) as [TimerType, string][]
 
-const timer = defineModel<TimerConfig>('timer', { required: true })
+const timer = defineModel<TimerConfig | null>('timer', { required: true })
 const state = defineModel<TimerState>('state', { required: true })
 const workoutText = defineModel<string>('workoutText', { required: true })
 
 const settings = reactive<DevSettings>({
-  type: timer.value.type,
+  type: timer.value?.type ?? 'emom',
   capSeconds: 10,
   durationSeconds: 8,
   rounds: 3,
@@ -49,7 +49,7 @@ const settings = reactive<DevSettings>({
   leadInSeconds: 3
 })
 
-const expanded = ref(true)
+const expanded = ref(false)
 
 const fields = computed<DevField[]>(() => [...FIELDS_BY_TYPE[settings.type], 'leadInSeconds'])
 
@@ -66,9 +66,10 @@ const timerOf = (devSettings: DevSettings): TimerConfig => {
 watch(() => timerOf(settings), (devTimer) => {
   timer.value = devTimer
   state.value = resetTimer()
-}, { immediate: true })
+})
 
 const start = () => {
+  timer.value = timerOf(settings)
   state.value = startTimer(Date.now(), settings.leadInSeconds * MS_PER_SECOND)
 }
 
@@ -102,6 +103,9 @@ const reset = () => {
       v-if="expanded"
       class="mt-2 flex flex-col gap-3"
     >
+      <p class="text-xs text-neutral-400">
+        Prévia só nesta TV: a próxima mudança da tela volta ao estado salvo.
+      </p>
       <div class="flex flex-wrap gap-1">
         <UButton
           v-for="[type, label] in TYPE_OPTIONS"
