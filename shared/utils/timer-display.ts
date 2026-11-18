@@ -68,6 +68,9 @@ const runDisplayOf = (segments: PlacedSegment[], elapsedMs: number, paused: bool
   return segment ? segmentDisplayOf(segments, segment, elapsedMs, paused) : finishedDisplayOf(segments, paused)
 }
 
+export const sameTimerDisplay = (first: TimerDisplay, second: TimerDisplay) =>
+  (Object.keys(first) as (keyof TimerDisplay)[]).every(field => first[field] === second[field])
+
 export const timerDisplayOf = (timer: TimerConfig, state: TimerState, nowMs: number): TimerDisplay => {
   const segments = placedSegmentsOf(timerSegmentsOf(timer))
   const elapsedMs = timerElapsedMsOf(state, nowMs)
