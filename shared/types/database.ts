@@ -121,6 +121,9 @@ isOneToOne: false
                            },
 "server_now":
 { Args: Record<PropertyKey, never>; Returns: string
+                           },
+"user_id_by_email":
+{ Args: { "email": string }; Returns: string
                            }
           }
           Enums: {
