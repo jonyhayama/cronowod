@@ -14,6 +14,17 @@ npm run dev
 
 The app runs at `http://localhost:3000`. Stop the local Supabase stack with `npm run supabase:stop`.
 
+### Local logins (local only)
+
+`supabase/seed.sql` loads a gym, an admin, a coach, a paired TV and sample workouts into the local database. These accounts exist only there: `supabase db push` skips the seed unless it gets `--include-seed`, so never pass that flag.
+
+| Role | Email | Password |
+|---|---|---|
+| Admin | `admin@cronowod.test` | `admin-local-password` |
+| Coach | `coach@cronowod.test` | `coach-local-password` |
+
+A second, unpaired TV holds the pairing code `PAREAR23`, valid for 30 days after each `npm run supabase:reset`.
+
 ## Scripts
 
 | Script | What it does |
