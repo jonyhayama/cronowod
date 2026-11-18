@@ -15,6 +15,10 @@ test('tells a user who typed a wrong password that the email or password is wron
   assert.equal(errorMessageOf(new AppError('invalid_credentials')), 'E-mail ou senha incorretos.')
 })
 
+test('asks the user to try again when the CAPTCHA check fails', () => {
+  assert.equal(errorMessageOf(new AppError('captcha_failed')), 'Não conseguimos confirmar que você não é um robô. Tente de novo.')
+})
+
 test('states the minimum password length when a new password is too short', () => {
   assert.equal(errorMessageOf(new AppError('weak_password')), 'A senha precisa ter pelo menos 8 caracteres.')
 })

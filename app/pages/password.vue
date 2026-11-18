@@ -12,6 +12,8 @@ interface NewPassword {
 }
 
 const newPassword = reactive<NewPassword>({ password: '', confirmation: '' })
+const captchaToken = ref<string | null>(null)
+const captcha = useTemplateRef('captcha')
 
 const { mustChangePassword, changePassword, signOut } = useAuth()
 const toast = useToast()
@@ -24,12 +26,14 @@ const validate = (state: Partial<NewPassword>): FormError[] => [
 ]
 
 const submit = async (event: FormSubmitEvent<NewPassword>) => {
+  if (!captchaToken.value) return
   try {
-    await changePassword(event.data.password)
+    await changePassword(event.data.password, captchaToken.value)
     toast.add({ title: 'Senha alterada.', color: 'success' })
     await navigateTo(HOME_PATH)
   } catch (error) {
     toast.add({ title: errorMessageOf(error), color: 'error' })
+    captcha.value?.reset()
   }
 }
 
@@ -83,9 +87,14 @@ const leave = async () => {
           class="w-full"
         />
       </UFormField>
+      <TurnstileWidget
+        ref="captcha"
+        v-model="captchaToken"
+      />
       <UButton
         type="submit"
         label="Salvar senha"
+        :disabled="!captchaToken"
         block
       />
       <UButton

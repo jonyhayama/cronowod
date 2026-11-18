@@ -9,11 +9,16 @@ Requires Node 24 and Docker.
 ```bash
 npm install
 cp .env.example .env
+cp supabase/.env.example supabase/.env
 npm run supabase:start
 npm run dev
 ```
 
 `.env.example` holds the local stack's URL and publishable key, which are the same on every machine. The app runs at `http://localhost:3100`. Stop the local Supabase stack with `npm run supabase:stop`.
+
+### CAPTCHA
+
+Sign-ins and sign-ups go through Cloudflare Turnstile. Locally, both env files hold Cloudflare's published always-pass test keys: the site key in `.env` and the secret in `supabase/.env`, which the Supabase CLI reads for `config.toml`. Supabase Auth still checks every token with Cloudflare, so signing in locally needs an internet connection.
 
 ### Coach accounts
 

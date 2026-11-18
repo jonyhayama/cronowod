@@ -13,6 +13,8 @@ const SECRET_KEY = readLocalStackEnv().SECRET_KEY
 const ADMIN_USERS_URL = `${API_URL}/functions/v1/admin-users`
 const TEST_EMAIL_DOMAIN = 'admin-users.test'
 
+export const CAPTCHA_TOKEN = 'XXXX.DUMMY.TOKEN.XXXX'
+
 export type MemberRole = 'admin' | 'coach'
 
 export interface Account {
@@ -55,7 +57,7 @@ export const addMember = async (service: SupabaseClient, gymId: string, account:
 
 export const signIn = async (email: string, password: string) => {
   const client = publicClient()
-  const { data, error } = await client.auth.signInWithPassword({ email, password })
+  const { data, error } = await client.auth.signInWithPassword({ email, password, options: { captchaToken: CAPTCHA_TOKEN } })
   return { client, session: data.session, error }
 }
 
@@ -67,7 +69,7 @@ export const accessTokenOf = async (account: Account) => {
 
 export const signInAnonymously = async () => {
   const client = publicClient()
-  const { data, error } = await client.auth.signInAnonymously()
+  const { data, error } = await client.auth.signInAnonymously({ options: { captchaToken: CAPTCHA_TOKEN } })
   return { client, session: data.session, error }
 }
 

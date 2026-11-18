@@ -12,6 +12,8 @@ interface Credentials {
 }
 
 const credentials = reactive<Credentials>({ email: '', password: '' })
+const captchaToken = ref<string | null>(null)
+const captcha = useTemplateRef('captcha')
 
 const { signIn, mustChangePassword } = useAuth()
 const toast = useToast()
@@ -22,11 +24,13 @@ const validate = (state: Partial<Credentials>): FormError[] => [
 ]
 
 const submit = async (event: FormSubmitEvent<Credentials>) => {
+  if (!captchaToken.value) return
   try {
-    await signIn(event.data.email.trim(), event.data.password)
+    await signIn(event.data.email.trim(), event.data.password, captchaToken.value)
     await navigateTo(signedInPathOf(mustChangePassword.value))
   } catch (error) {
     toast.add({ title: errorMessageOf(error), color: 'error' })
+    captcha.value?.reset()
   }
 }
 </script>
@@ -71,9 +75,14 @@ const submit = async (event: FormSubmitEvent<Credentials>) => {
           class="w-full"
         />
       </UFormField>
+      <TurnstileWidget
+        ref="captcha"
+        v-model="captchaToken"
+      />
       <UButton
         type="submit"
         label="Entrar"
+        :disabled="!captchaToken"
         block
       />
     </UForm>

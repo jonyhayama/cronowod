@@ -52,6 +52,9 @@ jobs:
   functions:
     runs-on: ubuntu-latest
 
+    env:
+      SUPABASE_AUTH_CAPTCHA_SECRET: 1x0000000000000000000000000000000AA
+
     steps:
       - name: Checkout
         uses: actions/checkout@v7

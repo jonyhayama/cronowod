@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { after, test } from 'node:test'
 import {
+  CAPTCHA_TOKEN,
   createAccount,
   deleteTestAccounts,
   deleteUsers,
@@ -28,7 +29,7 @@ const userIdByEmail = async (email: string) => {
 
 test('a visitor cannot sign up with an email and a password', async () => {
   const email = uniqueEmail('visitor')
-  const { error } = await publicClient().auth.signUp({ email, password: 'visitor-password' })
+  const { error } = await publicClient().auth.signUp({ email, password: 'visitor-password', options: { captchaToken: CAPTCHA_TOKEN } })
 
   assert.deepEqual({ status: error?.status, message: error?.message }, { status: 403, message: 'Sign-ups are closed: an admin creates coach accounts' })
   assert.equal(await userIdByEmail(email), null)
@@ -36,7 +37,11 @@ test('a visitor cannot sign up with an email and a password', async () => {
 
 test('a visitor cannot sign up by claiming the must-change-password flag in their user data', async () => {
   const email = uniqueEmail('forger')
-  const { error } = await publicClient().auth.signUp({ email, password: 'forger-password', options: { data: { must_change_password: true } } })
+  const { error } = await publicClient().auth.signUp({
+    email,
+    password: 'forger-password',
+    options: { captchaToken: CAPTCHA_TOKEN, data: { must_change_password: true } }
+  })
 
   assert.equal(error?.status, 403)
   assert.equal(await userIdByEmail(email), null)
@@ -56,4 +61,15 @@ test('an account created through the admin API signs in with its password', asyn
 
   assert.equal(error, null)
   assert.equal(session?.user.id, account.id)
+})
+
+test('a TV cannot sign in anonymously without a CAPTCHA token', async () => {
+  const { error } = await publicClient().auth.signInAnonymously()
+  assert.deepEqual({ status: error?.status, code: error?.code }, { status: 400, code: 'captcha_failed' })
+})
+
+test('an account cannot sign in with its password without a CAPTCHA token', async () => {
+  const account = await createAccount(service, 'no-captcha-login')
+  const { error } = await publicClient().auth.signInWithPassword({ email: account.email, password: account.password })
+  assert.deepEqual({ status: error?.status, code: error?.code }, { status: 400, code: 'captcha_failed' })
 })

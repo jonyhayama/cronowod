@@ -15,7 +15,8 @@ export default defineNuxtConfig({
   runtimeConfig: {
     public: {
       supabaseUrl: '',
-      supabasePublishableKey: ''
+      supabasePublishableKey: '',
+      turnstileSiteKey: ''
     }
   },
 

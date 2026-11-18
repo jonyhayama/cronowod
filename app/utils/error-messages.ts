@@ -6,6 +6,7 @@ const SESSION_EXPIRED_MESSAGE = 'Sua sessão expirou. Entre de novo.'
 const ERROR_MESSAGES: Record<string, string> = {
   invalid_credentials: 'E-mail ou senha incorretos.',
   over_request_rate_limit: 'Muitas tentativas. Espere um pouco e tente de novo.',
+  captcha_failed: 'Não conseguimos confirmar que você não é um robô. Tente de novo.',
   weak_password: `A senha precisa ter pelo menos ${MINIMUM_PASSWORD_LENGTH} caracteres.`,
   invalid_request: 'Confira os dados e tente de novo.',
   already_member: 'Essa pessoa já faz parte da academia.',
