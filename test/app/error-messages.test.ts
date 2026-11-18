@@ -11,6 +11,26 @@ test('explains the database rule that keeps an admin in every gym', () => {
   assert.equal(errorMessageOf(new AppError('CWM02')), 'A academia precisa ter pelo menos um admin.')
 })
 
+test('tells a coach who typed an unknown pairing code to check the code on the TV', () => {
+  assert.equal(errorMessageOf(new AppError('CWP01')), 'Código não encontrado. Confira o código que aparece na TV.')
+})
+
+test('tells a coach that a pairing code works only once', () => {
+  assert.equal(errorMessageOf(new AppError('CWP02')), 'Esse código já foi usado. Confira o código que aparece na TV agora.')
+})
+
+test('tells a coach to use the TV\'s current code when theirs expired', () => {
+  assert.equal(errorMessageOf(new AppError('CWP03')), 'Esse código expirou. Use o código que aparece na TV agora.')
+})
+
+test('tells a coach that an already paired TV must be unpaired by an admin first', () => {
+  assert.equal(errorMessageOf(new AppError('CWP04')), 'Essa TV já está pareada. Um admin precisa desparear antes.')
+})
+
+test('tells a user that they are not allowed to do what the database refused', () => {
+  assert.equal(errorMessageOf(new AppError('42501')), 'Você não tem permissão para isso.')
+})
+
 test('tells a user who typed a wrong password that the email or password is wrong', () => {
   assert.equal(errorMessageOf(new AppError('invalid_credentials')), 'E-mail ou senha incorretos.')
 })

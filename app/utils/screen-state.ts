@@ -16,6 +16,14 @@ export interface ScreenState {
 
 type JsonObject = Record<string, unknown>
 
+export type ScreenStatus = TimerState['status']
+
+export const SCREEN_STATUS_LABELS: Record<ScreenStatus, string> = {
+  idle: 'Aguardando',
+  running: 'Rodando',
+  paused: 'Pausado'
+}
+
 const isJsonObject = (value: unknown): value is JsonObject =>
   typeof value === 'object' && value !== null && !Array.isArray(value)
 
