@@ -2,7 +2,9 @@
 import { useFullscreen, useWakeLock } from '@vueuse/core'
 
 definePageMeta({
-  colorMode: 'dark'
+  colorMode: 'dark',
+  access: 'public',
+  layout: false
 })
 
 const CLOCK_TICK_MS = 50

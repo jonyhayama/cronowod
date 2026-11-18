@@ -17,8 +17,8 @@ useHead({
 
 <template>
   <UApp :locale="pt_br">
-    <UMain>
+    <NuxtLayout>
       <NuxtPage />
-    </UMain>
+    </NuxtLayout>
   </UApp>
 </template>

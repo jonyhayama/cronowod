@@ -1,10 +1,81 @@
+<script setup lang="ts">
+import type { FormError, FormSubmitEvent } from '@nuxt/ui'
+
+definePageMeta({
+  access: 'guest',
+  layout: 'centered'
+})
+
+interface Credentials {
+  email: string
+  password: string
+}
+
+const credentials = reactive<Credentials>({ email: '', password: '' })
+
+const { signIn, mustChangePassword } = useAuth()
+const toast = useToast()
+
+const validate = (state: Partial<Credentials>): FormError[] => [
+  ...(state.email?.trim() ? [] : [{ name: 'email', message: 'Informe seu e-mail.' }]),
+  ...(state.password ? [] : [{ name: 'password', message: 'Informe sua senha.' }])
+]
+
+const submit = async (event: FormSubmitEvent<Credentials>) => {
+  try {
+    await signIn(event.data.email.trim(), event.data.password)
+    await navigateTo(signedInPathOf(mustChangePassword.value))
+  } catch (error) {
+    toast.add({ title: errorMessageOf(error), color: 'error' })
+  }
+}
+</script>
+
 <template>
-  <div class="flex min-h-screen flex-col items-center justify-center gap-2">
-    <h1 class="text-4xl font-bold">
-      CronoWOD
-    </h1>
-    <p class="text-muted">
-      Em reconstrução
-    </p>
-  </div>
+  <UCard>
+    <template #header>
+      <h1 class="text-2xl font-bold">
+        CronoWOD
+      </h1>
+      <p class="text-sm text-muted">
+        Entre com a conta que o admin da sua academia criou para você.
+      </p>
+    </template>
+
+    <UForm
+      :state="credentials"
+      :validate="validate"
+      :validate-on="['blur']"
+      class="flex flex-col gap-4"
+      @submit="submit"
+    >
+      <UFormField
+        label="E-mail"
+        name="email"
+      >
+        <UInput
+          v-model="credentials.email"
+          type="email"
+          autocomplete="username"
+          class="w-full"
+        />
+      </UFormField>
+      <UFormField
+        label="Senha"
+        name="password"
+      >
+        <UInput
+          v-model="credentials.password"
+          type="password"
+          autocomplete="current-password"
+          class="w-full"
+        />
+      </UFormField>
+      <UButton
+        type="submit"
+        label="Entrar"
+        block
+      />
+    </UForm>
+  </UCard>
 </template>
