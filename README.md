@@ -17,7 +17,7 @@ npm run dev
 
 ### Coach accounts
 
-Nobody can sign up: an admin creates coach accounts through the `admin-users` Edge Function, which hands back a temporary password that the coach changes on first sign-in. `npm run supabase:start` serves the function locally.
+Nobody can sign up: an admin adds coaches on `/admin/coaches`, and the `admin-users` Edge Function creates the account with a temporary password that the coach changes on first sign-in. `npm run supabase:start` serves the function locally.
 
 ### Local logins (local only)
 

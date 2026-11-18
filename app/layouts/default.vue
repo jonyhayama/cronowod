@@ -2,9 +2,10 @@
 const { user, signOut } = useAuth()
 const { membership } = useMembership()
 
-const navigationLinks = [
-  { label: 'Telas', to: HOME_PATH }
-]
+const navigationLinks = computed(() => [
+  { label: 'Telas', to: HOME_PATH },
+  ...(membership.value?.role === 'admin' ? [{ label: 'Coaches', to: COACHES_PATH }] : [])
+])
 
 watch(user, (current) => {
   if (!current) navigateTo(LOGIN_PATH)

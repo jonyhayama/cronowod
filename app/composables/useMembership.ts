@@ -24,9 +24,14 @@ export const useMembership = () => {
     return membership.value
   }
 
+  const current = () => {
+    if (!membership.value) throw new Error('the access middleware loads the membership before any member page')
+    return membership.value
+  }
+
   const clear = () => {
     membership.value = null
   }
 
-  return { membership, refresh, clear }
+  return { membership, refresh, current, clear }
 }
