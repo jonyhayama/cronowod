@@ -17,7 +17,9 @@ export const useServerClock = () => {
     const { data, error } = await supabase.rpc('server_now')
     const receivedAtMs = Date.now()
     if (error) throw new AppError(error.code, { cause: error })
-    return { sentAtMs, serverMs: Date.parse(data), receivedAtMs }
+    const serverMs = Date.parse(data)
+    if (Number.isNaN(serverMs)) throw new AppError(UNEXPECTED_ERROR)
+    return { sentAtMs, serverMs, receivedAtMs }
   }
 
   const samplesOf = async (count: number): Promise<ClockSample[]> =>
