@@ -57,6 +57,9 @@ export default defineNuxtConfig({
 
   pwa: {
     registerType: 'prompt',
+    client: {
+      registerPlugin: false
+    },
     workbox: {
       navigateFallback: '/',
       globPatterns: ['**/*.{js,css,html,png,svg,ico}'],

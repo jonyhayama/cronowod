@@ -1,4 +1,5 @@
 export const LOGIN_PATH = '/'
+export const TV_PATH = '/tv'
 export const PASSWORD_PATH = '/password'
 export const HOME_PATH = '/screens'
 export const PAIR_PATH = '/screens/pair'

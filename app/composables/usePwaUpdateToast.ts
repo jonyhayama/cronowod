@@ -1,10 +1,10 @@
 const UPDATE_TOAST_ID = 'pwa-update'
 
 export const usePwaUpdateToast = () => {
-  const { $pwa } = useNuxtApp()
+  const { $pwaUpdate } = useNuxtApp()
   const toast = useToast()
 
-  watch(() => $pwa?.needRefresh, (needRefresh) => {
+  watch(() => $pwaUpdate.needRefresh, (needRefresh) => {
     if (!needRefresh) return
     toast.add({
       id: UPDATE_TOAST_ID,
@@ -12,7 +12,7 @@ export const usePwaUpdateToast = () => {
       description: 'Atualize para usar a versão mais recente.',
       icon: 'i-lucide-refresh-cw',
       duration: 0,
-      actions: [{ label: 'Atualizar', onClick: () => $pwa?.updateServiceWorker(true) }]
+      actions: [{ label: 'Atualizar', onClick: () => $pwaUpdate.updateServiceWorker() }]
     })
   }, { immediate: true })
 }
