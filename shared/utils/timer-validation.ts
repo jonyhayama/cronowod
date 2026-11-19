@@ -59,3 +59,5 @@ export const timerConfigErrorsOf = (config: unknown): TimerConfigError[] => {
   if (!isRecord(config) || !isTimerType(config.type)) return [{ field: 'type', problem: 'unknown_type' }]
   return RULES_BY_TYPE[config.type].flatMap(rule => errorsOfRule(config, rule))
 }
+
+export const timerFieldsOf = (type: TimerType) => RULES_BY_TYPE[type].map(rule => rule.field)
