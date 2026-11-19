@@ -1,11 +1,13 @@
-const TIMER_TICK_MS = 50
+export const TV_TIMER_TICK_MS = 50
+export const REMOTE_TIMER_TICK_MS = 200
 
 export const useTimerDisplay = (
   timer: MaybeRefOrGetter<TimerConfig | null>,
   timerState: MaybeRefOrGetter<TimerState>,
-  offsetMs: MaybeRefOrGetter<number>
+  offsetMs: MaybeRefOrGetter<number>,
+  tickMs: number
 ) => {
-  const { nowMs, refresh } = useNowMs(TIMER_TICK_MS)
+  const { nowMs, refresh } = useNowMs(tickMs)
   watch([() => toValue(timer), () => toValue(timerState)], refresh, { flush: 'sync' })
 
   const display = computed<TimerDisplay | null>((previous) => {

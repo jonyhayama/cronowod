@@ -15,7 +15,7 @@ const { signOut } = useAuth()
 
 const screenState = computed(() => screenStateOf(screen.value?.state))
 
-const { nowMs, display } = useTimerDisplay(() => screenState.value.timer, screenState, clock.offsetMs)
+const { nowMs, display } = useTimerDisplay(() => screenState.value.timer, screenState, clock.offsetMs, TV_TIMER_TICK_MS)
 
 const pairingCodeSecondsLeft = computed(() =>
   pairingCode.value ? Math.max(0, Math.ceil((pairingCode.value.replacedAtMs - nowMs.value) / MS_PER_SECOND)) : 0)
