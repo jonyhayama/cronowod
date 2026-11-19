@@ -16,7 +16,7 @@ const FOREIGN_KEY_VIOLATION = '23503'
 const replacedAtMsOf = (pairingCode: PairingCodeRow, receivedAtMs: number) =>
   receivedAtMs + Date.parse(pairingCode.expires_at) - Date.parse(pairingCode.created_at) - PAIRING_CODE_REFRESH_LEAD_MS
 
-export const useTvScreen = () => {
+export const useTvScreen = (onConnected: () => void) => {
   const supabase = useSupabase()
   const session = useSession()
 
@@ -90,7 +90,10 @@ export const useTvScreen = () => {
   }
 
   useScreenChanges(() => deviceUserId.value && `device_user_id=eq.${deviceUserId.value}`, {
-    connected: () => retryOnFailure(resync),
+    connected: () => {
+      onConnected()
+      retryOnFailure(resync)
+    },
     changed: (change) => {
       changesSeen += 1
       retryOnFailure(() => show(change.eventType === 'DELETE' ? null : change.new))

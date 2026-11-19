@@ -7,12 +7,12 @@ definePageMeta({
   layout: false
 })
 
-const CLOCK_TICK_MS = 50
 const SIGN_IN_RETRY_DELAY_MS = 5 * MS_PER_SECOND
 
 const DevControls = import.meta.dev ? defineAsyncComponent(() => import('~/components/timer/DevControls.vue')) : null
 
-const { stage, screen, pairingCode, signInAnonymously } = useTvScreen()
+const clock = useServerClock()
+const { stage, screen, pairingCode, signInAnonymously } = useTvScreen(clock.resync)
 const { signOut } = useAuth()
 
 const timer = shallowRef<TimerConfig | null>(null)
@@ -26,22 +26,16 @@ watch(() => screen.value?.state, (state) => {
   workoutText.value = screenWorkoutTextOf(shown.workout)
 }, { immediate: true })
 
-const { nowMs, refresh: refreshNow } = useNowMs(CLOCK_TICK_MS)
-watch([timer, timerState], refreshNow, { flush: 'sync' })
-
-const display = computed<TimerDisplay | null>((previous) => {
-  if (!timer.value) return null
-  const current = timerDisplayOf(timer.value, timerState.value, nowMs.value)
-  return previous && sameTimerDisplay(previous, current) ? previous : current
-})
+const { nowMs, display } = useTimerDisplay(timer, timerState, clock.offsetMs)
 
 const pairingCodeSecondsLeft = computed(() =>
   pairingCode.value ? Math.max(0, Math.ceil((pairingCode.value.replacedAtMs - nowMs.value) / MS_PER_SECOND)) : 0)
 
 const { unlock: unlockAudio, beep } = useBeeper()
 
-watch(display, (current, previous) => {
-  const cue = current && previous && timerCueOf(previous, current)
+watch([display, clock.offsetMs], ([current, offsetMs], [previous, previousOffsetMs]) => {
+  const clockWentBack = offsetMs < previousOffsetMs
+  const cue = !clockWentBack && current && previous && timerCueOf(previous, current)
   if (cue) beep(cue)
 })
 
