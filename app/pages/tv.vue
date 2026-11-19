@@ -14,7 +14,6 @@ const { stage, screen, pairingCode, signInAnonymously } = useTvScreen(clock.resy
 const { signOut } = useAuth()
 
 const screenState = computed(() => screenStateOf(screen.value?.state))
-const workoutText = computed(() => screenWorkoutTextOf(screenState.value.workout))
 
 const { nowMs, display } = useTimerDisplay(() => screenState.value.timer, screenState, clock.offsetMs)
 
@@ -61,13 +60,13 @@ const startTv = () => {
     <template v-if="stage === 'paired' && screen">
       <template v-if="screenState.timer && display">
         <TimerWorkoutPanel
-          v-if="workoutText"
-          :text="workoutText"
+          v-if="screenState.workout"
+          :workout="screenState.workout"
         />
         <TimerScreen
           :timer="screenState.timer"
           :display="display"
-          :beside-workout="!!workoutText"
+          :beside-workout="!!screenState.workout"
         />
       </template>
       <TvIdleScreen

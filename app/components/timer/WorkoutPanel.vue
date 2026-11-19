@@ -1,6 +1,6 @@
 <script setup lang="ts">
 defineProps<{
-  text: string
+  workout: ScreenWorkout
 }>()
 
 const DEFAULT_FONT_SIZE_VH = 5
@@ -37,11 +37,19 @@ const resizeBy = (stepVh: number) => {
         @click="resizeBy(FONT_SIZE_STEP_VH)"
       />
     </div>
-    <p
-      class="overflow-auto whitespace-pre-wrap px-[4vh] pb-[4vh] pt-[10vh] font-semibold leading-tight text-white"
+    <div
+      class="overflow-auto px-[4vh] pb-[4vh] pt-[10vh] leading-tight text-white"
       :style="{ fontSize: `${fontSizeVh}vh` }"
     >
-      {{ text }}
-    </p>
+      <h2 class="mb-[0.6em] text-[1.25em] font-bold">
+        {{ workout.title }}
+      </h2>
+      <p
+        v-if="workout.description"
+        class="whitespace-pre-wrap font-semibold"
+      >
+        {{ workout.description }}
+      </p>
+    </div>
   </section>
 </template>

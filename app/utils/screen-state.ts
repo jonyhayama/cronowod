@@ -79,6 +79,3 @@ export const screenActionsOf = (state: ScreenState, display: TimerDisplay | null
 
 export const needsConfirmation = (action: ScreenAction, display: TimerDisplay | null) =>
   INTERRUPTING_ACTIONS.includes(action) && isTimerInProgress(display)
-
-export const screenWorkoutTextOf = (workout: ScreenWorkout | null) =>
-  workout ? [workout.title, workout.description].filter(Boolean).join('\n\n') : ''

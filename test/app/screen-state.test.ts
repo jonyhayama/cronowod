@@ -10,7 +10,6 @@ import {
   resumeScreen,
   screenActionsOf,
   screenStateOf,
-  screenWorkoutTextOf,
   startScreen,
   zeroScreen
 } from '../../app/utils/screen-state.ts'
@@ -120,16 +119,4 @@ test('swaps a finished or idle timer without asking', () => {
   const finished = displayAt(RUNNING, Date.parse('2026-11-18T19:10:10.000Z'))
 
   assert.deepEqual([needsConfirmation('clear', finished), needsConfirmation('clear', displayAt(LOADED, PRESSED_MS))], [false, false])
-})
-
-test('shows a workout as its title above its description', () => {
-  assert.equal(screenWorkoutTextOf({ title: 'Fran', description: '21-15-9' }), 'Fran\n\n21-15-9')
-})
-
-test('shows a workout without a description as its title only', () => {
-  assert.equal(screenWorkoutTextOf({ title: 'Fran', description: '' }), 'Fran')
-})
-
-test('shows no workout text when the screen has no workout', () => {
-  assert.equal(screenWorkoutTextOf(null), '')
 })
