@@ -1,3 +1,4 @@
+import { isJsonObject } from '../../shared/utils/json-object.ts'
 import { resetTimer } from '../../shared/utils/timer-state.ts'
 import type { TimerConfig } from '../../shared/utils/timer-config.ts'
 import type { TimerState } from '../../shared/utils/timer-state.ts'
@@ -23,9 +24,6 @@ export const SCREEN_STATUS_LABELS: Record<ScreenStatus, string> = {
   running: 'Rodando',
   paused: 'Pausado'
 }
-
-const isJsonObject = (value: unknown): value is JsonObject =>
-  typeof value === 'object' && value !== null && !Array.isArray(value)
 
 const timerOf = (value: unknown): TimerConfig | null =>
   isJsonObject(value) && typeof value.type === 'string' && Object.hasOwn(TIMER_TYPE_LABELS, value.type)

@@ -26,7 +26,7 @@ select public.claim_pairing_code(tests.id_of('Box'), 'ABCD2345', 'Front TV') as 
 
 select results_eq(
   format($$select gym_id, device_user_id, name, state from public.screens where id = %L$$, :'front_screen_id'),
-  $$values (tests.id_of('Box'), tests.id_of('unpaired tv'), 'Front TV', '{"workoutId": null, "timer": null, "status": "idle"}'::jsonb)$$,
+  $$values (tests.id_of('Box'), tests.id_of('unpaired tv'), 'Front TV', '{"workoutId": null, "workout": null, "timer": null, "status": "idle"}'::jsonb)$$,
   'a coach claims a pairing code, which pairs the device to a new idle screen of their gym'
 );
 

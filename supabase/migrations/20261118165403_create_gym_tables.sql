@@ -37,7 +37,6 @@ create table public.screens (
   gym_id uuid not null references public.gyms (id) on delete cascade,
   device_user_id uuid not null unique references auth.users (id) on delete cascade,
   name text not null check (trim(name) <> ''),
-  -- TODO: validate the timer config and the fields each status needs here too, once the workout form settles the rules
   state jsonb not null default '{"workoutId": null, "timer": null, "status": "idle"}',
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),

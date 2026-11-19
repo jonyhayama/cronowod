@@ -66,7 +66,7 @@ select throws_ok(
 );
 
 select throws_ok(
-  $$update public.screens set state = '{"workoutId": null, "timer": null, "status": "paused", "pausedElapsedMs": 0}'$$,
+  $$update public.screens set state = '{"workoutId": null, "workout": null, "timer": null, "status": "paused", "pausedElapsedMs": 0}'$$,
   '42501',
   'permission denied for table screens',
   'a signed-out visitor cannot write a screen'
@@ -90,7 +90,7 @@ select tests.authenticate_as('coach');
 
 select results_eq(
   $$update public.screens
-    set state = '{"workoutId": null, "timer": {"type": "countdown", "durationSeconds": 60}, "status": "running", "startsAt": "2026-11-18T19:00:00Z", "pausedElapsedMs": 0}'
+    set state = '{"workoutId": null, "workout": null, "timer": {"type": "countdown", "durationSeconds": 60}, "status": "running", "startsAt": "2026-11-18T19:00:00Z", "pausedElapsedMs": 0}'
     where id = tests.id_of('Box TV')
     returning state ->> 'status'$$,
   $$values ('running')$$,
@@ -141,7 +141,7 @@ select tests.authenticate_as('admin');
 
 select results_eq(
   $$update public.screens
-    set state = '{"workoutId": null, "timer": {"type": "countdown", "durationSeconds": 60}, "status": "paused", "pausedElapsedMs": 1500}'
+    set state = '{"workoutId": null, "workout": null, "timer": {"type": "countdown", "durationSeconds": 60}, "status": "paused", "pausedElapsedMs": 1500}'
     where id = tests.id_of('Box TV')
     returning state ->> 'status'$$,
   $$values ('paused')$$,
@@ -197,7 +197,7 @@ select throws_ok(
 select tests.authenticate_as('other gym admin');
 
 select is_empty(
-  $$update public.screens set state = '{"workoutId": null, "timer": null, "status": "idle"}' where id = tests.id_of('Box TV') returning 1$$,
+  $$update public.screens set state = '{"workoutId": null, "workout": null, "timer": null, "status": "idle"}' where id = tests.id_of('Box TV') returning 1$$,
   'a member of another gym cannot update this gym''s screens'
 );
 
@@ -209,7 +209,7 @@ select is_empty(
 select tests.authenticate_as('outsider');
 
 select is_empty(
-  $$update public.screens set state = '{"workoutId": null, "timer": null, "status": "idle"}' returning 1$$,
+  $$update public.screens set state = '{"workoutId": null, "workout": null, "timer": null, "status": "idle"}' returning 1$$,
   'a signed-in user with no membership cannot update screens'
 );
 
@@ -228,7 +228,7 @@ select throws_ok(
 select tests.authenticate_as('tv');
 
 select is_empty(
-  $$update public.screens set state = '{"workoutId": null, "timer": null, "status": "idle"}' returning 1$$,
+  $$update public.screens set state = '{"workoutId": null, "workout": null, "timer": null, "status": "idle"}' returning 1$$,
   'a paired TV cannot write the state of its own screen'
 );
 
@@ -261,7 +261,7 @@ select throws_ok(
 select tests.authenticate_as('unpaired tv');
 
 select is_empty(
-  $$update public.screens set state = '{"workoutId": null, "timer": null, "status": "idle"}' returning 1$$,
+  $$update public.screens set state = '{"workoutId": null, "workout": null, "timer": null, "status": "idle"}' returning 1$$,
   'an unpaired anonymous user cannot update screens'
 );
 
@@ -281,7 +281,7 @@ select tests.authenticate_as('admin');
 
 select results_eq(
   $$select name, state from public.screens where id = tests.id_of('Box TV')$$,
-  $$values ('Main TV', '{"workoutId": null, "timer": {"type": "countdown", "durationSeconds": 60}, "status": "paused", "pausedElapsedMs": 1500}'::jsonb)$$,
+  $$values ('Main TV', '{"workoutId": null, "workout": null, "timer": {"type": "countdown", "durationSeconds": 60}, "status": "paused", "pausedElapsedMs": 1500}'::jsonb)$$,
   'denied writes leave the screen as the admin last set it'
 );
 
@@ -303,7 +303,7 @@ select is_empty(
 );
 
 select is_empty(
-  $$update public.screens set state = '{"workoutId": null, "timer": null, "status": "idle"}' returning 1$$,
+  $$update public.screens set state = '{"workoutId": null, "workout": null, "timer": null, "status": "idle"}' returning 1$$,
   'a membership row lets an anonymous user update no screen'
 );
 

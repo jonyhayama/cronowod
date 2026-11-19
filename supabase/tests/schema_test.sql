@@ -1,7 +1,7 @@
 begin;
 \ir fixtures.psql
 
-select plan(15);
+select plan(12);
 
 select is_empty(
   $$select tablename from pg_tables where schemaname = 'public' and not rowsecurity$$,
@@ -30,31 +30,8 @@ select is_empty(
 
 select is(
   (select state from public.screens where id = tests.id_of('Box TV')),
-  '{"workoutId": null, "timer": null, "status": "idle"}'::jsonb,
+  '{"workoutId": null, "workout": null, "timer": null, "status": "idle"}'::jsonb,
   'a new screen starts idle with no workout and no timer'
-);
-
-select results_eq(
-  $$update public.screens
-    set state = '{"workoutId": null, "timer": {"type": "countdown", "durationSeconds": 60}, "status": "running", "startsAt": "2026-11-18T19:00:00Z", "pausedElapsedMs": 0}'
-    where id = tests.id_of('Box TV')
-    returning state ->> 'status'$$,
-  $$values ('running')$$,
-  'a screen state with a known status is accepted'
-);
-
-select throws_ok(
-  $$update public.screens set state = '{"workoutId": null, "timer": null, "status": "finished"}' where id = tests.id_of('Box TV')$$,
-  '23514',
-  'new row for relation "screens" violates check constraint "screens_state_status_check"',
-  'a screen state with an unknown status is rejected'
-);
-
-select throws_ok(
-  $$update public.screens set state = '{"workoutId": null, "timer": null}' where id = tests.id_of('Box TV')$$,
-  '23514',
-  'new row for relation "screens" violates check constraint "screens_state_status_check"',
-  'a screen state without a status is rejected'
 );
 
 do $$

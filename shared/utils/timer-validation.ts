@@ -1,3 +1,4 @@
+import { isJsonObject } from './json-object.ts'
 import type { TimerType } from './timer-config.ts'
 
 const SECONDS_PER_HOUR = 3_600
@@ -37,9 +38,6 @@ const RULES_BY_TYPE: Record<TimerType, FieldRule[]> = {
   countdown: [secondsRule('durationSeconds')]
 }
 
-const isRecord = (value: unknown): value is Record<string, unknown> =>
-  typeof value === 'object' && value !== null && !Array.isArray(value)
-
 const problemOf = (value: unknown, { minimum, maximum }: FieldRule): TimerConfigProblem | null => {
   if (typeof value !== 'number' || !Number.isInteger(value)) return 'not_whole_number'
   if (value < minimum) return 'too_small'
@@ -56,7 +54,7 @@ const isTimerType = (value: unknown): value is TimerType =>
   typeof value === 'string' && Object.hasOwn(RULES_BY_TYPE, value)
 
 export const timerConfigErrorsOf = (config: unknown): TimerConfigError[] => {
-  if (!isRecord(config) || !isTimerType(config.type)) return [{ field: 'type', problem: 'unknown_type' }]
+  if (!isJsonObject(config) || !isTimerType(config.type)) return [{ field: 'type', problem: 'unknown_type' }]
   return RULES_BY_TYPE[config.type].flatMap(rule => errorsOfRule(config, rule))
 }
 
