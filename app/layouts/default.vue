@@ -1,4 +1,6 @@
 <script setup lang="ts">
+usePwaUpdateToast()
+
 const { user, signOut } = useAuth()
 const { membership } = useMembership()
 
@@ -15,6 +17,7 @@ watch(user, (current) => {
 
 <template>
   <div class="min-h-screen">
+    <OfflineBanner />
     <header class="border-b border-default">
       <div class="mx-auto flex max-w-3xl items-center gap-2 px-4 py-3">
         <span class="truncate font-semibold">{{ membership?.gymName }}</span>

@@ -57,6 +57,11 @@ export default defineNuxtConfig({
 
   pwa: {
     registerType: 'prompt',
+    workbox: {
+      navigateFallback: '/',
+      globPatterns: ['**/*.{js,css,html,png,svg,ico}'],
+      cleanupOutdatedCaches: true
+    },
     manifest: {
       id: '/',
       name: 'CronoWOD',
