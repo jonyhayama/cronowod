@@ -108,6 +108,7 @@ onMounted(async () => {
     <div class="flex gap-2">
       <UButton
         label="Voltar"
+        icon="i-lucide-arrow-left"
         color="neutral"
         variant="outline"
         size="lg"

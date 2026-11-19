@@ -22,6 +22,7 @@ const save = async (input: WorkoutInput) => {
       </h1>
       <UButton
         label="Voltar"
+        icon="i-lucide-arrow-left"
         :to="WORKOUTS_PATH"
         color="neutral"
         variant="ghost"

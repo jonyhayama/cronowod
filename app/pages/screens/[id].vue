@@ -76,6 +76,7 @@ onMounted(() => reload().catch(showError))
       </h1>
       <UButton
         label="Telas"
+        icon="i-lucide-arrow-left"
         :to="HOME_PATH"
         color="neutral"
         variant="ghost"
