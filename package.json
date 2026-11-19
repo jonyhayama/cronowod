@@ -8,6 +8,7 @@
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
+    "pwa:icons": "pwa-assets-generator --config pwa-assets.config.ts",
     "lint": "eslint .",
     "typecheck": "nuxt typecheck",
     "test": "node --test \"test/{app,functions,shared}/**/*.test.ts\"",
