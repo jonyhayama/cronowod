@@ -69,7 +69,6 @@ create table public.workouts (
   gym_id uuid not null references public.gyms (id) on delete cascade,
   title text not null check (trim(title) <> ''),
   description text not null default '',
-  -- TODO: validate the timer config here too, once the workout form settles the rules
   timer jsonb not null,
   created_by uuid default auth.uid() references auth.users (id) on delete set null,
   created_at timestamptz not null default now(),
