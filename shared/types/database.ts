@@ -120,7 +120,7 @@ isOneToOne: false
 { Args: { "name": string,"screen_id": string }; Returns: undefined
                            },
 "server_now":
-{ Args: Record<PropertyKey, never>; Returns: string
+{ Args: Record<PropertyKey, never>; Returns: number
                            },
 "user_id_by_email":
 { Args: { "email": string }; Returns: string
