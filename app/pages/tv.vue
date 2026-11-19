@@ -9,24 +9,14 @@ definePageMeta({
 
 const SIGN_IN_RETRY_DELAY_MS = 5 * MS_PER_SECOND
 
-const DevControls = import.meta.dev ? defineAsyncComponent(() => import('~/components/timer/DevControls.vue')) : null
-
 const clock = useServerClock()
 const { stage, screen, pairingCode, signInAnonymously } = useTvScreen(clock.resync)
 const { signOut } = useAuth()
 
-const timer = shallowRef<TimerConfig | null>(null)
-const timerState = shallowRef<TimerState>(resetTimer())
-const workoutText = ref('')
+const screenState = computed(() => screenStateOf(screen.value?.state))
+const workoutText = computed(() => screenWorkoutTextOf(screenState.value.workout))
 
-watch(() => screen.value?.state, (state) => {
-  const shown = screenStateOf(state)
-  timer.value = shown.timer
-  timerState.value = shown
-  workoutText.value = screenWorkoutTextOf(shown.workout)
-}, { immediate: true })
-
-const { nowMs, display } = useTimerDisplay(timer, timerState, clock.offsetMs)
+const { nowMs, display } = useTimerDisplay(() => screenState.value.timer, screenState, clock.offsetMs)
 
 const pairingCodeSecondsLeft = computed(() =>
   pairingCode.value ? Math.max(0, Math.ceil((pairingCode.value.replacedAtMs - nowMs.value) / MS_PER_SECOND)) : 0)
@@ -69,13 +59,13 @@ const startTv = () => {
 <template>
   <div class="fixed inset-0 flex select-none bg-black text-white">
     <template v-if="stage === 'paired' && screen">
-      <template v-if="timer && display">
+      <template v-if="screenState.timer && display">
         <TimerWorkoutPanel
           v-if="workoutText"
           :text="workoutText"
         />
         <TimerScreen
-          :timer="timer"
+          :timer="screenState.timer"
           :display="display"
           :beside-workout="!!workoutText"
         />
@@ -115,13 +105,6 @@ const startTv = () => {
     <TimerStartOverlay
       v-if="!started"
       @start="startTv"
-    />
-    <component
-      :is="DevControls"
-      v-if="DevControls && stage === 'paired'"
-      v-model:timer="timer"
-      v-model:state="timerState"
-      v-model:workout-text="workoutText"
     />
   </div>
 </template>
