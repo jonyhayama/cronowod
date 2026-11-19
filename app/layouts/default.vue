@@ -4,6 +4,7 @@ const { membership } = useMembership()
 
 const navigationLinks = computed(() => [
   { label: 'Telas', to: HOME_PATH },
+  { label: 'Treinos', to: WORKOUTS_PATH },
   ...(membership.value?.role === 'admin' ? [{ label: 'Coaches', to: COACHES_PATH }] : [])
 ])
 

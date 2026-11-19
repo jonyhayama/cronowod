@@ -20,6 +20,7 @@ const ERROR_MESSAGES: Record<string, string> = {
   CWP02: 'Esse código já foi usado. Confira o código que aparece na TV agora.',
   CWP03: 'Esse código expirou. Use o código que aparece na TV agora.',
   CWP04: 'Essa TV já está pareada. Um admin precisa desparear antes.',
+  23514: 'Confira o timer: algum valor está fora do permitido.',
   [NOT_ALLOWED]: 'Você não tem permissão para isso.',
   [NETWORK_ERROR]: 'Sem conexão com o servidor. Tente de novo.',
   MISSING_CREDENTIALS: SESSION_EXPIRED_MESSAGE,

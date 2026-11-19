@@ -111,3 +111,5 @@ export const workoutInputOf = (form: WorkoutFormState): WorkoutInput => ({
   description: form.description,
   timer: timerOf(form) as TimerConfig
 })
+
+export const firstLineOf = (description: string) => description.split('\n').find(line => line.trim())?.trim() ?? ''

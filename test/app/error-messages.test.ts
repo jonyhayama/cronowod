@@ -54,3 +54,7 @@ test('falls back to a generic message for an unknown code', () => {
 test('falls back to a generic message for an error that is not an app error', () => {
   assert.equal(errorMessageOf(new TypeError('Failed to fetch')), 'Algo deu errado. Tente de novo.')
 })
+
+test('tells a coach that a timer value is outside what the database allows', () => {
+  assert.equal(errorMessageOf(new AppError('23514')), 'Confira o timer: algum valor está fora do permitido.')
+})

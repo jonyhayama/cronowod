@@ -2,6 +2,8 @@ export const LOGIN_PATH = '/'
 export const PASSWORD_PATH = '/password'
 export const HOME_PATH = '/screens'
 export const PAIR_PATH = '/screens/pair'
+export const WORKOUTS_PATH = '/workouts'
+export const NEW_WORKOUT_PATH = '/workouts/new'
 export const ADMIN_PATH_PREFIX = '/admin/'
 export const COACHES_PATH = '/admin/coaches'
 export const REDIRECT_QUERY = 'redirect'
@@ -22,3 +24,5 @@ export const signedInRouteOf = (mustChangePassword: boolean, redirect: unknown) 
   const requestedPath = internalPathOf(redirect)
   return mustChangePassword ? withRedirect(PASSWORD_PATH, requestedPath) : requestedPath ?? HOME_PATH
 }
+
+export const workoutPathOf = (workoutId: string) => `${WORKOUTS_PATH}/${workoutId}`

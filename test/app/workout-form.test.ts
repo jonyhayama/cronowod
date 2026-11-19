@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { emptyWorkoutForm, withTabataDefaults, workoutFormErrorsOf, workoutFormOf, workoutInputOf } from '../../app/utils/workout-form.ts'
+import { emptyWorkoutForm, firstLineOf, withTabataDefaults, workoutFormErrorsOf, workoutFormOf, workoutInputOf } from '../../app/utils/workout-form.ts'
 import type { WorkoutFormState } from '../../app/utils/workout-form.ts'
 
 const formOf = (fields: Partial<WorkoutFormState>): WorkoutFormState => ({ ...emptyWorkoutForm(), title: 'Fran', ...fields })
@@ -128,4 +128,12 @@ test('reports every invalid field of a tabata at once', () => {
 
 test('ignores fields that belong to another type', () => {
   assert.deepEqual(workoutFormErrorsOf(formOf({ type: 'amrap', durationSeconds: '20:00', rounds: '0', workSeconds: 'x' })), [])
+})
+
+test('previews a description by its first line with text', () => {
+  assert.equal(firstLineOf('\n  21-15-9 de:\nThrusters\nPull-ups'), '21-15-9 de:')
+})
+
+test('previews an empty description as nothing', () => {
+  assert.equal(firstLineOf(' \n\n'), '')
 })
