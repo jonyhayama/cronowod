@@ -7,7 +7,10 @@ export const useScreenRemote = (screenId: string, onConnected: () => void) => {
 
   const screen = shallowRef<ScreenRow | null>()
 
+  const hasValidId = isUuid(screenId)
+
   const read = async () => {
+    if (!hasValidId) return null
     const { data, error } = await supabase.from('screens').select().eq('id', screenId).maybeSingle()
     if (error) throw new AppError(error.code, { cause: error })
     return data
@@ -22,7 +25,7 @@ export const useScreenRemote = (screenId: string, onConnected: () => void) => {
 
   const reload = async () => show(await read())
 
-  useScreenChanges(`id=eq.${screenId}`, {
+  useScreenChanges(hasValidId ? `id=eq.${screenId}` : null, {
     connected: onConnected,
     changed: change => show(change.eventType === 'DELETE' ? null : change.new)
   })
