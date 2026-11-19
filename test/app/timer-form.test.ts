@@ -1,0 +1,128 @@
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import { emptyTimerForm, timerFormErrorsOf, timerFormOf, timerOfForm, withTabataDefaults } from '../../app/utils/timer-form.ts'
+import type { TimerFormState } from '../../app/utils/timer-form.ts'
+
+const formOf = (fields: Partial<TimerFormState>): TimerFormState => ({ ...emptyTimerForm(), ...fields })
+
+test('starts an empty timer form as a for time with every field blank', () => {
+  assert.deepEqual(emptyTimerForm(), {
+    type: 'for_time',
+    rounds: '',
+    durationSeconds: '',
+    capSeconds: '',
+    intervalSeconds: '',
+    workSeconds: '',
+    restSeconds: ''
+  })
+})
+
+test('builds an emom timer from the form text', () => {
+  assert.deepEqual(timerOfForm(formOf({ type: 'emom', rounds: '10', intervalSeconds: '1:00' })), { type: 'emom', rounds: 10, intervalSeconds: 60 })
+})
+
+test('leaves the cap out of a for time timer when its field is empty', () => {
+  assert.deepEqual(timerOfForm(formOf({ type: 'for_time', capSeconds: ' ' })), { type: 'for_time' })
+})
+
+test('keeps only the fields of the chosen type', () => {
+  const form = formOf({ type: 'countdown', durationSeconds: '5:00', rounds: '8', workSeconds: '0:20' })
+
+  assert.deepEqual(timerOfForm(form), { type: 'countdown', durationSeconds: 300 })
+})
+
+test('fills a form from a stored timer', () => {
+  assert.deepEqual(
+    timerFormOf({ type: 'tabata', rounds: 8, workSeconds: 20, restSeconds: 10 }),
+    formOf({ type: 'tabata', rounds: '8', workSeconds: '0:20', restSeconds: '0:10' })
+  )
+})
+
+test('round-trips a timer through the form', () => {
+  const timer = { type: 'for_time', capSeconds: 600 } as const
+
+  assert.deepEqual(timerOfForm(timerFormOf(timer)), timer)
+})
+
+test('fills the empty tabata fields with the default 8 rounds of 0:20 work and 0:10 rest', () => {
+  const { rounds, workSeconds, restSeconds } = withTabataDefaults(formOf({ type: 'tabata' }))
+
+  assert.deepEqual([rounds, workSeconds, restSeconds], ['8', '0:20', '0:10'])
+})
+
+test('keeps the tabata fields the coach already filled in', () => {
+  const { rounds, workSeconds, restSeconds } = withTabataDefaults(formOf({ type: 'tabata', rounds: '5', workSeconds: '0:30' }))
+
+  assert.deepEqual([rounds, workSeconds, restSeconds], ['5', '0:30', '0:10'])
+})
+
+test('keeps the other fields of a larger form when filling the tabata defaults', () => {
+  assert.equal(withTabataDefaults({ ...formOf({ type: 'tabata' }), title: 'Squats' }).title, 'Squats')
+})
+
+test('accepts a complete timer form', () => {
+  assert.deepEqual(timerFormErrorsOf(formOf({ type: 'amrap', durationSeconds: '20:00' })), [])
+})
+
+test('rejects zero rounds', () => {
+  assert.deepEqual(
+    timerFormErrorsOf(formOf({ type: 'emom', rounds: '0', intervalSeconds: '1:00' })),
+    [{ name: 'rounds', message: 'Use pelo menos 1 rodada.' }]
+  )
+})
+
+test('rejects rounds over the maximum', () => {
+  assert.deepEqual(
+    timerFormErrorsOf(formOf({ type: 'emom', rounds: '100', intervalSeconds: '1:00' })),
+    [{ name: 'rounds', message: 'Use no máximo 99 rodadas.' }]
+  )
+})
+
+test('rejects rounds that are not a whole number', () => {
+  assert.deepEqual(
+    timerFormErrorsOf(formOf({ type: 'emom', rounds: '2,5', intervalSeconds: '1:00' })),
+    [{ name: 'rounds', message: 'Informe um número inteiro de rodadas.' }]
+  )
+})
+
+test('rejects a duration of 0:00', () => {
+  assert.deepEqual(
+    timerFormErrorsOf(formOf({ type: 'amrap', durationSeconds: '0:00' })),
+    [{ name: 'durationSeconds', message: 'A duração precisa ser maior que 0:00.' }]
+  )
+})
+
+test('rejects a duration over the maximum', () => {
+  assert.deepEqual(
+    timerFormErrorsOf(formOf({ type: 'amrap', durationSeconds: '240:01' })),
+    [{ name: 'durationSeconds', message: 'Use no máximo 240:00.' }]
+  )
+})
+
+test('rejects a duration that is not minutes and seconds', () => {
+  assert.deepEqual(
+    timerFormErrorsOf(formOf({ type: 'countdown', durationSeconds: '90' })),
+    [{ name: 'durationSeconds', message: 'Informe a duração como minutos e segundos, por exemplo 1:30.' }]
+  )
+})
+
+test('rejects a for time cap of 0:00 but accepts it empty', () => {
+  assert.deepEqual(
+    [timerFormErrorsOf(formOf({ type: 'for_time', capSeconds: '0:00' })), timerFormErrorsOf(formOf({ type: 'for_time' }))],
+    [[{ name: 'capSeconds', message: 'A duração precisa ser maior que 0:00.' }], []]
+  )
+})
+
+test('reports every invalid timer field of a tabata at once', () => {
+  assert.deepEqual(
+    timerFormErrorsOf(formOf({ type: 'tabata', rounds: '0', workSeconds: '0:00', restSeconds: '0:10' })),
+    [
+      { name: 'rounds', message: 'Use pelo menos 1 rodada.' },
+      { name: 'workSeconds', message: 'A duração precisa ser maior que 0:00.' }
+    ]
+  )
+})
+
+test('ignores fields that belong to another type', () => {
+  assert.deepEqual(timerFormErrorsOf(formOf({ type: 'amrap', durationSeconds: '20:00', rounds: '0', workSeconds: 'x' })), [])
+})
