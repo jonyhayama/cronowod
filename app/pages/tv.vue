@@ -22,7 +22,7 @@ const workoutText = ref('')
 watch(() => screen.value?.state, (state) => {
   const shown = screenStateOf(state)
   timer.value = shown.timer
-  timerState.value = shown.timerState
+  timerState.value = shown
   workoutText.value = screenWorkoutTextOf(shown.workout)
 }, { immediate: true })
 

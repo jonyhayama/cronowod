@@ -16,19 +16,21 @@ const STATUS_COLORS = {
 } as const satisfies Record<ScreenStatus, string>
 
 const shown = computed(() => screenStateOf(props.screen.state))
-const status = computed(() => shown.value.timerState.status)
 </script>
 
 <template>
   <li class="flex flex-col gap-3 rounded-lg border border-default p-4 sm:flex-row sm:items-center">
-    <div class="min-w-0 grow">
-      <p class="truncate font-medium">
+    <NuxtLink
+      :to="screenPathOf(screen.id)"
+      class="-m-2 flex min-w-0 grow flex-col gap-1 rounded-md p-2 hover:bg-elevated"
+    >
+      <span class="truncate font-medium">
         {{ screen.name }}
-      </p>
-      <p class="flex items-center gap-2 text-sm text-muted">
+      </span>
+      <span class="flex items-center gap-2 text-sm text-muted">
         <UBadge
-          :label="SCREEN_STATUS_LABELS[status]"
-          :color="STATUS_COLORS[status]"
+          :label="SCREEN_STATUS_LABELS[shown.status]"
+          :color="STATUS_COLORS[shown.status]"
           variant="subtle"
         />
         <span
@@ -37,8 +39,8 @@ const status = computed(() => shown.value.timerState.status)
         >
           {{ shown.workout?.title ?? TIMER_TYPE_LABELS[shown.timer.type] }}
         </span>
-      </p>
-    </div>
+      </span>
+    </NuxtLink>
     <div
       v-if="canManage"
       class="flex flex-wrap items-center gap-2"

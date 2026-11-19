@@ -1,23 +1,34 @@
-import { isJsonObject } from '../../shared/utils/json-object.ts'
-import { resetTimer } from '../../shared/utils/timer-state.ts'
+import { invalidScreenStateFieldsOf } from '../../shared/utils/screen-state-validation.ts'
+import { MS_PER_SECOND } from '../../shared/utils/timer-segments.ts'
+import { pauseTimer, resetTimer, resumeTimer, startTimer } from '../../shared/utils/timer-state.ts'
 import type { TimerConfig } from '../../shared/utils/timer-config.ts'
+import type { TimerDisplay } from '../../shared/utils/timer-display.ts'
 import type { TimerState } from '../../shared/utils/timer-state.ts'
-import { TIMER_TYPE_LABELS } from './timer-labels.ts'
 
 export interface ScreenWorkout {
   title: string
   description: string
 }
 
-export interface ScreenState {
-  timer: TimerConfig | null
-  timerState: TimerState
+export interface ScreenContent {
+  workoutId: string | null
   workout: ScreenWorkout | null
+  timer: TimerConfig | null
 }
 
-type JsonObject = Record<string, unknown>
+export type ScreenState = ScreenContent & TimerState
 
 export type ScreenStatus = TimerState['status']
+
+export type ScreenCommand = (state: ScreenState, nowMs: number) => ScreenState
+
+export type ScreenAction = 'start' | 'pause' | 'resume' | 'zero' | 'clear'
+
+export interface LoadableWorkout {
+  id: string
+  title: string
+  description: string
+}
 
 export const SCREEN_STATUS_LABELS: Record<ScreenStatus, string> = {
   idle: 'Aguardando',
@@ -25,35 +36,49 @@ export const SCREEN_STATUS_LABELS: Record<ScreenStatus, string> = {
   paused: 'Pausado'
 }
 
-const timerOf = (value: unknown): TimerConfig | null =>
-  isJsonObject(value) && typeof value.type === 'string' && Object.hasOwn(TIMER_TYPE_LABELS, value.type)
-    ? value as unknown as TimerConfig
-    : null
+export const DEFAULT_START_LEAD_IN_SECONDS = 10
+export const START_LEAD_IN_SECONDS_OPTIONS = [3, 5, DEFAULT_START_LEAD_IN_SECONDS]
+const RESUME_LEAD_IN_MS = 3 * MS_PER_SECOND
 
-const elapsedMsOf = (value: unknown) => typeof value === 'number' && Number.isFinite(value) ? value : 0
+const INTERRUPTING_ACTIONS: ScreenAction[] = ['zero', 'clear']
 
-const timerStateOf = (state: JsonObject): TimerState => {
-  if (state.status === 'running' && typeof state.startsAt === 'string') {
-    return { status: 'running', startsAt: state.startsAt, pausedElapsedMs: elapsedMsOf(state.pausedElapsedMs) }
-  }
-  if (state.status === 'paused') return { status: 'paused', pausedElapsedMs: elapsedMsOf(state.pausedElapsedMs) }
-  return resetTimer()
+export const EMPTY_SCREEN_STATE: ScreenState = { workoutId: null, workout: null, timer: null, ...resetTimer() }
+
+export const screenStateOf = (state: unknown): ScreenState =>
+  invalidScreenStateFieldsOf(state).length ? EMPTY_SCREEN_STATE : state as ScreenState
+
+const withTimerState = ({ workoutId, workout, timer }: ScreenState, timerState: TimerState): ScreenState =>
+  ({ workoutId, workout, timer, ...timerState })
+
+export const loadScreen = (timer: TimerConfig, workout: LoadableWorkout | null): ScreenCommand => () => ({
+  workoutId: workout?.id ?? null,
+  workout: workout && { title: workout.title, description: workout.description },
+  timer,
+  ...resetTimer()
+})
+
+export const startScreen = (leadInSeconds: number): ScreenCommand => (state, nowMs) =>
+  withTimerState(state, startTimer(nowMs, leadInSeconds * MS_PER_SECOND))
+
+export const pauseScreen: ScreenCommand = (state, nowMs) => withTimerState(state, pauseTimer(state, nowMs))
+
+export const resumeScreen: ScreenCommand = (state, nowMs) => withTimerState(state, resumeTimer(state, nowMs, RESUME_LEAD_IN_MS))
+
+export const zeroScreen: ScreenCommand = state => withTimerState(state, resetTimer())
+
+export const clearScreen: ScreenCommand = () => EMPTY_SCREEN_STATE
+
+export const isTimerInProgress = (display: TimerDisplay | null) => !!display && display.phase !== 'idle' && !display.finished
+
+export const screenActionsOf = (state: ScreenState, display: TimerDisplay | null): ScreenAction[] => {
+  if (!state.timer || !display) return []
+  if (state.status === 'idle') return ['start', 'clear']
+  if (display.finished) return ['zero', 'clear']
+  return [state.status === 'running' ? 'pause' : 'resume', 'zero', 'clear']
 }
 
-const workoutOf = (value: unknown): ScreenWorkout | null =>
-  isJsonObject(value) && typeof value.title === 'string'
-    ? { title: value.title, description: typeof value.description === 'string' ? value.description : '' }
-    : null
-
-export const screenStateOf = (state: unknown): ScreenState => {
-  const fields = isJsonObject(state) ? state : {}
-  const timer = timerOf(fields.timer)
-  return {
-    timer,
-    timerState: timer ? timerStateOf(fields) : resetTimer(),
-    workout: workoutOf(fields.workout)
-  }
-}
+export const needsConfirmation = (action: ScreenAction, display: TimerDisplay | null) =>
+  INTERRUPTING_ACTIONS.includes(action) && isTimerInProgress(display)
 
 export const screenWorkoutTextOf = (workout: ScreenWorkout | null) =>
   workout ? [workout.title, workout.description].filter(Boolean).join('\n\n') : ''

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { internalPathOf, loginRouteFor, signedInRouteOf } from '../../app/utils/routes.ts'
+import { internalPathOf, loginRouteFor, screenPathOf, signedInRouteOf } from '../../app/utils/routes.ts'
 
 const SCANNED_PAIR_PATH = '/screens/pair?code=K7QM4XPA'
 
@@ -41,4 +41,8 @@ test('sends a coach who must change their password to the password page first, k
 
 test('sends a coach who must change their password and asked for no page to the password page', () => {
   assert.equal(signedInRouteOf(true, undefined), '/password')
+})
+
+test('puts a screen\'s remote control under the screens list', () => {
+  assert.equal(screenPathOf('00000000-0000-4000-8000-000000000301'), '/screens/00000000-0000-4000-8000-000000000301')
 })

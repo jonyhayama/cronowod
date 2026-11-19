@@ -1,7 +1,8 @@
-import { AppError, NETWORK_ERROR, NOT_ALLOWED } from './app-error.ts'
+import { AppError, INVALID_SCREEN_STATE, NETWORK_ERROR, NOT_ALLOWED, SCREEN_CHANGED } from './app-error.ts'
 import { MINIMUM_PASSWORD_LENGTH } from './passwords.ts'
 
 const SESSION_EXPIRED_MESSAGE = 'Sua sessão expirou. Entre de novo.'
+const TIMER_OUT_OF_RANGE_MESSAGE = 'Confira o timer: algum valor está fora do permitido.'
 
 const ERROR_MESSAGES: Record<string, string> = {
   invalid_credentials: 'E-mail ou senha incorretos.',
@@ -20,7 +21,9 @@ const ERROR_MESSAGES: Record<string, string> = {
   CWP02: 'Esse código já foi usado. Confira o código que aparece na TV agora.',
   CWP03: 'Esse código expirou. Use o código que aparece na TV agora.',
   CWP04: 'Essa TV já está pareada. Um admin precisa desparear antes.',
-  23514: 'Confira o timer: algum valor está fora do permitido.',
+  23514: TIMER_OUT_OF_RANGE_MESSAGE,
+  [INVALID_SCREEN_STATE]: TIMER_OUT_OF_RANGE_MESSAGE,
+  [SCREEN_CHANGED]: 'Outro coach alterou esta tela. Confira e tente de novo.',
   [NOT_ALLOWED]: 'Você não tem permissão para isso.',
   [NETWORK_ERROR]: 'Sem conexão com o servidor. Tente de novo.',
   MISSING_CREDENTIALS: SESSION_EXPIRED_MESSAGE,

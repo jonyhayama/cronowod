@@ -5,15 +5,7 @@ const props = defineProps<{
   besideWorkout: boolean
 }>()
 
-const PHASE_COLORS: Record<TimerPhase, string> = {
-  idle: 'text-neutral-200',
-  lead_in: 'text-amber-400',
-  work: 'text-green-400',
-  rest: 'text-sky-400',
-  finished: 'text-red-500'
-}
-
-const color = computed(() => PHASE_COLORS[props.display.phase])
+const color = computed(() => TIMER_PHASE_COLORS[props.display.phase])
 const pausing = computed(() => props.display.paused && !props.display.finished)
 </script>
 

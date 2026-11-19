@@ -58,3 +58,11 @@ test('falls back to a generic message for an error that is not an app error', ()
 test('tells a coach that a timer value is outside what the database allows', () => {
   assert.equal(errorMessageOf(new AppError('23514')), 'Confira o timer: algum valor está fora do permitido.')
 })
+
+test('tells a coach that another coach changed the screen before their change landed', () => {
+  assert.equal(errorMessageOf(new AppError('screen_changed')), 'Outro coach alterou esta tela. Confira e tente de novo.')
+})
+
+test('tells a coach to check the timer when the app refuses the screen state it built', () => {
+  assert.equal(errorMessageOf(new AppError('invalid_screen_state')), 'Confira o timer: algum valor está fora do permitido.')
+})

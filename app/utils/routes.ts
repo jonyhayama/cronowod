@@ -26,3 +26,5 @@ export const signedInRouteOf = (mustChangePassword: boolean, redirect: unknown) 
 }
 
 export const workoutPathOf = (workoutId: string) => `${WORKOUTS_PATH}/${workoutId}`
+
+export const screenPathOf = (screenId: string) => `${HOME_PATH}/${screenId}`

@@ -1,59 +1,125 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { screenStateOf, screenWorkoutTextOf } from '../../app/utils/screen-state.ts'
+import {
+  clearScreen,
+  EMPTY_SCREEN_STATE,
+  isTimerInProgress,
+  loadScreen,
+  needsConfirmation,
+  pauseScreen,
+  resumeScreen,
+  screenActionsOf,
+  screenStateOf,
+  screenWorkoutTextOf,
+  startScreen,
+  zeroScreen
+} from '../../app/utils/screen-state.ts'
+import { timerDisplayOf } from '../../shared/utils/timer-display.ts'
+import type { ScreenState } from '../../app/utils/screen-state.ts'
+import type { EmomTimer } from '../../shared/utils/timer-config.ts'
 
-const EMOM_TIMER = { type: 'emom', rounds: 10, intervalSeconds: 60 }
+const EMOM_TIMER: EmomTimer = { type: 'emom', rounds: 10, intervalSeconds: 60 }
+const WORKOUT = { id: '00000000-0000-4000-8000-000000000401', title: 'EMOM 10', description: '12 wall balls' }
+const PRESSED_MS = Date.parse('2026-11-18T19:00:00.000Z')
 
-test('reads a new screen as idle with no timer and no workout', () => {
-  assert.deepEqual(screenStateOf({ workoutId: null, timer: null, status: 'idle' }), {
-    timer: null,
-    timerState: { status: 'idle' },
-    workout: null
-  })
+const LOADED: ScreenState = {
+  workoutId: WORKOUT.id,
+  workout: { title: 'EMOM 10', description: '12 wall balls' },
+  timer: EMOM_TIMER,
+  status: 'idle'
+}
+const RUNNING: ScreenState = { ...LOADED, status: 'running', startsAt: '2026-11-18T19:00:10.000Z', pausedElapsedMs: 0 }
+const PAUSED: ScreenState = { ...LOADED, status: 'paused', pausedElapsedMs: 42_000 }
+
+const displayAt = (state: ScreenState, nowMs: number) => timerDisplayOf(EMOM_TIMER, state, nowMs)
+
+test('reads a stored state the validator accepts as it is', () => {
+  assert.deepEqual(screenStateOf(RUNNING), RUNNING)
 })
 
-test('reads a running screen as its timer, start time, elapsed time and workout', () => {
-  const state = {
-    workoutId: '00000000-0000-4000-8000-000000000401',
-    workout: { title: 'EMOM 10', description: '12 wall balls' },
-    timer: EMOM_TIMER,
-    status: 'running',
-    startsAt: '2026-11-18T19:00:10Z',
-    pausedElapsedMs: 1500
-  }
-  assert.deepEqual(screenStateOf(state), {
-    timer: EMOM_TIMER,
-    timerState: { status: 'running', startsAt: '2026-11-18T19:00:10Z', pausedElapsedMs: 1500 },
-    workout: { title: 'EMOM 10', description: '12 wall balls' }
-  })
+test('reads a stored state the validator rejects as an empty idle screen', () => {
+  assert.deepEqual(
+    [screenStateOf({ ...LOADED, status: 'running' }), screenStateOf({ ...LOADED, timer: { type: 'stopwatch' } }), screenStateOf(null)],
+    [EMPTY_SCREEN_STATE, EMPTY_SCREEN_STATE, EMPTY_SCREEN_STATE]
+  )
 })
 
-test('reads a paused screen as its elapsed time', () => {
-  assert.deepEqual(screenStateOf({ timer: EMOM_TIMER, status: 'paused', pausedElapsedMs: 42_000 }).timerState, {
-    status: 'paused',
-    pausedElapsedMs: 42_000
-  })
+test('loads a workout as an idle screen with its timer and a snapshot of its title and description', () => {
+  assert.deepEqual(loadScreen(EMOM_TIMER, WORKOUT)(EMPTY_SCREEN_STATE, PRESSED_MS), LOADED)
 })
 
-test('counts a missing elapsed time as zero', () => {
-  assert.deepEqual(screenStateOf({ timer: EMOM_TIMER, status: 'running', startsAt: '2026-11-18T19:00:10Z' }).timerState, {
-    status: 'running',
-    startsAt: '2026-11-18T19:00:10Z',
-    pausedElapsedMs: 0
-  })
+test('loads a timer alone as an idle screen with no workout', () => {
+  assert.deepEqual(loadScreen(EMOM_TIMER, null)(RUNNING, PRESSED_MS), { workoutId: null, workout: null, timer: EMOM_TIMER, status: 'idle' })
 })
 
-test('reads a running screen without a start time as idle', () => {
-  assert.deepEqual(screenStateOf({ timer: EMOM_TIMER, status: 'running' }).timerState, { status: 'idle' })
+test('starts a loaded screen after the chosen lead-in', () => {
+  assert.deepEqual(startScreen(10)(LOADED, PRESSED_MS), RUNNING)
 })
 
-test('reads a screen whose timer type is unknown as idle with no timer', () => {
-  const state = screenStateOf({ timer: { type: 'stopwatch' }, status: 'running', startsAt: '2026-11-18T19:00:10Z' })
-  assert.deepEqual({ timer: state.timer, timerState: state.timerState }, { timer: null, timerState: { status: 'idle' } })
+test('pauses a running screen at the time it has run', () => {
+  assert.deepEqual(pauseScreen(RUNNING, Date.parse('2026-11-18T19:00:52.000Z')), PAUSED)
 })
 
-test('reads a state that is not an object as idle', () => {
-  assert.deepEqual(screenStateOf(null), { timer: null, timerState: { status: 'idle' }, workout: null })
+test('resumes a paused screen after a 3-second lead-in', () => {
+  assert.deepEqual(resumeScreen(PAUSED, PRESSED_MS), { ...LOADED, status: 'running', startsAt: '2026-11-18T19:00:03.000Z', pausedElapsedMs: 42_000 })
+})
+
+test('zeroes a screen back to idle and keeps what is loaded', () => {
+  assert.deepEqual(zeroScreen(PAUSED, PRESSED_MS), LOADED)
+})
+
+test('clears a screen to idle with nothing loaded', () => {
+  assert.deepEqual(clearScreen(RUNNING, PRESSED_MS), { workoutId: null, workout: null, timer: null, status: 'idle' })
+})
+
+test('leaves a screen as it is when pausing one that is not running', () => {
+  assert.deepEqual(pauseScreen(PAUSED, PRESSED_MS), PAUSED)
+})
+
+test('offers to start or swap a loaded idle screen', () => {
+  assert.deepEqual(screenActionsOf(LOADED, displayAt(LOADED, PRESSED_MS)), ['start', 'clear'])
+})
+
+test('offers to pause, zero or swap a running screen, its lead-in included', () => {
+  assert.deepEqual(screenActionsOf(RUNNING, displayAt(RUNNING, PRESSED_MS)), ['pause', 'zero', 'clear'])
+})
+
+test('offers to resume, zero or swap a paused screen', () => {
+  assert.deepEqual(screenActionsOf(PAUSED, displayAt(PAUSED, PRESSED_MS)), ['resume', 'zero', 'clear'])
+})
+
+test('offers only to zero or swap a screen whose timer finished', () => {
+  const afterTenRoundsMs = Date.parse('2026-11-18T19:10:10.000Z')
+
+  assert.deepEqual(screenActionsOf(RUNNING, displayAt(RUNNING, afterTenRoundsMs)), ['zero', 'clear'])
+})
+
+test('offers nothing to do on a screen with nothing loaded', () => {
+  assert.deepEqual(screenActionsOf(EMPTY_SCREEN_STATE, null), [])
+})
+
+test('counts a running or paused timer as in progress, but not an idle or finished one', () => {
+  const finishedMs = Date.parse('2026-11-18T19:10:10.000Z')
+
+  assert.deepEqual(
+    [RUNNING, PAUSED, LOADED].map(state => isTimerInProgress(displayAt(state, PRESSED_MS))).concat(isTimerInProgress(displayAt(RUNNING, finishedMs))),
+    [true, true, false, false]
+  )
+})
+
+test('asks before zeroing or swapping a timer in progress', () => {
+  const running = displayAt(RUNNING, PRESSED_MS)
+
+  assert.deepEqual(
+    [needsConfirmation('zero', running), needsConfirmation('clear', running), needsConfirmation('pause', running)],
+    [true, true, false]
+  )
+})
+
+test('swaps a finished or idle timer without asking', () => {
+  const finished = displayAt(RUNNING, Date.parse('2026-11-18T19:10:10.000Z'))
+
+  assert.deepEqual([needsConfirmation('clear', finished), needsConfirmation('clear', displayAt(LOADED, PRESSED_MS))], [false, false])
 })
 
 test('shows a workout as its title above its description', () => {
