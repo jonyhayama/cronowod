@@ -30,10 +30,13 @@ export interface LoadableWorkout {
   description: string
 }
 
-export const SCREEN_STATUS_LABELS: Record<ScreenStatus, string> = {
+export type ScreenBadge = ScreenStatus | 'finished'
+
+export const SCREEN_BADGE_LABELS: Record<ScreenBadge, string> = {
   idle: 'Aguardando',
   running: 'Rodando',
-  paused: 'Pausado'
+  paused: 'Pausado',
+  finished: 'Finalizado'
 }
 
 export const DEFAULT_START_LEAD_IN_SECONDS = 10
@@ -69,6 +72,9 @@ export const zeroScreen: ScreenCommand = state => withTimerState(state, resetTim
 export const clearScreen: ScreenCommand = () => EMPTY_SCREEN_STATE
 
 export const isTimerInProgress = (display: TimerDisplay | null) => !!display && display.phase !== 'idle' && !display.finished
+
+export const screenBadgeOf = (status: ScreenStatus, display: TimerDisplay | null): ScreenBadge =>
+  display?.finished ? 'finished' : status
 
 export const screenActionsOf = (state: ScreenState, display: TimerDisplay | null): ScreenAction[] => {
   if (!state.timer || !display) return []

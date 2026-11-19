@@ -9,6 +9,7 @@ import {
   pauseScreen,
   resumeScreen,
   screenActionsOf,
+  screenBadgeOf,
   screenStateOf,
   startScreen,
   zeroScreen
@@ -119,4 +120,17 @@ test('swaps a finished or idle timer without asking', () => {
   const finished = displayAt(RUNNING, Date.parse('2026-11-18T19:10:10.000Z'))
 
   assert.deepEqual([needsConfirmation('clear', finished), needsConfirmation('clear', displayAt(LOADED, PRESSED_MS))], [false, false])
+})
+
+test('badges a running screen as running while its timer has not finished', () => {
+  assert.equal(screenBadgeOf('running', displayAt(RUNNING, PRESSED_MS + 20_000)), 'running')
+})
+
+test('badges a running screen as finished once its timer has finished', () => {
+  const finishedMs = PRESSED_MS + 10_000 + 10 * 60_000
+  assert.equal(screenBadgeOf('running', displayAt(RUNNING, finishedMs)), 'finished')
+})
+
+test('badges a screen without a timer by its status', () => {
+  assert.equal(screenBadgeOf('idle', null), 'idle')
 })

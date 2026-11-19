@@ -9,13 +9,19 @@ const emit = defineEmits<{
   unpair: []
 }>()
 
-const STATUS_COLORS = {
+const BADGE_COLORS = {
   idle: 'neutral',
   running: 'success',
-  paused: 'warning'
-} as const satisfies Record<ScreenStatus, string>
+  paused: 'warning',
+  finished: 'error'
+} as const satisfies Record<ScreenBadge, string>
+
+const BADGE_TICK_MS = MS_PER_SECOND
 
 const shown = computed(() => screenStateOf(props.screen.state))
+const { nowMs } = useNowMs(BADGE_TICK_MS)
+const display = computed(() => shown.value.timer && timerDisplayOf(shown.value.timer, shown.value, nowMs.value))
+const badge = computed(() => screenBadgeOf(shown.value.status, display.value))
 </script>
 
 <template>
@@ -29,8 +35,8 @@ const shown = computed(() => screenStateOf(props.screen.state))
       </span>
       <span class="flex items-center gap-2 text-sm text-muted">
         <UBadge
-          :label="SCREEN_STATUS_LABELS[shown.status]"
-          :color="STATUS_COLORS[shown.status]"
+          :label="SCREEN_BADGE_LABELS[badge]"
+          :color="BADGE_COLORS[badge]"
           variant="subtle"
         />
         <span
