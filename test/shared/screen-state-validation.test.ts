@@ -36,3 +36,10 @@ test('reports a start time that is not a calendar date on the start time field',
     ['startsAt']
   )
 })
+
+test('reports a text size out of range on the workout field', () => {
+  assert.deepEqual(
+    invalidScreenStateFieldsOf({ workoutId: null, workout: { title: 'Fran', description: '', fontSize: 20 }, timer: EMOM_TIMER, status: 'idle' }),
+    ['workout']
+  )
+})

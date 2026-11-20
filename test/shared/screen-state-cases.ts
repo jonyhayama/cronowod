@@ -1,3 +1,5 @@
+import { WORKOUT_FONT_SIZE_CASES } from './workout-font-size-cases.ts'
+
 export interface ScreenStateCase {
   name: string
   state: unknown
@@ -6,7 +8,7 @@ export interface ScreenStateCase {
 
 const EMOM_TIMER = { type: 'emom', rounds: 10, intervalSeconds: 60 }
 const WORKOUT_ID = '00000000-0000-4000-8000-000000000401'
-const WORKOUT = { title: 'EMOM 10', description: '12 wall balls' }
+const WORKOUT = { title: 'EMOM 10', description: '12 wall balls', fontSize: null }
 
 const EMPTY = { workoutId: null, workout: null, timer: null, status: 'idle' }
 const LOADED = { workoutId: WORKOUT_ID, workout: WORKOUT, timer: EMOM_TIMER, status: 'idle' }
@@ -15,6 +17,8 @@ const PAUSED = { ...LOADED, status: 'paused', pausedElapsedMs: 42_000 }
 
 const without = (state: Record<string, unknown>, field: string) =>
   Object.fromEntries(Object.entries(state).filter(([key]) => key !== field))
+
+const withWorkoutFontSize = (fontSize: unknown) => ({ ...LOADED, workout: { ...WORKOUT, fontSize } })
 
 export const SCREEN_STATE_CASES: ScreenStateCase[] = [
   { name: 'an idle screen with nothing loaded', state: EMPTY, valid: true },
@@ -56,5 +60,10 @@ export const SCREEN_STATE_CASES: ScreenStateCase[] = [
   { name: 'a workout id that is a number', state: { ...LOADED, workoutId: 401 }, valid: false },
   { name: 'a workout without a title', state: { ...LOADED, workout: { description: '12 wall balls' } }, valid: false },
   { name: 'a workout whose description is null', state: { ...LOADED, workout: { title: 'Fran', description: null } }, valid: false },
-  { name: 'a workout that is text', state: { ...LOADED, workout: 'Fran' }, valid: false }
+  { name: 'a workout that is text', state: { ...LOADED, workout: 'Fran' }, valid: false },
+  { name: 'a workout snapshot from before workouts had a text size', state: { ...LOADED, workout: without(WORKOUT, 'fontSize') }, valid: true },
+  ...WORKOUT_FONT_SIZE_CASES.map(({ name, fontSize, valid }) => ({ name: `a workout snapshot with ${name}`, state: withWorkoutFontSize(fontSize), valid })),
+  { name: 'a workout snapshot whose text size is written as text', state: withWorkoutFontSize('7.5'), valid: false },
+  { name: 'a workout snapshot whose text size is a boolean', state: withWorkoutFontSize(true), valid: false },
+  { name: 'a workout snapshot whose text size is an object', state: withWorkoutFontSize({ size: 7.5 }), valid: false }
 ]

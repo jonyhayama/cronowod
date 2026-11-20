@@ -1,5 +1,6 @@
 import { isJsonObject } from './json-object.ts'
 import { timerConfigErrorsOf } from './timer-validation.ts'
+import { isWorkoutFontSizeChoice } from './workout-font-size.ts'
 import type { TimerState } from './timer-state.ts'
 
 type ScreenStatus = TimerState['status']
@@ -42,8 +43,11 @@ const isTimerFor = (timer: unknown, status: ScreenStatus) =>
 
 const isWorkoutId = (value: unknown) => value === null || (typeof value === 'string' && UUID_PATTERN.test(value))
 
+const isSnapshotFontSize = (value: unknown) => value === undefined || isWorkoutFontSizeChoice(value)
+
 const isWorkout = (value: unknown) =>
-  value === null || (isJsonObject(value) && typeof value.title === 'string' && typeof value.description === 'string')
+  value === null
+  || (isJsonObject(value) && typeof value.title === 'string' && typeof value.description === 'string' && isSnapshotFontSize(value.fontSize))
 
 const fieldChecksOf = (state: Record<string, unknown>, status: ScreenStatus): [ScreenStateField, boolean][] => [
   ...FIELDS_BY_STATUS[status].map((field): [ScreenStateField, boolean] => [field, STATUS_FIELD_RULES[field](state[field])]),

@@ -8,6 +8,7 @@ import type { TimerState } from '../../shared/utils/timer-state.ts'
 export interface ScreenWorkout {
   title: string
   description: string
+  fontSize?: number | null
 }
 
 export interface ScreenContent {
