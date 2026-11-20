@@ -56,7 +56,7 @@ const startTv = () => {
 </script>
 
 <template>
-  <div class="fixed inset-0 flex select-none bg-black text-white">
+  <TimerStage class="fixed inset-0">
     <template v-if="stage === 'paired' && screen">
       <template v-if="screenState.timer && display">
         <TimerWorkoutPanel
@@ -105,5 +105,5 @@ const startTv = () => {
       v-if="!started"
       @start="startTv"
     />
-  </div>
+  </TimerStage>
 </template>

@@ -10,25 +10,25 @@ const pausing = computed(() => props.display.paused && !props.display.finished)
 </script>
 
 <template>
-  <section class="flex min-w-0 flex-1 flex-col items-center justify-center gap-[3vh] px-[3vw]">
-    <p class="text-[6vh] font-semibold uppercase leading-none tracking-widest text-neutral-400">
+  <section class="flex min-w-0 flex-1 flex-col items-center justify-center gap-[calc(3*var(--tv-h))] px-[calc(3*var(--tv-w))]">
+    <p class="text-[length:calc(6*var(--tv-h))] font-semibold uppercase leading-none tracking-widest text-neutral-400">
       {{ TIMER_TYPE_LABELS[timer.type] }}
     </p>
-    <p class="min-h-[1em] text-[9vh] font-bold leading-none text-white">
+    <p class="min-h-[1em] text-[length:calc(9*var(--tv-h))] font-bold leading-none text-white">
       {{ timerRoundLabelOf(display) }}
     </p>
     <p
       class="font-bold leading-none tabular-nums"
       :class="[
         color,
-        besideWorkout ? 'text-[length:min(18.5vw,50vh)]' : 'text-[length:min(31vw,50vh)]',
+        besideWorkout ? 'text-[length:min(18.5*var(--tv-w),50*var(--tv-h))]' : 'text-[length:min(31*var(--tv-w),50*var(--tv-h))]',
         { 'animate-pulse': pausing }
       ]"
     >
       {{ timerDigitsOf(display) }}
     </p>
     <p
-      class="text-[10vh] font-bold uppercase leading-none"
+      class="text-[length:calc(10*var(--tv-h))] font-bold uppercase leading-none"
       :class="color"
     >
       {{ timerPhaseLabelOf(display) }}
