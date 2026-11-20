@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { emptyTimerForm, timerFormErrorsOf, timerFormOf, timerOfForm, withTabataDefaults } from '../../app/utils/timer-form.ts'
+import { completeTimerOf, emptyTimerForm, timerFormErrorsOf, timerFormOf, timerOfForm, withTabataDefaults } from '../../app/utils/timer-form.ts'
 import type { TimerFormState } from '../../app/utils/timer-form.ts'
 
 const formOf = (fields: Partial<TimerFormState>): TimerFormState => ({ ...emptyTimerForm(), ...fields })
@@ -125,4 +125,12 @@ test('reports every invalid timer field of a tabata at once', () => {
 
 test('ignores fields that belong to another type', () => {
   assert.deepEqual(timerFormErrorsOf(formOf({ type: 'amrap', durationSeconds: '20:00', rounds: '0', workSeconds: 'x' })), [])
+})
+
+test('reads the timer of a form whose timer fields are complete', () => {
+  assert.deepEqual(completeTimerOf(formOf({ type: 'amrap', durationSeconds: '20:00' })), { type: 'amrap', durationSeconds: 1200 })
+})
+
+test('reads no timer from a form whose timer fields are not complete yet', () => {
+  assert.equal(completeTimerOf(formOf({ type: 'emom', rounds: '10', intervalSeconds: '' })), null)
 })

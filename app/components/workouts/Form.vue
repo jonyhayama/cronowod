@@ -9,6 +9,9 @@ const props = defineProps<{
 
 const form = ref<WorkoutFormState>({ ...props.initial })
 
+const previewWorkout = computed(() => ({ title: form.value.title, description: form.value.description }))
+const previewTimer = computed(() => completeTimerOf(form.value))
+
 const submit = (event: FormSubmitEvent<WorkoutFormState>) => props.save(workoutInputOf(event.data))
 </script>
 
@@ -41,6 +44,11 @@ const submit = (event: FormSubmitEvent<WorkoutFormState>) => props.save(workoutI
         class="w-full"
       />
     </UFormField>
+    <WorkoutsTvPreview
+      v-model:font-size="form.fontSize"
+      :workout="previewWorkout"
+      :timer="previewTimer"
+    />
     <TimerFields v-model="form" />
     <UButton
       type="submit"

@@ -91,3 +91,5 @@ export const timerFormErrorsOf = (form: Partial<TimerFormState>): FormError[] =>
   timerConfigErrorsOf(timerDraftOf(form as TimerFormState)).map(error => ({ name: error.field, message: messageOf(error) }))
 
 export const timerOfForm = (form: TimerFormState) => timerDraftOf(form) as TimerConfig
+
+export const completeTimerOf = (form: TimerFormState) => timerFormErrorsOf(form).length ? null : timerOfForm(form)

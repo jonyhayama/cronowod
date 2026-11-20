@@ -11,7 +11,8 @@ test('builds an emom workout from the form text', () => {
   assert.deepEqual(workoutInputOf(form), {
     title: 'Fran',
     description: '  12 wall balls\n\n10 burpees  ',
-    timer: { type: 'emom', rounds: 10, intervalSeconds: 60 }
+    timer: { type: 'emom', rounds: 10, intervalSeconds: 60 },
+    font_size: null
   })
 })
 
@@ -21,14 +22,27 @@ test('trims the title but keeps the description exactly as typed', () => {
   assert.deepEqual([title, description], ['Cindy', 'line one\r\n\r\n  line two\n'])
 })
 
-test('fills a form from a stored workout', () => {
-  const form = workoutFormOf({ title: 'Tabata', description: 'Air squats', timer: { type: 'tabata', rounds: 8, workSeconds: 20, restSeconds: 10 } })
+test('starts an empty workout form with its text fitting the TV by itself', () => {
+  assert.equal(emptyWorkoutForm().fontSize, null)
+})
 
-  assert.deepEqual(form, { ...emptyWorkoutForm(), title: 'Tabata', description: 'Air squats', type: 'tabata', rounds: '8', workSeconds: '0:20', restSeconds: '0:10' })
+test('fills a form from a stored workout', () => {
+  const form = workoutFormOf({ title: 'Tabata', description: 'Air squats', timer: { type: 'tabata', rounds: 8, workSeconds: 20, restSeconds: 10 }, font_size: 6.5 })
+
+  assert.deepEqual(form, {
+    ...emptyWorkoutForm(),
+    title: 'Tabata',
+    description: 'Air squats',
+    fontSize: 6.5,
+    type: 'tabata',
+    rounds: '8',
+    workSeconds: '0:20',
+    restSeconds: '0:10'
+  })
 })
 
 test('round-trips a workout through the form', () => {
-  const workout = { title: 'Fran', description: '21-15-9', timer: { type: 'for_time', capSeconds: 600 } }
+  const workout = { title: 'Fran', description: '21-15-9', timer: { type: 'for_time', capSeconds: 600 }, font_size: 7.5 }
 
   assert.deepEqual(workoutInputOf(workoutFormOf(workout)), workout)
 })
