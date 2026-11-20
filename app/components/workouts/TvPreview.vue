@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { onKeyStroke, useFullscreen, useScrollLock } from '@vueuse/core'
+
 const props = defineProps<{
   workout: ScreenWorkout
   timer: TimerConfig | null
@@ -16,15 +18,56 @@ const atLargest = computed(() => !fit.value || fit.value.size >= WORKOUT_FONT_SI
 const resizeBy = (steps: number) => {
   if (fit.value) fontSize.value = steppedSize(WORKOUT_FONT_SIZE_RANGE, fit.value.size, steps)
 }
+
+const frame = useTemplateRef<HTMLElement>('frame')
+const { isFullscreen, enter: enterFullscreen, exit: exitFullscreen } = useFullscreen(frame)
+const fullScreen = ref(false)
+const pageScrollLocked = useScrollLock(document.body)
+
+const openFullScreen = async () => {
+  fullScreen.value = true
+  await nextTick()
+  await enterFullscreen().catch(() => undefined)
+}
+
+const closeFullScreen = () => {
+  fullScreen.value = false
+  exitFullscreen()
+}
+
+watch(fullScreen, (open) => {
+  pageScrollLocked.value = open
+})
+
+watch(isFullscreen, (current, previous) => {
+  if (previous && !current) fullScreen.value = false
+})
+
+onKeyStroke('Escape', () => {
+  if (fullScreen.value) closeFullScreen()
+})
 </script>
 
 <template>
   <section class="flex flex-col gap-2">
-    <h2 class="text-sm font-medium">
-      Como fica na TV
-    </h2>
-    <div class="overflow-hidden rounded-lg border border-default">
-      <TimerStage class="aspect-video w-full">
+    <div class="flex items-center justify-between gap-2">
+      <h2 class="text-sm font-medium">
+        Como fica na TV
+      </h2>
+      <UButton
+        label="Ver em tela cheia"
+        icon="i-lucide-maximize"
+        color="neutral"
+        variant="ghost"
+        size="sm"
+        @click="openFullScreen"
+      />
+    </div>
+    <div
+      ref="frame"
+      :class="fullScreen ? 'fixed inset-0 z-50 flex items-center justify-center bg-black [container-type:size]' : 'overflow-hidden rounded-lg border border-default'"
+    >
+      <TimerStage :class="fullScreen ? 'aspect-video w-[min(100cqw,calc(100cqh*16/9))]' : 'aspect-video w-full'">
         <TimerWorkoutPanel
           :workout="workout"
           :font-size="fontSize"
@@ -43,6 +86,15 @@ const resizeBy = (steps: number) => {
           Complete o timer
         </section>
       </TimerStage>
+      <UButton
+        v-if="fullScreen"
+        icon="i-lucide-x"
+        aria-label="Sair da tela cheia"
+        color="neutral"
+        variant="subtle"
+        class="absolute right-3 top-3"
+        @click="closeFullScreen"
+      />
     </div>
     <div class="flex flex-wrap items-center gap-2">
       <UFieldGroup>
