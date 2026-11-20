@@ -59,7 +59,7 @@ const startTv = () => {
   <TimerStage class="fixed inset-0">
     <template v-if="stage === 'paired' && screen">
       <template v-if="screenState.timer && display">
-        <TimerWorkoutPanel
+        <TvWorkoutPanel
           v-if="screenState.workout"
           :workout="screenState.workout"
         />
