@@ -75,14 +75,14 @@ isOneToOne: false
                   ]
                 },"workouts": {
                   Row: {
-                    "created_at": string,"created_by": string | null,"description": string,"gym_id": string,"id": string,"timer": NonNullable<Json>,"title": string,"updated_at": string
+                    "created_at": string,"created_by": string | null,"description": string,"font_size": number | null,"gym_id": string,"id": string,"timer": NonNullable<Json>,"title": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"created_by"?: string | null,"description"?: string,"gym_id": string,"id"?: string,"timer": NonNullable<Json>,"title": string,"updated_at"?: string
+                    "created_at"?: string,"created_by"?: string | null,"description"?: string,"font_size"?: number | null,"gym_id": string,"id"?: string,"timer": NonNullable<Json>,"title": string,"updated_at"?: string
                   }
                   Update: {
-                    "created_at"?: string,"created_by"?: string | null,"description"?: string,"gym_id"?: string,"id"?: string,"timer"?: NonNullable<Json>,"title"?: string,"updated_at"?: string
+                    "created_at"?: string,"created_by"?: string | null,"description"?: string,"font_size"?: number | null,"gym_id"?: string,"id"?: string,"timer"?: NonNullable<Json>,"title"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     {
