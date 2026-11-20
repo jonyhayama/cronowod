@@ -19,12 +19,12 @@ import type { ScreenState } from '../../app/utils/screen-state.ts'
 import type { EmomTimer } from '../../shared/utils/timer-config.ts'
 
 const EMOM_TIMER: EmomTimer = { type: 'emom', rounds: 10, intervalSeconds: 60 }
-const WORKOUT = { id: '00000000-0000-4000-8000-000000000401', title: 'EMOM 10', description: '12 wall balls' }
+const WORKOUT = { id: '00000000-0000-4000-8000-000000000401', title: 'EMOM 10', description: '12 wall balls', font_size: null }
 const PRESSED_MS = Date.parse('2026-11-18T19:00:00.000Z')
 
 const LOADED: ScreenState = {
   workoutId: WORKOUT.id,
-  workout: { title: 'EMOM 10', description: '12 wall balls' },
+  workout: { title: 'EMOM 10', description: '12 wall balls', fontSize: null },
   timer: EMOM_TIMER,
   status: 'idle'
 }
@@ -44,8 +44,14 @@ test('reads a stored state the validator rejects as an empty idle screen', () =>
   )
 })
 
-test('loads a workout as an idle screen with its timer and a snapshot of its title and description', () => {
+test('loads a workout as an idle screen with its timer and a snapshot of its title, description and text size', () => {
   assert.deepEqual(loadScreen(EMOM_TIMER, WORKOUT)(EMPTY_SCREEN_STATE, PRESSED_MS), LOADED)
+})
+
+test('loads the text size a coach chose for a workout into its snapshot', () => {
+  const { workout } = loadScreen(EMOM_TIMER, { ...WORKOUT, font_size: 6.5 })(EMPTY_SCREEN_STATE, PRESSED_MS)
+
+  assert.deepEqual(workout, { title: 'EMOM 10', description: '12 wall balls', fontSize: 6.5 })
 })
 
 test('loads a timer alone as an idle screen with no workout', () => {

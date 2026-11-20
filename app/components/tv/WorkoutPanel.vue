@@ -10,7 +10,7 @@ const resizeBy = (steps: number) => {
   if (fit.value) adjustedSize.value = steppedSize(WORKOUT_FONT_SIZE_RANGE, fit.value.size, steps)
 }
 
-watch([() => props.workout.title, () => props.workout.description], () => {
+watch([() => props.workout.title, () => props.workout.description, () => props.workout.fontSize], () => {
   adjustedSize.value = null
 })
 </script>
@@ -18,7 +18,7 @@ watch([() => props.workout.title, () => props.workout.description], () => {
 <template>
   <TimerWorkoutPanel
     :workout="workout"
-    :font-size="adjustedSize"
+    :font-size="adjustedSize ?? workout.fontSize ?? null"
     @fit="current => fit = current"
   >
     <UButton
