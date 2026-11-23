@@ -29,7 +29,12 @@ const qrCode = useQRCode(pairUrl, QR_CODE_OPTIONS)
         No celular, entre no CronoWOD e toque em <strong class="text-white">Parear TV</strong> para digitar o código, ou aponte a câmera para o QR code.
       </p>
       <p class="text-[length:calc(3.5*var(--tv-h))] text-neutral-500">
-        {{ secondsLeft > 0 ? `Expira em ${formatTimerSeconds(secondsLeft)}` : 'Gerando um novo código…' }}
+        <template v-if="secondsLeft > 0">
+          Expira em <TimerDigits :text="formatTimerSeconds(secondsLeft)" />
+        </template>
+        <template v-else>
+          Gerando um novo código…
+        </template>
       </p>
     </div>
     <img

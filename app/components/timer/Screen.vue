@@ -18,14 +18,14 @@ const pausing = computed(() => props.display.paused && !props.display.finished)
       {{ timerRoundLabelOf(display) }}
     </p>
     <p
-      class="font-bold leading-none tabular-nums"
+      class="font-bold leading-none"
       :class="[
         color,
         besideWorkout ? 'text-[length:min(18.5*var(--tv-w),50*var(--tv-h))]' : 'text-[length:min(31*var(--tv-w),50*var(--tv-h))]',
         { 'animate-pulse': pausing }
       ]"
     >
-      {{ timerDigitsOf(display) }}
+      <TimerDigits :text="timerDigitsOf(display)" />
     </p>
     <p
       class="text-[length:calc(10*var(--tv-h))] font-bold uppercase leading-none"
