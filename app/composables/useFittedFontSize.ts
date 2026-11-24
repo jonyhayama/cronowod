@@ -11,7 +11,10 @@ const overflows = (box: HTMLElement) => box.scrollHeight > box.clientHeight || b
 
 const overflowsAt = (box: HTMLElement, size: number) => {
   box.style.fontSize = fontSizeCssOf(size)
-  return overflows(box)
+  box.style.overflow = 'hidden'
+  const result = overflows(box)
+  box.style.overflow = ''
+  return result
 }
 
 const sameFit = (first: FontSizeFit, second: FontSizeFit) => first.size === second.size && first.overflows === second.overflows

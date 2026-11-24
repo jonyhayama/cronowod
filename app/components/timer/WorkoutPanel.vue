@@ -9,6 +9,7 @@ const emit = defineEmits<{
 }>()
 
 const box = useTemplateRef<HTMLElement>('box')
+const lines = computed(() => descriptionLinesOf(props.workout.description))
 const fit = useFittedFontSize(box, () => `${props.workout.title}\n${props.workout.description}`, () => props.fontSize)
 
 watch(fit, current => emit('fit', current), { immediate: true })
@@ -30,12 +31,27 @@ watch(fit, current => emit('fit', current), { immediate: true })
       <h2 class="mb-[0.6em] text-[1.25em] font-bold">
         {{ workout.title }}
       </h2>
-      <p
-        v-if="workout.description"
-        class="whitespace-pre-wrap font-semibold"
+      <div
+        v-if="lines.length"
+        class="font-semibold"
       >
-        {{ workout.description }}
-      </p>
+        <template
+          v-for="(line, index) in lines"
+          :key="index"
+        >
+          <div
+            v-if="line.kind === 'gap'"
+            class="h-[0.5em]"
+          />
+          <p
+            v-else
+            class="whitespace-pre-wrap rounded-[0.12em] px-[0.25em]"
+            :class="line.banded && 'bg-white/10'"
+          >
+            {{ line.text }}
+          </p>
+        </template>
+      </div>
     </div>
   </section>
 </template>
