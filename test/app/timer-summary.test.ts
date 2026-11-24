@@ -3,11 +3,11 @@ import { test } from 'node:test'
 import { timerSummaryOf } from '../../app/utils/timer-summary.ts'
 
 test('summarises an emom as its rounds times its interval', () => {
-  assert.equal(timerSummaryOf({ type: 'emom', rounds: 10, intervalSeconds: 60 }), 'EMOM · 10 × 1 min')
+  assert.equal(timerSummaryOf({ type: 'emom', rounds: 10, intervalSeconds: 60 }), 'EMOM · 10 x 1 min')
 })
 
 test('summarises a tabata as its rounds times its work and rest', () => {
-  assert.equal(timerSummaryOf({ type: 'tabata', rounds: 8, workSeconds: 20, restSeconds: 10 }), 'Tabata · 8 × 0:20 / 0:10')
+  assert.equal(timerSummaryOf({ type: 'tabata', rounds: 8, workSeconds: 20, restSeconds: 10 }), 'Tabata · 8 x 0:20 / 0:10')
 })
 
 test('summarises an amrap as its duration', () => {
@@ -23,10 +23,10 @@ test('summarises a for time without a cap as its name alone', () => {
 })
 
 test('writes a duration that is not a whole number of minutes as minutes and seconds', () => {
-  assert.equal(timerSummaryOf({ type: 'emom', rounds: 10, intervalSeconds: 90 }), 'EMOM · 10 × 1:30')
+  assert.equal(timerSummaryOf({ type: 'emom', rounds: 10, intervalSeconds: 90 }), 'EMOM · 10 x 1:30')
   assert.equal(timerSummaryOf({ type: 'for_time', capSeconds: 605 }), 'For Time · Cap 10:05')
 })
 
 test('writes a duration under a minute as minutes and seconds', () => {
-  assert.equal(timerSummaryOf({ type: 'emom', rounds: 5, intervalSeconds: 45 }), 'EMOM · 5 × 0:45')
+  assert.equal(timerSummaryOf({ type: 'emom', rounds: 5, intervalSeconds: 45 }), 'EMOM · 5 x 0:45')
 })

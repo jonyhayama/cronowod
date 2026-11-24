@@ -14,9 +14,9 @@ const detailsOf = (timer: TimerConfig) => {
     case 'amrap':
       return durationLabelOf(timer.durationSeconds)
     case 'emom':
-      return `${timer.rounds} × ${durationLabelOf(timer.intervalSeconds)}`
+      return `${timer.rounds} x ${durationLabelOf(timer.intervalSeconds)}`
     case 'tabata':
-      return `${timer.rounds} × ${durationLabelOf(timer.workSeconds)} / ${durationLabelOf(timer.restSeconds)}`
+      return `${timer.rounds} x ${durationLabelOf(timer.workSeconds)} / ${durationLabelOf(timer.restSeconds)}`
   }
 }
 
