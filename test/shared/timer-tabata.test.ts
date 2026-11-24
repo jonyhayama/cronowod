@@ -21,6 +21,7 @@ test('shows the first round and a full work interval while idle', () => {
     round: 1,
     totalRounds: 3,
     seconds: 20,
+    secondsLeft: 20,
     counting: 'down',
     paused: false,
     finished: false
@@ -52,6 +53,7 @@ test('shows a rest interval in full at the instant it starts', () => {
     round: 1,
     totalRounds: 3,
     seconds: 10,
+    secondsLeft: 10,
     counting: 'down',
     paused: false,
     finished: false
@@ -69,6 +71,7 @@ test('finishes at the instant the last work interval ends, with no rest after it
     round: 3,
     totalRounds: 3,
     seconds: 0,
+    secondsLeft: 0,
     counting: 'down',
     paused: false,
     finished: true
@@ -88,6 +91,7 @@ test('freezes the rest and the time left in it while paused', () => {
     round: 2,
     totalRounds: 3,
     seconds: 4,
+    secondsLeft: 4,
     counting: 'down',
     paused: true,
     finished: false

@@ -16,6 +16,7 @@ test('shows the full duration while idle', () => {
     round: null,
     totalRounds: null,
     seconds: 1_200,
+    secondsLeft: 1_200,
     counting: 'down',
     paused: false,
     finished: false
@@ -46,6 +47,7 @@ test('reads 3, 2, 1 through the last seconds and finishes at zero at the instant
     round: null,
     totalRounds: null,
     seconds: 0,
+    secondsLeft: 0,
     counting: 'down',
     paused: false,
     finished: true
@@ -58,6 +60,7 @@ test('freezes the time left while paused', () => {
     round: null,
     totalRounds: null,
     seconds: 600,
+    secondsLeft: 600,
     counting: 'down',
     paused: true,
     finished: false

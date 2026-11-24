@@ -16,6 +16,7 @@ test('shows the full duration while idle', () => {
     round: null,
     totalRounds: null,
     seconds: 90,
+    secondsLeft: 90,
     counting: 'down',
     paused: false,
     finished: false
@@ -28,6 +29,7 @@ test('counts the lead-in down from its full length at the instant start is press
     round: null,
     totalRounds: null,
     seconds: 10,
+    secondsLeft: 10,
     counting: 'down',
     paused: false,
     finished: false
@@ -52,6 +54,7 @@ test('shows the full duration at the instant work starts', () => {
     round: null,
     totalRounds: null,
     seconds: 90,
+    secondsLeft: 90,
     counting: 'down',
     paused: false,
     finished: false
@@ -75,6 +78,7 @@ test('finishes at zero at the instant the duration ends', () => {
     round: null,
     totalRounds: null,
     seconds: 0,
+    secondsLeft: 0,
     counting: 'down',
     paused: false,
     finished: true
@@ -94,6 +98,7 @@ test('freezes the time left while paused', () => {
     round: null,
     totalRounds: null,
     seconds: 60,
+    secondsLeft: 60,
     counting: 'down',
     paused: true,
     finished: false
@@ -127,6 +132,7 @@ test('shows the untouched duration as paused when paused during the lead-in', ()
     round: null,
     totalRounds: null,
     seconds: 90,
+    secondsLeft: 90,
     counting: 'down',
     paused: true,
     finished: false

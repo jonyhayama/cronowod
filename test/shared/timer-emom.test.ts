@@ -16,6 +16,7 @@ test('shows the first round and a full interval while idle', () => {
     round: 1,
     totalRounds: 3,
     seconds: 60,
+    secondsLeft: 60,
     counting: 'down',
     paused: false,
     finished: false
@@ -28,6 +29,7 @@ test('shows the first round coming up during the lead-in', () => {
     round: 1,
     totalRounds: 3,
     seconds: 3,
+    secondsLeft: 3,
     counting: 'down',
     paused: false,
     finished: false
@@ -55,6 +57,7 @@ test('finishes on the last round at zero at the instant the last interval ends',
     round: 3,
     totalRounds: 3,
     seconds: 0,
+    secondsLeft: 0,
     counting: 'down',
     paused: false,
     finished: true
@@ -67,6 +70,7 @@ test('freezes the round and the time left in it while paused', () => {
     round: 2,
     totalRounds: 3,
     seconds: 15,
+    secondsLeft: 15,
     counting: 'down',
     paused: true,
     finished: false

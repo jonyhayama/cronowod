@@ -11,6 +11,7 @@ export interface TimerDisplay {
   round: number | null
   totalRounds: number | null
   seconds: number
+  secondsLeft: number | null
   counting: TimerCounting
   paused: boolean
   finished: boolean
@@ -36,11 +37,16 @@ const segmentSecondsAt = (segment: PlacedSegment, elapsedMs: number) => segment.
   ? secondsLeftOf(segment.endMs - elapsedMs)
   : secondsElapsedOf(elapsedMs - segment.startMs)
 
+const segmentSecondsLeftAt = (segment: PlacedSegment, elapsedMs: number) => Number.isFinite(segment.endMs)
+  ? secondsLeftOf(segment.endMs - elapsedMs)
+  : null
+
 const segmentDisplayOf = (segments: PlacedSegment[], segment: PlacedSegment, elapsedMs: number, paused: boolean): TimerDisplay => ({
   phase: segment.phase,
   round: segment.round,
   totalRounds: segments.at(-1)!.round,
   seconds: segmentSecondsAt(segment, elapsedMs),
+  secondsLeft: segmentSecondsLeftAt(segment, elapsedMs),
   counting: segment.counting,
   paused,
   finished: false
@@ -55,6 +61,7 @@ const leadInDisplayOf = (segments: PlacedSegment[], elapsedMs: number, leadInMs:
   ...segmentDisplayOf(segments, segmentAt(segments, elapsedMs) ?? segments.at(-1)!, elapsedMs, false),
   phase: 'lead_in',
   seconds: secondsLeftOf(leadInMs),
+  secondsLeft: secondsLeftOf(leadInMs),
   counting: 'down'
 })
 

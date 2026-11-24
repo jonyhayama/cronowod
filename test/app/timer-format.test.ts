@@ -8,6 +8,7 @@ const workDisplay: TimerDisplay = {
   round: null,
   totalRounds: null,
   seconds: 754,
+  secondsLeft: 754,
   counting: 'down',
   paused: false,
   finished: false
