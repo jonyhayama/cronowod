@@ -14,7 +14,7 @@ export interface TimerFormState extends Record<TimerFormField, string> {
 export const TIMER_FIELD_LABELS: Record<TimerFormField, string> = {
   rounds: 'Rodadas',
   durationSeconds: 'Duração (mm:ss)',
-  capSeconds: 'Limite de tempo (mm:ss, opcional)',
+  capSeconds: 'Cap (mm:ss, opcional)',
   intervalSeconds: 'Intervalo (mm:ss)',
   workSeconds: 'Trabalho (mm:ss)',
   restSeconds: 'Descanso (mm:ss)'
