@@ -2,8 +2,7 @@ export const TIMER_TYPE_LABELS: Record<TimerType, string> = {
   for_time: 'For Time',
   amrap: 'AMRAP',
   emom: 'EMOM',
-  tabata: 'Tabata',
-  countdown: 'Contagem regressiva'
+  tabata: 'Tabata'
 }
 
 const TIMER_PHASE_LABELS: Record<TimerPhase, string> = {

@@ -8,7 +8,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 const service = serviceClient()
 
 const IDLE_STATE = { workoutId: null, workout: null, timer: null, status: 'idle' }
-const PAUSED_STATE = { ...IDLE_STATE, timer: { type: 'countdown', durationSeconds: 60 }, status: 'paused', pausedElapsedMs: 0 }
+const PAUSED_STATE = { ...IDLE_STATE, timer: { type: 'amrap', durationSeconds: 60 }, status: 'paused', pausedElapsedMs: 0 }
 
 let gymId = ''
 let screenId = ''

@@ -14,10 +14,6 @@ test('summarises an amrap as its duration', () => {
   assert.equal(timerSummaryOf({ type: 'amrap', durationSeconds: 1_200 }), 'AMRAP · 20:00')
 })
 
-test('summarises a countdown as its duration', () => {
-  assert.equal(timerSummaryOf({ type: 'countdown', durationSeconds: 300 }), 'Contagem regressiva · 5:00')
-})
-
 test('summarises a for time with its cap', () => {
   assert.equal(timerSummaryOf({ type: 'for_time', capSeconds: 600 }), 'For Time · limite 10:00')
 })

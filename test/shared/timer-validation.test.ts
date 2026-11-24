@@ -18,12 +18,12 @@ test('reports a missing duration as not a whole number', () => {
 })
 
 test('reports a zero duration as too small', () => {
-  assert.deepEqual(timerConfigErrorsOf({ type: 'countdown', durationSeconds: 0 }), [{ field: 'durationSeconds', problem: 'too_small' }])
+  assert.deepEqual(timerConfigErrorsOf({ type: 'amrap', durationSeconds: 0 }), [{ field: 'durationSeconds', problem: 'too_small' }])
 })
 
 test('reports a duration over the maximum as too large', () => {
   assert.deepEqual(
-    timerConfigErrorsOf({ type: 'countdown', durationSeconds: MAX_TIMER_SECONDS + 1 }),
+    timerConfigErrorsOf({ type: 'amrap', durationSeconds: MAX_TIMER_SECONDS + 1 }),
     [{ field: 'durationSeconds', problem: 'too_large' }]
   )
 })
@@ -48,7 +48,7 @@ test('limits rounds to 99 and durations to 4 hours', () => {
 
 test('lists the fields each timer type takes, in the order a form shows them', () => {
   assert.deepEqual(
-    [timerFieldsOf('for_time'), timerFieldsOf('amrap'), timerFieldsOf('emom'), timerFieldsOf('tabata'), timerFieldsOf('countdown')],
-    [['capSeconds'], ['durationSeconds'], ['rounds', 'intervalSeconds'], ['rounds', 'workSeconds', 'restSeconds'], ['durationSeconds']]
+    [timerFieldsOf('for_time'), timerFieldsOf('amrap'), timerFieldsOf('emom'), timerFieldsOf('tabata')],
+    [['capSeconds'], ['durationSeconds'], ['rounds', 'intervalSeconds'], ['rounds', 'workSeconds', 'restSeconds']]
   )
 })

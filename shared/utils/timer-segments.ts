@@ -1,4 +1,4 @@
-import type { AmrapTimer, CountdownTimer, EmomTimer, ForTimeTimer, TabataTimer, TimerConfig } from './timer-config.ts'
+import type { AmrapTimer, EmomTimer, ForTimeTimer, TabataTimer, TimerConfig } from './timer-config.ts'
 
 export type TimerSegmentPhase = 'work' | 'rest'
 
@@ -28,8 +28,6 @@ const forTimeSegmentsOf = (timer: ForTimeTimer) => countUpSegmentsOf(timer.capSe
 
 const amrapSegmentsOf = (timer: AmrapTimer) => countUpSegmentsOf(timer.durationSeconds)
 
-const countdownSegmentsOf = (timer: CountdownTimer) => [segmentOf('work', null, timer.durationSeconds, 'down')]
-
 const emomSegmentsOf = (timer: EmomTimer) =>
   roundsOf(timer.rounds).map(round => segmentOf('work', round, timer.intervalSeconds, 'down'))
 
@@ -45,7 +43,6 @@ export const timerSegmentsOf = (timer: TimerConfig): TimerSegment[] => {
   switch (timer.type) {
     case 'for_time': return forTimeSegmentsOf(timer)
     case 'amrap': return amrapSegmentsOf(timer)
-    case 'countdown': return countdownSegmentsOf(timer)
     case 'emom': return emomSegmentsOf(timer)
     case 'tabata': return tabataSegmentsOf(timer)
   }

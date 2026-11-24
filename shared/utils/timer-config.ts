@@ -21,12 +21,7 @@ export interface TabataTimer {
   restSeconds: number
 }
 
-export interface CountdownTimer {
-  type: 'countdown'
-  durationSeconds: number
-}
-
-export type TimerConfig = ForTimeTimer | AmrapTimer | EmomTimer | TabataTimer | CountdownTimer
+export type TimerConfig = ForTimeTimer | AmrapTimer | EmomTimer | TabataTimer
 
 export type TimerType = TimerConfig['type']
 

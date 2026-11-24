@@ -34,8 +34,7 @@ const RULES_BY_TYPE: Record<TimerType, FieldRule[]> = {
   for_time: [secondsRule('capSeconds', true)],
   amrap: [secondsRule('durationSeconds')],
   emom: [roundsRule, secondsRule('intervalSeconds')],
-  tabata: [roundsRule, secondsRule('workSeconds'), secondsRule('restSeconds')],
-  countdown: [secondsRule('durationSeconds')]
+  tabata: [roundsRule, secondsRule('workSeconds'), secondsRule('restSeconds')]
 }
 
 const problemOf = (value: unknown, { minimum, maximum }: FieldRule): TimerConfigProblem | null => {

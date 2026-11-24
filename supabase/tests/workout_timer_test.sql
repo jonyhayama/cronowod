@@ -31,11 +31,6 @@ select lives_ok(
 );
 
 select lives_ok(
-  $$insert into public.workouts (gym_id, title, timer) values (tests.id_of('Box'), 'Warm-up', '{"type": "countdown", "durationSeconds": 300}')$$,
-  'a countdown timer is accepted'
-);
-
-select lives_ok(
   $$insert into public.workouts (gym_id, title, timer) values (tests.id_of('Box'), 'Marathon', '{"type": "emom", "rounds": 99, "intervalSeconds": 14400}')$$,
   'a timer at the maximum rounds and seconds is accepted'
 );
@@ -45,6 +40,13 @@ select throws_ok(
   '23514',
   'new row for relation "workouts" violates check constraint "workouts_timer_is_valid"',
   'a timer of an unknown type is rejected'
+);
+
+select throws_ok(
+  $$insert into public.workouts (gym_id, title, timer) values (tests.id_of('Box'), 'Warm-up', '{"type": "countdown", "durationSeconds": 300}')$$,
+  '23514',
+  'new row for relation "workouts" violates check constraint "workouts_timer_is_valid"',
+  'a countdown timer, a type that no longer exists, is rejected'
 );
 
 select throws_ok(
@@ -83,21 +85,21 @@ select throws_ok(
 );
 
 select throws_ok(
-  $$insert into public.workouts (gym_id, title, timer) values (tests.id_of('Box'), 'Broken', '{"type": "countdown", "durationSeconds": -30}')$$,
+  $$insert into public.workouts (gym_id, title, timer) values (tests.id_of('Box'), 'Broken', '{"type": "amrap", "durationSeconds": -30}')$$,
   '23514',
   'new row for relation "workouts" violates check constraint "workouts_timer_is_valid"',
   'a negative duration is rejected'
 );
 
 select throws_ok(
-  $$insert into public.workouts (gym_id, title, timer) values (tests.id_of('Box'), 'Broken', '{"type": "countdown", "durationSeconds": 30.5}')$$,
+  $$insert into public.workouts (gym_id, title, timer) values (tests.id_of('Box'), 'Broken', '{"type": "amrap", "durationSeconds": 30.5}')$$,
   '23514',
   'new row for relation "workouts" violates check constraint "workouts_timer_is_valid"',
   'a fractional duration is rejected'
 );
 
 select throws_ok(
-  $$insert into public.workouts (gym_id, title, timer) values (tests.id_of('Box'), 'Broken', '{"type": "countdown", "durationSeconds": "30"}')$$,
+  $$insert into public.workouts (gym_id, title, timer) values (tests.id_of('Box'), 'Broken', '{"type": "amrap", "durationSeconds": "30"}')$$,
   '23514',
   'new row for relation "workouts" violates check constraint "workouts_timer_is_valid"',
   'a duration written as text is rejected'
@@ -181,8 +183,8 @@ select throws_ok(
 );
 
 select results_eq(
-  $$update public.workouts set timer = '{"type": "countdown", "durationSeconds": 90}' where id = tests.id_of('Box Workout') returning timer$$,
-  $$values ('{"type": "countdown", "durationSeconds": 90}'::jsonb)$$,
+  $$update public.workouts set timer = '{"type": "for_time", "capSeconds": 90}' where id = tests.id_of('Box Workout') returning timer$$,
+  $$values ('{"type": "for_time", "capSeconds": 90}'::jsonb)$$,
   'editing a workout can change it to another valid timer type'
 );
 

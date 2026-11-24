@@ -74,5 +74,5 @@ values
   (
     '00000000-0000-4000-8000-000000000001', 'Mobilidade',
     E'5 minutos de mobilidade de quadril e ombros',
-    '{"type": "countdown", "durationSeconds": 300}', '00000000-0000-4000-8000-000000000102'
+    '{"type": "for_time", "capSeconds": 300}', '00000000-0000-4000-8000-000000000102'
   );

@@ -26,9 +26,9 @@ test('leaves the cap out of a for time timer when its field is empty', () => {
 })
 
 test('keeps only the fields of the chosen type', () => {
-  const form = formOf({ type: 'countdown', durationSeconds: '5:00', rounds: '8', workSeconds: '0:20' })
+  const form = formOf({ type: 'amrap', durationSeconds: '5:00', rounds: '8', workSeconds: '0:20' })
 
-  assert.deepEqual(timerOfForm(form), { type: 'countdown', durationSeconds: 300 })
+  assert.deepEqual(timerOfForm(form), { type: 'amrap', durationSeconds: 300 })
 })
 
 test('fills a form from a stored timer', () => {
@@ -117,7 +117,7 @@ test('rejects a duration over the maximum', () => {
 
 test('rejects a duration that is not minutes and seconds', () => {
   assert.deepEqual(
-    timerFormErrorsOf(formOf({ type: 'countdown', durationSeconds: '90' })),
+    timerFormErrorsOf(formOf({ type: 'amrap', durationSeconds: '90' })),
     [{ name: 'durationSeconds', message: 'Informe a duração como minutos e segundos, por exemplo 1:30.' }]
   )
 })

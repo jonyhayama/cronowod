@@ -90,7 +90,7 @@ select tests.authenticate_as('coach');
 
 select results_eq(
   $$update public.screens
-    set state = '{"workoutId": null, "workout": null, "timer": {"type": "countdown", "durationSeconds": 60}, "status": "running", "startsAt": "2026-11-18T19:00:00Z", "pausedElapsedMs": 0}'
+    set state = '{"workoutId": null, "workout": null, "timer": {"type": "amrap", "durationSeconds": 60}, "status": "running", "startsAt": "2026-11-18T19:00:00Z", "pausedElapsedMs": 0}'
     where id = tests.id_of('Box TV')
     returning state ->> 'status'$$,
   $$values ('running')$$,
@@ -141,7 +141,7 @@ select tests.authenticate_as('admin');
 
 select results_eq(
   $$update public.screens
-    set state = '{"workoutId": null, "workout": null, "timer": {"type": "countdown", "durationSeconds": 60}, "status": "paused", "pausedElapsedMs": 1500}'
+    set state = '{"workoutId": null, "workout": null, "timer": {"type": "amrap", "durationSeconds": 60}, "status": "paused", "pausedElapsedMs": 1500}'
     where id = tests.id_of('Box TV')
     returning state ->> 'status'$$,
   $$values ('paused')$$,
@@ -281,7 +281,7 @@ select tests.authenticate_as('admin');
 
 select results_eq(
   $$select name, state from public.screens where id = tests.id_of('Box TV')$$,
-  $$values ('Main TV', '{"workoutId": null, "workout": null, "timer": {"type": "countdown", "durationSeconds": 60}, "status": "paused", "pausedElapsedMs": 1500}'::jsonb)$$,
+  $$values ('Main TV', '{"workoutId": null, "workout": null, "timer": {"type": "amrap", "durationSeconds": 60}, "status": "paused", "pausedElapsedMs": 1500}'::jsonb)$$,
   'denied writes leave the screen as the admin last set it'
 );
 

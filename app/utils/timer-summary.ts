@@ -7,7 +7,6 @@ const detailsOf = (timer: TimerConfig) => {
     case 'for_time':
       return timer.capSeconds === undefined ? null : `limite ${durationTextOf(timer.capSeconds)}`
     case 'amrap':
-    case 'countdown':
       return durationTextOf(timer.durationSeconds)
     case 'emom':
       return `${timer.rounds} × ${durationTextOf(timer.intervalSeconds)}`
