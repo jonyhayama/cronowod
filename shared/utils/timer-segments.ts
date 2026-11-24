@@ -22,9 +22,13 @@ const segmentOf = (phase: TimerSegmentPhase, round: number | null, seconds: numb
 
 const roundsOf = (count: number) => Array.from({ length: count }, (_, index) => index + 1)
 
-const forTimeSegmentsOf = (timer: ForTimeTimer) => [segmentOf('work', null, timer.capSeconds ?? Infinity, 'up')]
+const countUpSegmentsOf = (endSeconds: number) => [segmentOf('work', null, endSeconds, 'up')]
 
-const durationSegmentsOf = (timer: AmrapTimer | CountdownTimer) => [segmentOf('work', null, timer.durationSeconds, 'down')]
+const forTimeSegmentsOf = (timer: ForTimeTimer) => countUpSegmentsOf(timer.capSeconds ?? Infinity)
+
+const amrapSegmentsOf = (timer: AmrapTimer) => countUpSegmentsOf(timer.durationSeconds)
+
+const countdownSegmentsOf = (timer: CountdownTimer) => [segmentOf('work', null, timer.durationSeconds, 'down')]
 
 const emomSegmentsOf = (timer: EmomTimer) =>
   roundsOf(timer.rounds).map(round => segmentOf('work', round, timer.intervalSeconds, 'down'))
@@ -40,8 +44,8 @@ const tabataSegmentsOf = (timer: TabataTimer) => roundsOf(timer.rounds).flatMap(
 export const timerSegmentsOf = (timer: TimerConfig): TimerSegment[] => {
   switch (timer.type) {
     case 'for_time': return forTimeSegmentsOf(timer)
-    case 'amrap':
-    case 'countdown': return durationSegmentsOf(timer)
+    case 'amrap': return amrapSegmentsOf(timer)
+    case 'countdown': return countdownSegmentsOf(timer)
     case 'emom': return emomSegmentsOf(timer)
     case 'tabata': return tabataSegmentsOf(timer)
   }
