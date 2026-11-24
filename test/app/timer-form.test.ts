@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { completeTimerOf, emptyTimerForm, timerFormErrorsOf, timerFormOf, timerOfForm, withTabataDefaults } from '../../app/utils/timer-form.ts'
+import { completeTimerOf, emptyTimerForm, timerFormErrorsOf, timerFormOf, timerOfForm, withTimerDefaults } from '../../app/utils/timer-form.ts'
 import type { TimerFormState } from '../../app/utils/timer-form.ts'
 
 const formOf = (fields: Partial<TimerFormState>): TimerFormState => ({ ...emptyTimerForm(), ...fields })
@@ -45,19 +45,35 @@ test('round-trips a timer through the form', () => {
 })
 
 test('fills the empty tabata fields with the default 8 rounds of 0:20 work and 0:10 rest', () => {
-  const { rounds, workSeconds, restSeconds } = withTabataDefaults(formOf({ type: 'tabata' }))
+  const { rounds, workSeconds, restSeconds } = withTimerDefaults(formOf({ type: 'tabata' }))
 
   assert.deepEqual([rounds, workSeconds, restSeconds], ['8', '0:20', '0:10'])
 })
 
 test('keeps the tabata fields the coach already filled in', () => {
-  const { rounds, workSeconds, restSeconds } = withTabataDefaults(formOf({ type: 'tabata', rounds: '5', workSeconds: '0:30' }))
+  const { rounds, workSeconds, restSeconds } = withTimerDefaults(formOf({ type: 'tabata', rounds: '5', workSeconds: '0:30' }))
 
   assert.deepEqual([rounds, workSeconds, restSeconds], ['5', '0:30', '0:10'])
 })
 
-test('keeps the other fields of a larger form when filling the tabata defaults', () => {
-  assert.equal(withTabataDefaults({ ...formOf({ type: 'tabata' }), title: 'Squats' }).title, 'Squats')
+test('fills an empty emom interval with one minute and leaves its rounds blank', () => {
+  const { rounds, intervalSeconds } = withTimerDefaults(formOf({ type: 'emom' }))
+
+  assert.deepEqual([rounds, intervalSeconds], ['', '1:00'])
+})
+
+test('keeps the emom interval the coach already filled in', () => {
+  assert.equal(withTimerDefaults(formOf({ type: 'emom', intervalSeconds: '2:00' })).intervalSeconds, '2:00')
+})
+
+test('leaves a form unchanged when its timer type has no defaults', () => {
+  const form = formOf({ type: 'amrap' })
+
+  assert.deepEqual(withTimerDefaults(form), form)
+})
+
+test('keeps the other fields of a larger form when filling the timer defaults', () => {
+  assert.equal(withTimerDefaults({ ...formOf({ type: 'tabata' }), title: 'Squats' }).title, 'Squats')
 })
 
 test('accepts a complete timer form', () => {

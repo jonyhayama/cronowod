@@ -31,3 +31,5 @@ export type TimerConfig = ForTimeTimer | AmrapTimer | EmomTimer | TabataTimer | 
 export type TimerType = TimerConfig['type']
 
 export const DEFAULT_TABATA_TIMER: TabataTimer = { type: 'tabata', rounds: 8, workSeconds: 20, restSeconds: 10 }
+
+export const DEFAULT_EMOM_INTERVAL_SECONDS = 60

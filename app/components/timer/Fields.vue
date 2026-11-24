@@ -6,8 +6,7 @@ const TIMER_TYPE_OPTIONS = Object.entries(TIMER_TYPE_LABELS).map(([value, label]
 const fields = computed(() => timerFieldsOf(form.value.type) as TimerFormField[])
 
 const changeType = (type: TimerType) => {
-  const changed = { ...form.value, type }
-  form.value = type === 'tabata' ? withTabataDefaults(changed) : changed
+  form.value = withTimerDefaults({ ...form.value, type })
 }
 
 const changeField = (field: TimerFormField, value: string) => {

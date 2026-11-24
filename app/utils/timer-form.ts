@@ -1,5 +1,5 @@
 import type { FormError } from '@nuxt/ui'
-import { DEFAULT_TABATA_TIMER } from '../../shared/utils/timer-config.ts'
+import { DEFAULT_EMOM_INTERVAL_SECONDS, DEFAULT_TABATA_TIMER } from '../../shared/utils/timer-config.ts'
 import type { TimerConfig, TimerType } from '../../shared/utils/timer-config.ts'
 import { MAX_TIMER_ROUNDS, MAX_TIMER_SECONDS, timerConfigErrorsOf, timerFieldsOf } from '../../shared/utils/timer-validation.ts'
 import type { TimerConfigError, TimerConfigField, TimerConfigProblem } from '../../shared/utils/timer-validation.ts'
@@ -64,12 +64,19 @@ export const timerFormOf = (timer: TimerConfig): TimerFormState => {
   }
 }
 
-export const withTabataDefaults = <Form extends TimerFormState>(form: Form): Form => ({
-  ...form,
-  rounds: form.rounds || String(DEFAULT_TABATA_TIMER.rounds),
-  workSeconds: form.workSeconds || durationTextOf(DEFAULT_TABATA_TIMER.workSeconds),
-  restSeconds: form.restSeconds || durationTextOf(DEFAULT_TABATA_TIMER.restSeconds)
-})
+const DEFAULT_FIELDS_BY_TYPE: Partial<Record<TimerType, Partial<Record<TimerFormField, number>>>> = {
+  emom: { intervalSeconds: DEFAULT_EMOM_INTERVAL_SECONDS },
+  tabata: {
+    rounds: DEFAULT_TABATA_TIMER.rounds,
+    workSeconds: DEFAULT_TABATA_TIMER.workSeconds,
+    restSeconds: DEFAULT_TABATA_TIMER.restSeconds
+  }
+}
+
+export const withTimerDefaults = <Form extends TimerFormState>(form: Form): Form => {
+  const defaults = Object.entries(DEFAULT_FIELDS_BY_TYPE[form.type] ?? {}) as [TimerFormField, number][]
+  return { ...form, ...Object.fromEntries(defaults.map(([field, value]) => [field, form[field] || fieldTextOf(field, value)])) }
+}
 
 const numberOfField = (field: TimerFormField, text: string) => {
   if (field === 'rounds') return WHOLE_NUMBER_PATTERN.test(text.trim()) ? Number(text) : Number.NaN
