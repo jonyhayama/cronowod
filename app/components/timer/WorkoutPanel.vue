@@ -23,15 +23,9 @@ watch(fit, current => emit('fit', current), { immediate: true })
 
 <template>
   <section
-    class="relative flex shrink-0 flex-col border-r border-neutral-800 bg-neutral-950"
+    class="flex shrink-0 flex-col border-r border-neutral-800 bg-neutral-950"
     :style="{ width: `${panelWidthOf(workout)}%` }"
   >
-    <div
-      v-if="$slots.default"
-      class="absolute right-[calc(2*var(--tv-h))] top-[calc(2*var(--tv-h))] flex gap-(--tv-h) opacity-50 focus-within:opacity-100 hover:opacity-100"
-    >
-      <slot />
-    </div>
     <div
       ref="box"
       class="min-h-0 flex-1 overflow-auto px-[calc(4*var(--tv-h))] pb-[calc(4*var(--tv-h))] pt-[calc(10*var(--tv-h))] text-white"
