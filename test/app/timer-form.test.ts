@@ -8,6 +8,7 @@ const formOf = (fields: Partial<TimerFormState>): TimerFormState => ({ ...emptyT
 test('starts an empty timer form as a for time with every field blank', () => {
   assert.deepEqual(emptyTimerForm(), {
     type: 'for_time',
+    name: '',
     rounds: '',
     durationSeconds: '',
     capSeconds: '',
@@ -31,10 +32,34 @@ test('keeps only the fields of the chosen type', () => {
   assert.deepEqual(timerOfForm(form), { type: 'amrap', durationSeconds: 300 })
 })
 
+test('names the timer with the text the coach typed, trimmed', () => {
+  assert.deepEqual(
+    timerOfForm(formOf({ type: 'tabata', name: '  On/Off ', rounds: '5', workSeconds: '1:00', restSeconds: '1:00' })),
+    { type: 'tabata', name: 'On/Off', rounds: 5, workSeconds: 60, restSeconds: 60 }
+  )
+})
+
+test('leaves the name out of the timer when its field is blank', () => {
+  assert.deepEqual(timerOfForm(formOf({ type: 'amrap', name: '  ', durationSeconds: '20:00' })), { type: 'amrap', durationSeconds: 1200 })
+})
+
+test('keeps the name when the coach switches to another timer type', () => {
+  const form = withTimerDefaults({ ...formOf({ type: 'amrap', name: 'On/Off', durationSeconds: '20:00' }), type: 'tabata' })
+
+  assert.deepEqual(timerOfForm(form), { type: 'tabata', name: 'On/Off', rounds: 8, workSeconds: 20, restSeconds: 10 })
+})
+
 test('fills a form from a stored timer', () => {
   assert.deepEqual(
     timerFormOf({ type: 'tabata', rounds: 8, workSeconds: 20, restSeconds: 10 }),
     formOf({ type: 'tabata', rounds: '8', workSeconds: '0:20', restSeconds: '0:10' })
+  )
+})
+
+test('fills the name of a form from a stored timer', () => {
+  assert.deepEqual(
+    timerFormOf({ type: 'amrap', name: 'Cindy', durationSeconds: 1200 }),
+    formOf({ type: 'amrap', name: 'Cindy', durationSeconds: '20:00' })
   )
 })
 
@@ -129,6 +154,17 @@ test('rejects a for time cap of 0:00 but accepts it empty', () => {
     [timerFormErrorsOf(formOf({ type: 'for_time', capSeconds: '0:00' })), timerFormErrorsOf(formOf({ type: 'for_time' }))],
     [[{ name: 'capSeconds', message: 'A duração precisa ser maior que 0:00.' }], []]
   )
+})
+
+test('rejects a name over 20 characters', () => {
+  assert.deepEqual(
+    timerFormErrorsOf(formOf({ type: 'for_time', name: 'Aquecimento completo!' })),
+    [{ name: 'name', message: 'Use no máximo 20 caracteres.' }]
+  )
+})
+
+test('counts each emoji in a name as one character', () => {
+  assert.deepEqual(timerFormErrorsOf(formOf({ type: 'for_time', name: '💪'.repeat(20) })), [])
 })
 
 test('reports every invalid timer field of a tabata at once', () => {

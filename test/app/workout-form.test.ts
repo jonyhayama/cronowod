@@ -47,6 +47,12 @@ test('round-trips a workout through the form', () => {
   assert.deepEqual(workoutInputOf(workoutFormOf(workout)), workout)
 })
 
+test('round-trips a workout whose timer has a name for the TV', () => {
+  const workout = { title: 'Intervalado', description: '1 min on / 1 min off', timer: { type: 'tabata', name: 'On/Off', rounds: 5, workSeconds: 60, restSeconds: 60 }, font_size: null }
+
+  assert.deepEqual(workoutInputOf(workoutFormOf(workout)), workout)
+})
+
 test('accepts a complete form', () => {
   assert.deepEqual(workoutFormErrorsOf(formOf({ type: 'amrap', durationSeconds: '20:00' })), [])
 })

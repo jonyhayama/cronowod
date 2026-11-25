@@ -1,20 +1,24 @@
-export interface ForTimeTimer {
+interface BaseTimer {
+  name?: string
+}
+
+export interface ForTimeTimer extends BaseTimer {
   type: 'for_time'
   capSeconds?: number
 }
 
-export interface AmrapTimer {
+export interface AmrapTimer extends BaseTimer {
   type: 'amrap'
   durationSeconds: number
 }
 
-export interface EmomTimer {
+export interface EmomTimer extends BaseTimer {
   type: 'emom'
   rounds: number
   intervalSeconds: number
 }
 
-export interface TabataTimer {
+export interface TabataTimer extends BaseTimer {
   type: 'tabata'
   rounds: number
   workSeconds: number

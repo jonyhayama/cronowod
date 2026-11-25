@@ -1,7 +1,7 @@
 begin;
 \ir fixtures.psql
 
-select plan(36);
+select plan(38);
 
 select tests.authenticate_as('coach');
 
@@ -45,6 +45,12 @@ select results_eq(
   $$update public.screens set state = '{"workoutId": "00000000-0000-4000-8000-000000000401", "workout": {"title": "EMOM 10", "description": "12 wall balls", "fontSize": null}, "timer": {"type": "emom", "rounds": 10, "intervalSeconds": 60}, "status": "idle"}' where id = tests.id_of('Box TV') returning state -> 'workout' ->> 'title'$$,
   $$values ('EMOM 10')$$,
   'a workout snapshot that fits its text by itself is accepted'
+);
+
+select results_eq(
+  $$update public.screens set state = '{"workoutId": null, "workout": null, "timer": {"type": "tabata", "rounds": 5, "workSeconds": 60, "restSeconds": 60, "name": "On/Off"}, "status": "idle"}' where id = tests.id_of('Box TV') returning state -> 'timer' ->> 'name'$$,
+  $$values ('On/Off')$$,
+  'a screen whose timer has a name for the TV is accepted'
 );
 
 select results_eq(
@@ -149,6 +155,13 @@ select throws_ok(
   '23514',
   'new row for relation "screens" violates check constraint "screens_state_is_valid"',
   'an idle screen with an invalid timer is rejected'
+);
+
+select throws_ok(
+  $$update public.screens set state = '{"workoutId": null, "workout": null, "timer": {"type": "tabata", "rounds": 5, "workSeconds": 60, "restSeconds": 60, "name": "Aquecimento completo!"}, "status": "idle"}' where id = tests.id_of('Box TV')$$,
+  '23514',
+  'new row for relation "screens" violates check constraint "screens_state_is_valid"',
+  'a screen whose timer name is over 20 characters is rejected'
 );
 
 select throws_ok(

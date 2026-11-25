@@ -1,8 +1,8 @@
 import type { FormError } from '@nuxt/ui'
 import { DEFAULT_EMOM_TIMER, DEFAULT_TABATA_TIMER } from '../../shared/utils/timer-config.ts'
 import type { TimerConfig, TimerType } from '../../shared/utils/timer-config.ts'
-import { MAX_TIMER_ROUNDS, MAX_TIMER_SECONDS, timerConfigErrorsOf, timerFieldsOf } from '../../shared/utils/timer-validation.ts'
-import type { TimerConfigError, TimerConfigField, TimerConfigProblem } from '../../shared/utils/timer-validation.ts'
+import { MAX_TIMER_NAME_LENGTH, MAX_TIMER_ROUNDS, MAX_TIMER_SECONDS, timerConfigErrorsOf, timerFieldsOf } from '../../shared/utils/timer-validation.ts'
+import type { TimerConfigError, TimerConfigField, TimerNameProblem, TimerNumberField, TimerNumberProblem } from '../../shared/utils/timer-validation.ts'
 import { durationTextOf, secondsOfDurationText } from './timer-duration.ts'
 
 export type TimerFormField = Exclude<TimerConfigField, 'type'>
@@ -12,6 +12,7 @@ export interface TimerFormState extends Record<TimerFormField, string> {
 }
 
 export const TIMER_FIELD_LABELS: Record<TimerFormField, string> = {
+  name: 'Nome na TV (opcional)',
   rounds: 'Rounds',
   durationSeconds: 'Duração (mm:ss)',
   capSeconds: 'Cap (mm:ss, opcional)',
@@ -24,27 +25,33 @@ const UNKNOWN_TYPE_MESSAGE = 'Escolha o tipo de timer.'
 
 const WHOLE_NUMBER_PATTERN = /^\d+$/
 
-const OPTIONAL_FIELDS: TimerFormField[] = ['capSeconds']
+const OPTIONAL_FIELDS: TimerFormField[] = ['name', 'capSeconds']
 
 const MAX_DURATION_TEXT = durationTextOf(MAX_TIMER_SECONDS)
 
-const PROBLEM_MESSAGES: Record<'rounds' | 'duration', Record<TimerConfigProblem, string>> = {
+const NUMBER_MESSAGES: Record<'rounds' | 'duration', Record<TimerNumberProblem, string>> = {
   rounds: {
-    unknown_type: UNKNOWN_TYPE_MESSAGE,
     not_whole_number: 'Informe um número inteiro de rounds.',
     too_small: 'Use pelo menos 1 round.',
     too_large: `Use no máximo ${MAX_TIMER_ROUNDS} rounds.`
   },
   duration: {
-    unknown_type: UNKNOWN_TYPE_MESSAGE,
     not_whole_number: 'Informe a duração como minutos e segundos, por exemplo 1:30.',
     too_small: 'A duração precisa ser maior que 0:00.',
     too_large: `Use no máximo ${MAX_DURATION_TEXT}.`
   }
 }
 
+const NAME_MESSAGES: Record<TimerNameProblem, string> = {
+  not_text: 'Escreva o nome como texto.',
+  blank: 'Use pelo menos 1 caractere.',
+  untrimmed: 'Tire os espaços do começo e do fim.',
+  too_long: `Use no máximo ${MAX_TIMER_NAME_LENGTH} caracteres.`
+}
+
 export const emptyTimerForm = (): TimerFormState => ({
   type: 'for_time',
+  name: '',
   rounds: '',
   durationSeconds: '',
   capSeconds: '',
@@ -53,18 +60,19 @@ export const emptyTimerForm = (): TimerFormState => ({
   restSeconds: ''
 })
 
-const fieldTextOf = (field: TimerFormField, value: number) => field === 'rounds' ? String(value) : durationTextOf(value)
+const fieldTextOf = (field: TimerNumberField, value: number) => field === 'rounds' ? String(value) : durationTextOf(value)
 
-export const timerFormOf = (timer: TimerConfig): TimerFormState => {
-  const fields = Object.entries(timer).filter(([field]) => field !== 'type') as [TimerFormField, number][]
+export const timerFormOf = ({ type, name = '', ...numbers }: TimerConfig): TimerFormState => {
+  const fields = Object.entries(numbers) as [TimerNumberField, number][]
   return {
     ...emptyTimerForm(),
-    type: timer.type,
+    type,
+    name,
     ...Object.fromEntries(fields.map(([field, value]) => [field, fieldTextOf(field, value)]))
   }
 }
 
-const DEFAULT_FIELDS_BY_TYPE: Partial<Record<TimerType, Partial<Record<TimerFormField, number>>>> = {
+const DEFAULT_FIELDS_BY_TYPE: Partial<Record<TimerType, Partial<Record<TimerNumberField, number>>>> = {
   emom: {
     rounds: DEFAULT_EMOM_TIMER.rounds,
     intervalSeconds: DEFAULT_EMOM_TIMER.intervalSeconds
@@ -77,11 +85,12 @@ const DEFAULT_FIELDS_BY_TYPE: Partial<Record<TimerType, Partial<Record<TimerForm
 }
 
 export const withTimerDefaults = <Form extends TimerFormState>(form: Form): Form => {
-  const defaults = Object.entries(DEFAULT_FIELDS_BY_TYPE[form.type] ?? {}) as [TimerFormField, number][]
+  const defaults = Object.entries(DEFAULT_FIELDS_BY_TYPE[form.type] ?? {}) as [TimerNumberField, number][]
   return { ...form, ...Object.fromEntries(defaults.map(([field, value]) => [field, form[field] || fieldTextOf(field, value)])) }
 }
 
-const numberOfField = (field: TimerFormField, text: string) => {
+const valueOfField = (field: TimerFormField, text: string) => {
+  if (field === 'name') return text.trim()
   if (field === 'rounds') return WHOLE_NUMBER_PATTERN.test(text.trim()) ? Number(text) : Number.NaN
   return secondsOfDurationText(text) ?? Number.NaN
 }
@@ -89,13 +98,19 @@ const numberOfField = (field: TimerFormField, text: string) => {
 const isSkipped = (field: TimerFormField, text: string) => OPTIONAL_FIELDS.includes(field) && !text.trim()
 
 const timerDraftOf = (form: TimerFormState) => {
-  const fields = timerFieldsOf(form.type) as TimerFormField[]
-  const entries = fields.filter(field => !isSkipped(field, form[field])).map(field => [field, numberOfField(field, form[field])])
+  const fields: TimerFormField[] = ['name', ...timerFieldsOf(form.type)]
+  const entries = fields.filter(field => !isSkipped(field, form[field])).map(field => [field, valueOfField(field, form[field])])
   return { type: form.type, ...Object.fromEntries(entries) }
 }
 
-const messageOf = ({ field, problem }: TimerConfigError) =>
-  PROBLEM_MESSAGES[field === 'rounds' ? 'rounds' : 'duration'][problem]
+const messageOf = (error: TimerConfigError) => {
+  switch (error.field) {
+    case 'type': return UNKNOWN_TYPE_MESSAGE
+    case 'name': return NAME_MESSAGES[error.problem]
+    case 'rounds': return NUMBER_MESSAGES.rounds[error.problem]
+    default: return NUMBER_MESSAGES.duration[error.problem]
+  }
+}
 
 export const timerFormErrorsOf = (form: Partial<TimerFormState>): FormError[] =>
   timerConfigErrorsOf(timerDraftOf(form as TimerFormState)).map(error => ({ name: error.field, message: messageOf(error) }))

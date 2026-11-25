@@ -3,7 +3,7 @@ const form = defineModel<Form>({ required: true })
 
 const TIMER_TYPE_OPTIONS = Object.entries(TIMER_TYPE_LABELS).map(([value, label]) => ({ value, label }))
 
-const fields = computed(() => timerFieldsOf(form.value.type) as TimerFormField[])
+const fields = computed(() => timerFieldsOf(form.value.type))
 
 const changeType = (type: TimerType) => {
   form.value = withTimerDefaults({ ...form.value, type })
@@ -24,6 +24,18 @@ const changeField = (field: TimerFormField, value: string) => {
       :items="TIMER_TYPE_OPTIONS"
       class="w-full"
       @update:model-value="type => changeType(type as TimerType)"
+    />
+  </UFormField>
+  <UFormField
+    :label="TIMER_FIELD_LABELS.name"
+    name="name"
+  >
+    <UInput
+      :model-value="form.name"
+      :placeholder="TIMER_TYPE_LABELS[form.type]"
+      autocomplete="off"
+      class="w-full"
+      @update:model-value="value => changeField('name', String(value))"
     />
   </UFormField>
   <UFormField

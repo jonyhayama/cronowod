@@ -1,7 +1,7 @@
 begin;
 \ir fixtures.psql
 
-select plan(29);
+select plan(36);
 
 select tests.authenticate_as('coach');
 
@@ -33,6 +33,16 @@ select lives_ok(
 select lives_ok(
   $$insert into public.workouts (gym_id, title, timer) values (tests.id_of('Box'), 'Marathon', '{"type": "emom", "rounds": 99, "intervalSeconds": 14400}')$$,
   'a timer at the maximum rounds and seconds is accepted'
+);
+
+select lives_ok(
+  $$insert into public.workouts (gym_id, title, timer) values (tests.id_of('Box'), 'On/Off', '{"type": "tabata", "rounds": 5, "workSeconds": 60, "restSeconds": 60, "name": "On/Off"}')$$,
+  'a tabata timer with a name for the TV is accepted'
+);
+
+select lives_ok(
+  $$insert into public.workouts (gym_id, title, timer) values (tests.id_of('Box'), 'Emoji', '{"type": "for_time", "name": "💪💪💪💪💪💪💪💪💪💪💪💪💪💪💪💪💪💪💪💪"}')$$,
+  'a name of 20 emoji is accepted, counting each emoji as one character'
 );
 
 select throws_ok(
@@ -173,6 +183,41 @@ select throws_ok(
   '23514',
   'new row for relation "workouts" violates check constraint "workouts_timer_is_valid"',
   'a tabata timer without rounds is rejected'
+);
+
+select throws_ok(
+  $$insert into public.workouts (gym_id, title, timer) values (tests.id_of('Box'), 'Broken', '{"type": "for_time", "name": "Aquecimento completo!"}')$$,
+  '23514',
+  'new row for relation "workouts" violates check constraint "workouts_timer_is_valid"',
+  'a name over 20 characters is rejected'
+);
+
+select throws_ok(
+  $$insert into public.workouts (gym_id, title, timer) values (tests.id_of('Box'), 'Broken', '{"type": "for_time", "name": ""}')$$,
+  '23514',
+  'new row for relation "workouts" violates check constraint "workouts_timer_is_valid"',
+  'an empty name is rejected'
+);
+
+select throws_ok(
+  $$insert into public.workouts (gym_id, title, timer) values (tests.id_of('Box'), 'Broken', '{"type": "for_time", "name": "On/Off "}')$$,
+  '23514',
+  'new row for relation "workouts" violates check constraint "workouts_timer_is_valid"',
+  'a name with a trailing space is rejected'
+);
+
+select throws_ok(
+  $$insert into public.workouts (gym_id, title, timer) values (tests.id_of('Box'), 'Broken', '{"type": "for_time", "name": "On/Off\u00a0"}')$$,
+  '23514',
+  'new row for relation "workouts" violates check constraint "workouts_timer_is_valid"',
+  'a name ending in a no-break space is rejected'
+);
+
+select throws_ok(
+  $$insert into public.workouts (gym_id, title, timer) values (tests.id_of('Box'), 'Broken', '{"type": "for_time", "name": 5}')$$,
+  '23514',
+  'new row for relation "workouts" violates check constraint "workouts_timer_is_valid"',
+  'a name that is a number is rejected'
 );
 
 select throws_ok(

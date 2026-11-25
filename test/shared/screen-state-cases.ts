@@ -1,4 +1,5 @@
 import { WORKOUT_FONT_SIZE_CASES } from './workout-font-size-cases.ts'
+import { MAX_TIMER_NAME_LENGTH } from '../../shared/utils/timer-validation.ts'
 
 export interface ScreenStateCase {
   name: string
@@ -53,6 +54,8 @@ export const SCREEN_STATE_CASES: ScreenStateCase[] = [
   { name: 'a paused screen without a timer', state: { ...PAUSED, timer: null }, valid: false },
   { name: 'an idle screen with an invalid timer', state: { ...LOADED, timer: { type: 'emom', rounds: 0, intervalSeconds: 60 } }, valid: false },
   { name: 'a running screen with an invalid timer', state: { ...RUNNING, timer: { type: 'stopwatch' } }, valid: false },
+  { name: 'a running screen whose timer has a name for the TV', state: { ...RUNNING, timer: { ...EMOM_TIMER, name: 'On/Off' } }, valid: true },
+  { name: 'an idle screen whose timer name is too long', state: { ...LOADED, timer: { ...EMOM_TIMER, name: 'A'.repeat(MAX_TIMER_NAME_LENGTH + 1) } }, valid: false },
   { name: 'a state missing the timer field', state: without(EMPTY, 'timer'), valid: false },
   { name: 'a state missing the workout id field', state: without(EMPTY, 'workoutId'), valid: false },
   { name: 'a state missing the workout field', state: without(EMPTY, 'workout'), valid: false },

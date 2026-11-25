@@ -31,7 +31,7 @@ const detailsOf = (timer: TimerConfig, withRounds: boolean) => {
 }
 
 const summaryOf = (timer: TimerConfig, withRounds: boolean) =>
-  [TIMER_TYPE_LABELS[timer.type], detailsOf(timer, withRounds)].filter(Boolean).join(' · ')
+  [timer.name ?? TIMER_TYPE_LABELS[timer.type], detailsOf(timer, withRounds)].filter(Boolean).join(' · ')
 
 export const timerSummaryOf = (timer: TimerConfig) => summaryOf(timer, true)
 
