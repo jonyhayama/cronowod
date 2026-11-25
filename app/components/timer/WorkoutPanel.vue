@@ -25,7 +25,7 @@ watch(fit, current => emit('fit', current), { immediate: true })
     </div>
     <div
       ref="box"
-      class="min-h-0 flex-1 overflow-auto px-[calc(4*var(--tv-h))] pb-[calc(4*var(--tv-h))] pt-[calc(10*var(--tv-h))] leading-tight text-white"
+      class="min-h-0 flex-1 overflow-auto px-[calc(4*var(--tv-h))] pb-[calc(4*var(--tv-h))] pt-[calc(10*var(--tv-h))] leading-snug text-white"
       :style="{ fontSize: fontSizeCssOf(fit.size) }"
     >
       <h2 class="mb-[0.6em] text-[1.25em] font-bold">
