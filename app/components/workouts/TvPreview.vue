@@ -7,6 +7,17 @@ const props = defineProps<{
 }>()
 
 const fontSize = defineModel<number | null>('fontSize', { required: true })
+const showTitle = defineModel<boolean>('showTitle', { required: true })
+const lineHeight = defineModel<number | null>('lineHeight', { required: true })
+const panelWidth = defineModel<number | null>('panelWidth', { required: true })
+
+const shownWorkout = computed(() => ({
+  ...props.workout,
+  showTitle: showTitle.value,
+  lineHeight: lineHeight.value,
+  panelWidth: panelWidth.value
+}))
+const titleSwitchId = useId()
 
 const fit = shallowRef<FontSizeFit | null>(null)
 
@@ -93,7 +104,7 @@ onKeyStroke('Escape', () => {
     >
       <TimerStage :class="fullScreen ? 'aspect-video w-[min(100cqw,calc(100cqh*16/9))]' : 'aspect-video w-full'">
         <TimerWorkoutPanel
-          :workout="workout"
+          :workout="shownWorkout"
           :font-size="fontSize"
           @fit="current => fit = current"
         />
@@ -101,7 +112,7 @@ onKeyStroke('Escape', () => {
           v-if="timer && display"
           :timer="timer"
           :display="display"
-          beside-workout
+          :panel-width="panelWidthOf(shownWorkout)"
         />
         <section
           v-else
@@ -165,6 +176,36 @@ onKeyStroke('Escape', () => {
       >
         {{ label }}
       </span>
+    </div>
+    <div class="flex flex-wrap items-start gap-x-6 gap-y-3">
+      <div class="flex flex-col gap-1">
+        <label
+          :for="titleSwitchId"
+          class="text-xs font-medium text-muted"
+        >
+          Título
+        </label>
+        <div class="flex h-8 items-center">
+          <USwitch
+            :id="titleSwitchId"
+            v-model="showTitle"
+          />
+        </div>
+      </div>
+      <WorkoutsSettingStepper
+        v-model="lineHeight"
+        label="Linhas"
+        decrease-label="Aproximar as linhas"
+        increase-label="Afastar as linhas"
+        :setting="LINE_HEIGHT_SETTING"
+      />
+      <WorkoutsSettingStepper
+        v-model="panelWidth"
+        label="Largura"
+        decrease-label="Estreitar o painel do treino"
+        increase-label="Alargar o painel do treino"
+        :setting="PANEL_WIDTH_SETTING"
+      />
     </div>
     <UAlert
       v-if="fit?.overflows"

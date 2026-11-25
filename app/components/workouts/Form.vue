@@ -46,6 +46,9 @@ const submit = (event: FormSubmitEvent<WorkoutFormState>) => props.save(workoutI
     </UFormField>
     <WorkoutsTvPreview
       v-model:font-size="form.fontSize"
+      v-model:show-title="form.showTitle"
+      v-model:line-height="form.lineHeight"
+      v-model:panel-width="form.panelWidth"
       :workout="previewWorkout"
       :timer="previewTimer"
     />

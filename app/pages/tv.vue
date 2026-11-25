@@ -66,7 +66,7 @@ const startTv = () => {
         <TimerScreen
           :timer="screenState.timer"
           :display="display"
-          :beside-workout="!!screenState.workout"
+          :panel-width="screenState.workout && panelWidthOf(screenState.workout)"
         />
       </template>
       <TvIdleScreen

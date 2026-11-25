@@ -9,14 +9,23 @@ const emit = defineEmits<{
 }>()
 
 const box = useTemplateRef<HTMLElement>('box')
+const showTitle = computed(() => showsTitle(props.workout))
+const lineHeight = computed(() => lineHeightOf(props.workout))
 const lines = computed(() => descriptionLinesOf(props.workout.description))
-const fit = useFittedFontSize(box, () => `${props.workout.title}\n${props.workout.description}`, () => props.fontSize)
+const fit = useFittedFontSize(
+  box,
+  () => [props.workout.title, props.workout.description, showTitle.value, lineHeight.value],
+  () => props.fontSize
+)
 
 watch(fit, current => emit('fit', current), { immediate: true })
 </script>
 
 <template>
-  <section class="relative flex w-2/5 shrink-0 flex-col border-r border-neutral-800 bg-neutral-950">
+  <section
+    class="relative flex shrink-0 flex-col border-r border-neutral-800 bg-neutral-950"
+    :style="{ width: `${panelWidthOf(workout)}%` }"
+  >
     <div
       v-if="$slots.default"
       class="absolute right-[calc(2*var(--tv-h))] top-[calc(2*var(--tv-h))] flex gap-(--tv-h) opacity-50 focus-within:opacity-100 hover:opacity-100"
@@ -25,10 +34,13 @@ watch(fit, current => emit('fit', current), { immediate: true })
     </div>
     <div
       ref="box"
-      class="min-h-0 flex-1 overflow-auto px-[calc(4*var(--tv-h))] pb-[calc(4*var(--tv-h))] pt-[calc(10*var(--tv-h))] leading-snug text-white"
-      :style="{ fontSize: fontSizeCssOf(fit.size) }"
+      class="min-h-0 flex-1 overflow-auto px-[calc(4*var(--tv-h))] pb-[calc(4*var(--tv-h))] pt-[calc(10*var(--tv-h))] text-white"
+      :style="{ fontSize: fontSizeCssOf(fit.size), lineHeight }"
     >
-      <h2 class="mb-[0.6em] text-[1.25em] font-bold">
+      <h2
+        v-if="showTitle"
+        class="mb-[0.6em] text-[1.25em] font-bold"
+      >
         {{ workout.title }}
       </h2>
       <div

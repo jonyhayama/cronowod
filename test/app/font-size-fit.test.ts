@@ -52,3 +52,16 @@ test('steps a size up or down by whole steps', () => {
 test('keeps a stepped size within the range', () => {
   assert.deepEqual([steppedSize(RANGE, 12, 1), steppedSize(RANGE, 2, -1)], [12, 2])
 })
+
+test('steps by tenths to the tenth itself, without binary rounding error', () => {
+  const tenths = { min: 1.1, max: 1.8, step: 0.1 }
+
+  assert.deepEqual(
+    [steppedSize(tenths, 1.1, 1), steppedSize(tenths, 1.2, -1), steppedSize(tenths, 1.3, 1), steppedSize(tenths, 1.6, 1)],
+    [1.2, 1.1, 1.4, 1.7]
+  )
+})
+
+test('keeps a size between steps off the steps as it steps', () => {
+  assert.deepEqual([steppedSize(RANGE, 7.25, 1), steppedSize(RANGE, 7.25, -1)], [7.75, 6.75])
+})

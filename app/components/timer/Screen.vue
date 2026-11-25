@@ -2,7 +2,7 @@
 const props = defineProps<{
   timer: TimerConfig
   display: TimerDisplay
-  besideWorkout: boolean
+  panelWidth: number | null
 }>()
 
 const color = computed(() => TIMER_PHASE_COLORS[props.display.phase])
@@ -19,11 +19,8 @@ const pausing = computed(() => props.display.paused && !props.display.finished)
     </p>
     <p
       class="font-bold leading-none"
-      :class="[
-        color,
-        besideWorkout ? 'text-[length:min(18.5*var(--tv-w),50*var(--tv-h))]' : 'text-[length:min(31*var(--tv-w),50*var(--tv-h))]',
-        { 'animate-pulse': pausing }
-      ]"
+      :class="[color, { 'animate-pulse': pausing }]"
+      :style="{ fontSize: timerDigitsSizeCssOf(panelWidth) }"
     >
       <TimerDigits :text="timerDigitsOf(display)" />
     </p>

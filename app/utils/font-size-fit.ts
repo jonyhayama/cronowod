@@ -27,5 +27,9 @@ const largestFittingIndex = (range: SizeRange, fits: (size: number) => boolean, 
 export const largestFittingSize = (range: SizeRange, fits: (size: number) => boolean) =>
   sizeAt(range, largestFittingIndex(range, fits, 0, stepCountOf(range)))
 
+const SIGNIFICANT_DIGITS = 12
+
+const withoutFloatError = (value: number) => Number(value.toPrecision(SIGNIFICANT_DIGITS))
+
 export const steppedSize = (range: SizeRange, size: number, steps: number) =>
-  Math.min(range.max, Math.max(range.min, size + steps * range.step))
+  Math.min(range.max, Math.max(range.min, withoutFloatError(size + steps * range.step)))

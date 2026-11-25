@@ -21,7 +21,7 @@ const sameFit = (first: FontSizeFit, second: FontSizeFit) => first.size === seco
 
 export const useFittedFontSize = (
   box: MaybeRefOrGetter<HTMLElement | null>,
-  text: () => string,
+  content: () => unknown,
   chosenSize: () => number | null
 ) => {
   const fit = shallowRef<FontSizeFit>({ size: chosenSize() ?? WORKOUT_FONT_SIZE_RANGE.min, overflows: false })
@@ -34,7 +34,7 @@ export const useFittedFontSize = (
     if (!sameFit(fitted, fit.value)) fit.value = fitted
   }
 
-  watch([text, chosenSize], refit, { flush: 'post' })
+  watch([() => JSON.stringify(content()), chosenSize], refit, { flush: 'post' })
   useResizeObserver(box, refit)
   useEventListener(document.fonts, 'loadingdone', refit)
   onMounted(() => document.fonts.ready.then(refit))

@@ -12,7 +12,10 @@ test('builds an emom workout from the form text', () => {
     title: 'Fran',
     description: '  12 wall balls\n\n10 burpees  ',
     timer: { type: 'emom', rounds: 10, intervalSeconds: 60 },
-    font_size: null
+    font_size: null,
+    show_title: true,
+    line_height: null,
+    panel_width: null
   })
 })
 
@@ -26,14 +29,31 @@ test('starts an empty workout form with its text fitting the TV by itself', () =
   assert.equal(emptyWorkoutForm().fontSize, null)
 })
 
+test('starts an empty workout form showing its title, at the default line height and panel width', () => {
+  const { showTitle, lineHeight, panelWidth } = emptyWorkoutForm()
+
+  assert.deepEqual({ showTitle, lineHeight, panelWidth }, { showTitle: true, lineHeight: null, panelWidth: null })
+})
+
 test('fills a form from a stored workout', () => {
-  const form = workoutFormOf({ title: 'Tabata', description: 'Air squats', timer: { type: 'tabata', rounds: 8, workSeconds: 20, restSeconds: 10 }, font_size: 6.5 })
+  const form = workoutFormOf({
+    title: 'Tabata',
+    description: 'Air squats',
+    timer: { type: 'tabata', rounds: 8, workSeconds: 20, restSeconds: 10 },
+    font_size: 6.5,
+    show_title: false,
+    line_height: 1.6,
+    panel_width: 50
+  })
 
   assert.deepEqual(form, {
     ...emptyWorkoutForm(),
     title: 'Tabata',
     description: 'Air squats',
     fontSize: 6.5,
+    showTitle: false,
+    lineHeight: 1.6,
+    panelWidth: 50,
     type: 'tabata',
     rounds: '8',
     workSeconds: '0:20',
@@ -42,13 +62,21 @@ test('fills a form from a stored workout', () => {
 })
 
 test('round-trips a workout through the form', () => {
-  const workout = { title: 'Fran', description: '21-15-9', timer: { type: 'for_time', capSeconds: 600 }, font_size: 7.5 }
+  const workout = { title: 'Fran', description: '21-15-9', timer: { type: 'for_time', capSeconds: 600 }, font_size: 7.5, show_title: false, line_height: 1.2, panel_width: 55 }
 
   assert.deepEqual(workoutInputOf(workoutFormOf(workout)), workout)
 })
 
 test('round-trips a workout whose timer has a name for the TV', () => {
-  const workout = { title: 'Intervalado', description: '1 min on / 1 min off', timer: { type: 'tabata', name: 'On/Off', rounds: 5, workSeconds: 60, restSeconds: 60 }, font_size: null }
+  const workout = {
+    title: 'Intervalado',
+    description: '1 min on / 1 min off',
+    timer: { type: 'tabata', name: 'On/Off', rounds: 5, workSeconds: 60, restSeconds: 60 },
+    font_size: null,
+    show_title: true,
+    line_height: null,
+    panel_width: null
+  }
 
   assert.deepEqual(workoutInputOf(workoutFormOf(workout)), workout)
 })

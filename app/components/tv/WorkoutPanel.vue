@@ -10,7 +10,7 @@ const resizeBy = (steps: number) => {
   if (fit.value) adjustedSize.value = steppedSize(WORKOUT_FONT_SIZE_RANGE, fit.value.size, steps)
 }
 
-watch([() => props.workout.title, () => props.workout.description, () => props.workout.fontSize], () => {
+watch(() => JSON.stringify(props.workout), () => {
   adjustedSize.value = null
 })
 </script>

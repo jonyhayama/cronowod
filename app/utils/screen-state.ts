@@ -33,6 +33,9 @@ export interface LoadableWorkout {
   title: string
   description: string
   font_size: number | null
+  show_title: boolean
+  line_height: number | null
+  panel_width: number | null
 }
 
 export type ScreenBadge = ScreenStatus | 'finished'
@@ -60,7 +63,14 @@ const withTimerState = ({ workoutId, workout, timer }: ScreenState, timerState: 
 
 export const loadScreen = (timer: TimerConfig, workout: LoadableWorkout | null): ScreenCommand => () => ({
   workoutId: workout?.id ?? null,
-  workout: workout && { title: workout.title, description: workout.description, fontSize: workout.font_size },
+  workout: workout && {
+    title: workout.title,
+    description: workout.description,
+    fontSize: workout.font_size,
+    showTitle: workout.show_title,
+    lineHeight: workout.line_height,
+    panelWidth: workout.panel_width
+  },
   timer,
   ...resetTimer()
 })
