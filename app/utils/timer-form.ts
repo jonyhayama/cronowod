@@ -1,5 +1,5 @@
 import type { FormError } from '@nuxt/ui'
-import { DEFAULT_EMOM_INTERVAL_SECONDS, DEFAULT_TABATA_TIMER } from '../../shared/utils/timer-config.ts'
+import { DEFAULT_EMOM_TIMER, DEFAULT_TABATA_TIMER } from '../../shared/utils/timer-config.ts'
 import type { TimerConfig, TimerType } from '../../shared/utils/timer-config.ts'
 import { MAX_TIMER_ROUNDS, MAX_TIMER_SECONDS, timerConfigErrorsOf, timerFieldsOf } from '../../shared/utils/timer-validation.ts'
 import type { TimerConfigError, TimerConfigField, TimerConfigProblem } from '../../shared/utils/timer-validation.ts'
@@ -65,7 +65,10 @@ export const timerFormOf = (timer: TimerConfig): TimerFormState => {
 }
 
 const DEFAULT_FIELDS_BY_TYPE: Partial<Record<TimerType, Partial<Record<TimerFormField, number>>>> = {
-  emom: { intervalSeconds: DEFAULT_EMOM_INTERVAL_SECONDS },
+  emom: {
+    rounds: DEFAULT_EMOM_TIMER.rounds,
+    intervalSeconds: DEFAULT_EMOM_TIMER.intervalSeconds
+  },
   tabata: {
     rounds: DEFAULT_TABATA_TIMER.rounds,
     workSeconds: DEFAULT_TABATA_TIMER.workSeconds,

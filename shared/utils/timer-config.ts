@@ -27,4 +27,4 @@ export type TimerType = TimerConfig['type']
 
 export const DEFAULT_TABATA_TIMER: TabataTimer = { type: 'tabata', rounds: 8, workSeconds: 20, restSeconds: 10 }
 
-export const DEFAULT_EMOM_INTERVAL_SECONDS = 60
+export const DEFAULT_EMOM_TIMER: EmomTimer = { type: 'emom', rounds: 10, intervalSeconds: 60 }

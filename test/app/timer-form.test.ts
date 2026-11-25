@@ -56,14 +56,16 @@ test('keeps the tabata fields the coach already filled in', () => {
   assert.deepEqual([rounds, workSeconds, restSeconds], ['5', '0:30', '0:10'])
 })
 
-test('fills an empty emom interval with one minute and leaves its rounds blank', () => {
+test('fills an empty emom with ten rounds of one minute', () => {
   const { rounds, intervalSeconds } = withTimerDefaults(formOf({ type: 'emom' }))
 
-  assert.deepEqual([rounds, intervalSeconds], ['', '1:00'])
+  assert.deepEqual([rounds, intervalSeconds], ['10', '1:00'])
 })
 
-test('keeps the emom interval the coach already filled in', () => {
-  assert.equal(withTimerDefaults(formOf({ type: 'emom', intervalSeconds: '2:00' })).intervalSeconds, '2:00')
+test('keeps the emom rounds and interval the coach already filled in', () => {
+  const { rounds, intervalSeconds } = withTimerDefaults(formOf({ type: 'emom', rounds: '12', intervalSeconds: '2:00' }))
+
+  assert.deepEqual([rounds, intervalSeconds], ['12', '2:00'])
 })
 
 test('leaves a form unchanged when its timer type has no defaults', () => {
