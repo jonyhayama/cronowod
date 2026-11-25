@@ -9,7 +9,6 @@ const restDisplay: TimerDisplay = {
   totalRounds: 8,
   seconds: 7,
   secondsLeft: 7,
-  counting: 'down',
   paused: false,
   finished: false
 }

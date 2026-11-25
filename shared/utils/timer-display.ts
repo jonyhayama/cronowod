@@ -1,7 +1,7 @@
 import { MS_PER_SECOND, timerSegmentsOf } from './timer-segments.ts'
 import { timerElapsedMsOf, timerLeadInMsOf } from './timer-state.ts'
 import type { TimerConfig } from './timer-config.ts'
-import type { TimerCounting, TimerSegment } from './timer-segments.ts'
+import type { TimerSegment } from './timer-segments.ts'
 import type { TimerState } from './timer-state.ts'
 
 export type TimerPhase = 'idle' | 'lead_in' | 'work' | 'rest' | 'finished'
@@ -12,7 +12,6 @@ export interface TimerDisplay {
   totalRounds: number | null
   seconds: number
   secondsLeft: number | null
-  counting: TimerCounting
   paused: boolean
   finished: boolean
 }
@@ -47,7 +46,6 @@ const segmentDisplayOf = (segments: PlacedSegment[], segment: PlacedSegment, ela
   totalRounds: segments.at(-1)!.round,
   seconds: segmentSecondsAt(segment, elapsedMs),
   secondsLeft: segmentSecondsLeftAt(segment, elapsedMs),
-  counting: segment.counting,
   paused,
   finished: false
 })
@@ -61,8 +59,7 @@ const leadInDisplayOf = (segments: PlacedSegment[], elapsedMs: number, leadInMs:
   ...segmentDisplayOf(segments, segmentAt(segments, elapsedMs) ?? segments.at(-1)!, elapsedMs, false),
   phase: 'lead_in',
   seconds: secondsLeftOf(leadInMs),
-  secondsLeft: secondsLeftOf(leadInMs),
-  counting: 'down'
+  secondsLeft: secondsLeftOf(leadInMs)
 })
 
 const finishedDisplayOf = (segments: PlacedSegment[], paused: boolean): TimerDisplay => {
