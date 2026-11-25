@@ -28,7 +28,7 @@ const pausing = computed(() => props.display.paused && !props.display.finished)
       <TimerDigits :text="timerDigitsOf(display)" />
     </p>
     <p
-      class="text-[length:calc(10*var(--tv-h))] font-bold uppercase leading-none"
+      class="min-h-[1em] text-[length:calc(10*var(--tv-h))] font-bold uppercase leading-none"
       :class="color"
     >
       {{ timerPhaseLabelOf(display) }}

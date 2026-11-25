@@ -5,10 +5,10 @@ export const TIMER_TYPE_LABELS: Record<TimerType, string> = {
   tabata: 'Tabata'
 }
 
-const TIMER_PHASE_LABELS: Record<TimerPhase, string> = {
+const TIMER_PHASE_LABELS: Record<TimerPhase, string | null> = {
   idle: 'Aguardando',
   lead_in: 'Prepare-se',
-  work: 'Trabalho',
+  work: null,
   rest: 'Descanso',
   finished: 'Fim'
 }
