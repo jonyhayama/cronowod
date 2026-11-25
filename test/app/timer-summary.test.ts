@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { timerSummaryOf, tvTimerSummaryOf } from '../../app/utils/timer-summary.ts'
+import { timerSummaryOf, timerSummaryWithoutRoundsOf } from '../../app/utils/timer-summary.ts'
 
 test('summarises an emom as its rounds times its interval', () => {
   assert.equal(timerSummaryOf({ type: 'emom', rounds: 10, intervalSeconds: 60 }), 'EMOM · 10 x 1 min')
@@ -31,11 +31,19 @@ test('writes a duration under a minute as minutes and seconds', () => {
   assert.equal(timerSummaryOf({ type: 'emom', rounds: 5, intervalSeconds: 45 }), 'EMOM · 5 x 0:45')
 })
 
-test('writes the tv summary in capitals but keeps the rounds x lowercase', () => {
-  assert.equal(tvTimerSummaryOf({ type: 'emom', rounds: 10, intervalSeconds: 60 }), 'EMOM · 10 x 1 MIN')
-  assert.equal(tvTimerSummaryOf({ type: 'tabata', rounds: 8, workSeconds: 20, restSeconds: 10 }), 'TABATA · 8 x 0:20 / 0:10')
+test('leaves the rounds out of an emom summary', () => {
+  assert.equal(timerSummaryWithoutRoundsOf({ type: 'emom', rounds: 10, intervalSeconds: 60 }), 'EMOM · 1 min')
 })
 
-test('writes the tv summary of a timer without rounds all in capitals', () => {
-  assert.equal(tvTimerSummaryOf({ type: 'for_time', capSeconds: 600 }), 'FOR TIME · CAP 10 MIN')
+test('leaves the rounds out of a tabata summary', () => {
+  assert.equal(timerSummaryWithoutRoundsOf({ type: 'tabata', rounds: 8, workSeconds: 20, restSeconds: 10 }), 'Tabata · 0:20 / 0:10')
+})
+
+test('keeps the duration of an amrap summary without rounds', () => {
+  assert.equal(timerSummaryWithoutRoundsOf({ type: 'amrap', durationSeconds: 1200 }), 'AMRAP · 20 min')
+})
+
+test('keeps the cap of a for time summary without rounds', () => {
+  assert.equal(timerSummaryWithoutRoundsOf({ type: 'for_time', capSeconds: 600 }), 'For Time · Cap 10 min')
+  assert.equal(timerSummaryWithoutRoundsOf({ type: 'for_time' }), 'For Time')
 })

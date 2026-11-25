@@ -15,7 +15,7 @@ const pausing = computed(() => !!props.display?.paused && !props.display.finishe
   >
     <template v-if="state.timer && display">
       <p class="text-sm font-semibold uppercase tracking-widest text-neutral-400">
-        {{ timerSummaryOf(state.timer) }}
+        {{ timerSummaryWithoutRoundsOf(state.timer) }}
         <span v-if="timerRoundLabelOf(display)"> · {{ timerRoundLabelOf(display) }}</span>
       </p>
       <p

@@ -4,28 +4,35 @@ import { durationTextOf } from './timer-duration.ts'
 
 const SECONDS_PER_MINUTE = 60
 
-const ROUNDS_SEPARATOR = ' x '
-
 const durationLabelOf = (seconds: number) =>
   seconds > 0 && seconds % SECONDS_PER_MINUTE === 0 ? `${seconds / SECONDS_PER_MINUTE} min` : durationTextOf(seconds)
 
-const roundsLabelOf = (rounds: number, eachRound: string) => [rounds, eachRound].join(ROUNDS_SEPARATOR)
+const eachRoundOf = (timer: TimerConfig) => {
+  switch (timer.type) {
+    case 'emom':
+      return durationLabelOf(timer.intervalSeconds)
+    case 'tabata':
+      return `${durationLabelOf(timer.workSeconds)} / ${durationLabelOf(timer.restSeconds)}`
+    default:
+      return null
+  }
+}
 
-const detailsOf = (timer: TimerConfig) => {
+const detailsOf = (timer: TimerConfig, withRounds: boolean) => {
   switch (timer.type) {
     case 'for_time':
       return timer.capSeconds === undefined ? null : `Cap ${durationLabelOf(timer.capSeconds)}`
     case 'amrap':
       return durationLabelOf(timer.durationSeconds)
     case 'emom':
-      return roundsLabelOf(timer.rounds, durationLabelOf(timer.intervalSeconds))
     case 'tabata':
-      return roundsLabelOf(timer.rounds, `${durationLabelOf(timer.workSeconds)} / ${durationLabelOf(timer.restSeconds)}`)
+      return withRounds ? `${timer.rounds} x ${eachRoundOf(timer)}` : eachRoundOf(timer)
   }
 }
 
-export const timerSummaryOf = (timer: TimerConfig) =>
-  [TIMER_TYPE_LABELS[timer.type], detailsOf(timer)].filter(Boolean).join(' · ')
+const summaryOf = (timer: TimerConfig, withRounds: boolean) =>
+  [TIMER_TYPE_LABELS[timer.type], detailsOf(timer, withRounds)].filter(Boolean).join(' · ')
 
-export const tvTimerSummaryOf = (timer: TimerConfig) =>
-  timerSummaryOf(timer).split(ROUNDS_SEPARATOR).map(part => part.toUpperCase()).join(ROUNDS_SEPARATOR)
+export const timerSummaryOf = (timer: TimerConfig) => summaryOf(timer, true)
+
+export const timerSummaryWithoutRoundsOf = (timer: TimerConfig) => summaryOf(timer, false)
