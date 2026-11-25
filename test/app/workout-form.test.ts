@@ -63,7 +63,7 @@ test('reports a blank title before every invalid timer field', () => {
     workoutFormErrorsOf(formOf({ title: '', type: 'tabata', rounds: '0', workSeconds: '0:00', restSeconds: '0:10' })),
     [
       { name: 'title', message: 'Dê um título para o treino.' },
-      { name: 'rounds', message: 'Use pelo menos 1 rodada.' },
+      { name: 'rounds', message: 'Use pelo menos 1 round.' },
       { name: 'workSeconds', message: 'A duração precisa ser maior que 0:00.' }
     ]
   )

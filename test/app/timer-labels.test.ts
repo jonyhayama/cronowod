@@ -14,7 +14,7 @@ const restDisplay: TimerDisplay = {
 }
 
 test('names the round out of the total rounds', () => {
-  assert.equal(timerRoundLabelOf(restDisplay), 'Rodada 2/8')
+  assert.equal(timerRoundLabelOf(restDisplay), 'Round 2/8')
 })
 
 test('has no round label for a timer without rounds', () => {

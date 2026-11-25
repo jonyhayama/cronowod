@@ -12,7 +12,7 @@ export interface TimerFormState extends Record<TimerFormField, string> {
 }
 
 export const TIMER_FIELD_LABELS: Record<TimerFormField, string> = {
-  rounds: 'Rodadas',
+  rounds: 'Rounds',
   durationSeconds: 'Duração (mm:ss)',
   capSeconds: 'Cap (mm:ss, opcional)',
   intervalSeconds: 'Intervalo (mm:ss)',
@@ -31,9 +31,9 @@ const MAX_DURATION_TEXT = durationTextOf(MAX_TIMER_SECONDS)
 const PROBLEM_MESSAGES: Record<'rounds' | 'duration', Record<TimerConfigProblem, string>> = {
   rounds: {
     unknown_type: UNKNOWN_TYPE_MESSAGE,
-    not_whole_number: 'Informe um número inteiro de rodadas.',
-    too_small: 'Use pelo menos 1 rodada.',
-    too_large: `Use no máximo ${MAX_TIMER_ROUNDS} rodadas.`
+    not_whole_number: 'Informe um número inteiro de rounds.',
+    too_small: 'Use pelo menos 1 round.',
+    too_large: `Use no máximo ${MAX_TIMER_ROUNDS} rounds.`
   },
   duration: {
     unknown_type: UNKNOWN_TYPE_MESSAGE,

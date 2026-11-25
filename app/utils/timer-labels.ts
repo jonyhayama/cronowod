@@ -16,7 +16,7 @@ const TIMER_PHASE_LABELS: Record<TimerPhase, string | null> = {
 const PAUSED_LABEL = 'Pausado'
 
 export const timerRoundLabelOf = (display: TimerDisplay) =>
-  display.round === null ? null : `Rodada ${display.round}/${display.totalRounds}`
+  display.round === null ? null : `Round ${display.round}/${display.totalRounds}`
 
 export const timerPhaseLabelOf = (display: TimerDisplay) =>
   display.paused && !display.finished ? PAUSED_LABEL : TIMER_PHASE_LABELS[display.phase]

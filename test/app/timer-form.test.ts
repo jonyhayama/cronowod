@@ -85,21 +85,21 @@ test('accepts a complete timer form', () => {
 test('rejects zero rounds', () => {
   assert.deepEqual(
     timerFormErrorsOf(formOf({ type: 'emom', rounds: '0', intervalSeconds: '1:00' })),
-    [{ name: 'rounds', message: 'Use pelo menos 1 rodada.' }]
+    [{ name: 'rounds', message: 'Use pelo menos 1 round.' }]
   )
 })
 
 test('rejects rounds over the maximum', () => {
   assert.deepEqual(
     timerFormErrorsOf(formOf({ type: 'emom', rounds: '100', intervalSeconds: '1:00' })),
-    [{ name: 'rounds', message: 'Use no máximo 99 rodadas.' }]
+    [{ name: 'rounds', message: 'Use no máximo 99 rounds.' }]
   )
 })
 
 test('rejects rounds that are not a whole number', () => {
   assert.deepEqual(
     timerFormErrorsOf(formOf({ type: 'emom', rounds: '2,5', intervalSeconds: '1:00' })),
-    [{ name: 'rounds', message: 'Informe um número inteiro de rodadas.' }]
+    [{ name: 'rounds', message: 'Informe um número inteiro de rounds.' }]
   )
 })
 
@@ -135,7 +135,7 @@ test('reports every invalid timer field of a tabata at once', () => {
   assert.deepEqual(
     timerFormErrorsOf(formOf({ type: 'tabata', rounds: '0', workSeconds: '0:00', restSeconds: '0:10' })),
     [
-      { name: 'rounds', message: 'Use pelo menos 1 rodada.' },
+      { name: 'rounds', message: 'Use pelo menos 1 round.' },
       { name: 'workSeconds', message: 'A duração precisa ser maior que 0:00.' }
     ]
   )
