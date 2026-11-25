@@ -1,5 +1,4 @@
 export const TV_TIMER_TICK_MS = 50
-export const REMOTE_TIMER_TICK_MS = 200
 
 export const useTimerDisplay = (
   timer: MaybeRefOrGetter<TimerConfig | null>,

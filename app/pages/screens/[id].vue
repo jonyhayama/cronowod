@@ -19,7 +19,7 @@ const { screen, reload, write } = useScreenRemote(screenId, () => {
 })
 
 const state = computed(() => screenStateOf(screen.value?.state))
-const { display } = useTimerDisplay(() => state.value.timer, state, clock.offsetMs, REMOTE_TIMER_TICK_MS)
+const { display } = useTimerDisplay(() => state.value.timer, state, clock.offsetMs, MS_PER_SECOND)
 const actions = computed(() => screenActionsOf(state.value, display.value))
 
 const leadInSeconds = ref(DEFAULT_START_LEAD_IN_SECONDS)
@@ -111,6 +111,10 @@ onMounted(() => reload().catch(showError))
         v-else
         :busy="busy"
         @load="load"
+      />
+      <ScreensWorkoutDescription
+        v-if="state.workout"
+        :workout="state.workout"
       />
     </template>
 

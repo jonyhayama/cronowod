@@ -47,6 +47,13 @@ export const SCREEN_BADGE_LABELS: Record<ScreenBadge, string> = {
   finished: 'Finalizado'
 }
 
+export const SCREEN_BADGE_COLORS = {
+  idle: 'neutral',
+  running: 'success',
+  paused: 'warning',
+  finished: 'error'
+} as const satisfies Record<ScreenBadge, string>
+
 export const DEFAULT_START_LEAD_IN_SECONDS = 10
 export const START_LEAD_IN_SECONDS_OPTIONS = [3, 5, DEFAULT_START_LEAD_IN_SECONDS]
 const RESUME_LEAD_IN_MS = 3 * MS_PER_SECOND

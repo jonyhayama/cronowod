@@ -9,13 +9,6 @@ const emit = defineEmits<{
   unpair: []
 }>()
 
-const BADGE_COLORS = {
-  idle: 'neutral',
-  running: 'success',
-  paused: 'warning',
-  finished: 'error'
-} as const satisfies Record<ScreenBadge, string>
-
 const BADGE_TICK_MS = MS_PER_SECOND
 
 const shown = computed(() => screenStateOf(props.screen.state))
@@ -37,7 +30,7 @@ const badge = computed(() => screenBadgeOf(shown.value.status, display.value))
         <span class="flex items-center gap-2 text-sm text-muted">
           <UBadge
             :label="SCREEN_BADGE_LABELS[badge]"
-            :color="BADGE_COLORS[badge]"
+            :color="SCREEN_BADGE_COLORS[badge]"
             variant="subtle"
           />
           <span
