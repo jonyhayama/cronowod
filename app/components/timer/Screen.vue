@@ -11,8 +11,8 @@ const pausing = computed(() => props.display.paused && !props.display.finished)
 
 <template>
   <section class="flex min-w-0 flex-1 flex-col items-center justify-center gap-[calc(3*var(--tv-h))] px-[calc(3*var(--tv-w))]">
-    <p class="text-[length:calc(6*var(--tv-h))] font-semibold uppercase leading-none tracking-widest text-neutral-300">
-      {{ timerSummaryOf(timer) }}
+    <p class="text-[length:calc(6*var(--tv-h))] font-semibold leading-none tracking-widest text-neutral-300">
+      {{ tvTimerSummaryOf(timer) }}
     </p>
     <p class="min-h-[1em] text-[length:calc(9*var(--tv-h))] font-bold leading-none text-white">
       {{ timerRoundLabelOf(display) }}
