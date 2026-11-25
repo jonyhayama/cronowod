@@ -10,7 +10,31 @@ const fontSize = defineModel<number | null>('fontSize', { required: true })
 
 const fit = shallowRef<FontSizeFit | null>(null)
 
-const display = computed(() => props.timer && timerDisplayOf(props.timer, resetTimer(), 0))
+const PREVIEW_LEAD_IN_MS = 3 * MS_PER_SECOND
+
+const previewState = ref<TimerState>(resetTimer())
+const { display } = useTimerDisplay(() => props.timer, previewState, 0, TV_TIMER_TICK_MS)
+const { unlock, beep } = useBeeper()
+const running = computed(() => previewState.value.status === 'running')
+
+const togglePreview = () => {
+  if (running.value) {
+    previewState.value = resetTimer()
+    return
+  }
+  unlock()
+  previewState.value = startTimer(Date.now(), PREVIEW_LEAD_IN_MS)
+}
+
+watch(() => JSON.stringify(props.timer), () => {
+  previewState.value = resetTimer()
+})
+
+watch(display, (current, previous) => {
+  const cue = current && previous && timerCueOf(previous, current)
+  if (cue) beep(cue)
+})
+
 const label = computed(() => fit.value && fontSizeLabelOf(fontSize.value, fit.value.size))
 const atSmallest = computed(() => !fit.value || fit.value.size <= WORKOUT_FONT_SIZE_RANGE.min)
 const atLargest = computed(() => !fit.value || fit.value.size >= WORKOUT_FONT_SIZE_RANGE.max)
@@ -86,17 +110,30 @@ onKeyStroke('Escape', () => {
           Complete o timer
         </section>
       </TimerStage>
-      <UButton
+      <div
         v-if="fullScreen"
-        icon="i-lucide-x"
-        aria-label="Sair da tela cheia"
-        color="neutral"
-        variant="subtle"
-        class="absolute right-3 top-3"
-        @click="closeFullScreen"
-      />
+        class="absolute right-3 top-3 flex items-center gap-2"
+      >
+        <WorkoutsPreviewToggle
+          :running="running"
+          :disabled="!timer"
+          @toggle="togglePreview"
+        />
+        <UButton
+          icon="i-lucide-x"
+          aria-label="Sair da tela cheia"
+          color="neutral"
+          variant="subtle"
+          @click="closeFullScreen"
+        />
+      </div>
     </div>
     <div class="flex flex-wrap items-center gap-2">
+      <WorkoutsPreviewToggle
+        :running="running"
+        :disabled="!timer"
+        @toggle="togglePreview"
+      />
       <UFieldGroup>
         <UButton
           label="A−"
