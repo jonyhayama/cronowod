@@ -1,7 +1,7 @@
 begin;
 \ir fixtures.psql
 
-select plan(38);
+select plan(44);
 
 select tests.authenticate_as('coach');
 
@@ -45,6 +45,18 @@ select results_eq(
   $$update public.screens set state = '{"workoutId": "00000000-0000-4000-8000-000000000401", "workout": {"title": "EMOM 10", "description": "12 wall balls", "fontSize": null}, "timer": {"type": "emom", "rounds": 10, "intervalSeconds": 60}, "status": "idle"}' where id = tests.id_of('Box TV') returning state -> 'workout' ->> 'title'$$,
   $$values ('EMOM 10')$$,
   'a workout snapshot that fits its text by itself is accepted'
+);
+
+select results_eq(
+  $$update public.screens set state = '{"workoutId": "00000000-0000-4000-8000-000000000401", "workout": {"title": "EMOM 10", "description": "12 wall balls", "fontSize": null, "showTitle": false, "lineHeight": 1.6, "panelWidth": 50}, "timer": {"type": "emom", "rounds": 10, "intervalSeconds": 60}, "status": "idle"}' where id = tests.id_of('Box TV') returning state -> 'workout' ->> 'title'$$,
+  $$values ('EMOM 10')$$,
+  'a workout snapshot that hides its title, with a chosen line height and panel width, is accepted'
+);
+
+select results_eq(
+  $$update public.screens set state = '{"workoutId": "00000000-0000-4000-8000-000000000401", "workout": {"title": "EMOM 10", "description": "12 wall balls", "fontSize": null, "showTitle": true, "lineHeight": null, "panelWidth": null}, "timer": {"type": "emom", "rounds": 10, "intervalSeconds": 60}, "status": "idle"}' where id = tests.id_of('Box TV') returning state -> 'workout' ->> 'title'$$,
+  $$values ('EMOM 10')$$,
+  'a workout snapshot that shows its title at the default line height and panel width is accepted'
 );
 
 select results_eq(
@@ -225,6 +237,34 @@ select throws_ok(
   '23514',
   'new row for relation "screens" violates check constraint "screens_state_is_valid"',
   'a workout snapshot whose text size is written as text is rejected'
+);
+
+select throws_ok(
+  $$update public.screens set state = '{"workoutId": "00000000-0000-4000-8000-000000000401", "workout": {"title": "EMOM 10", "description": "12 wall balls", "showTitle": "false"}, "timer": {"type": "emom", "rounds": 10, "intervalSeconds": 60}, "status": "idle"}' where id = tests.id_of('Box TV')$$,
+  '23514',
+  'new row for relation "screens" violates check constraint "screens_state_is_valid"',
+  'a workout snapshot whose title switch is written as text is rejected'
+);
+
+select throws_ok(
+  $$update public.screens set state = '{"workoutId": "00000000-0000-4000-8000-000000000401", "workout": {"title": "EMOM 10", "description": "12 wall balls", "lineHeight": 1.9}, "timer": {"type": "emom", "rounds": 10, "intervalSeconds": 60}, "status": "idle"}' where id = tests.id_of('Box TV')$$,
+  '23514',
+  'new row for relation "screens" violates check constraint "screens_state_is_valid"',
+  'a workout snapshot with a line height above 1.8 is rejected'
+);
+
+select throws_ok(
+  $$update public.screens set state = '{"workoutId": "00000000-0000-4000-8000-000000000401", "workout": {"title": "EMOM 10", "description": "12 wall balls", "panelWidth": 60}, "timer": {"type": "emom", "rounds": 10, "intervalSeconds": 60}, "status": "idle"}' where id = tests.id_of('Box TV')$$,
+  '23514',
+  'new row for relation "screens" violates check constraint "screens_state_is_valid"',
+  'a workout snapshot with a panel width above 55 is rejected'
+);
+
+select throws_ok(
+  $$update public.screens set state = '{"workoutId": "00000000-0000-4000-8000-000000000401", "workout": {"title": "EMOM 10", "description": "12 wall balls", "panelWidth": 42.5}, "timer": {"type": "emom", "rounds": 10, "intervalSeconds": 60}, "status": "idle"}' where id = tests.id_of('Box TV')$$,
+  '23514',
+  'new row for relation "screens" violates check constraint "screens_state_is_valid"',
+  'a workout snapshot whose panel width is not a whole percent is rejected'
 );
 
 select tests.authenticate_as('admin');

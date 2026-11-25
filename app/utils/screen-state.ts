@@ -9,6 +9,9 @@ export interface ScreenWorkout {
   title: string
   description: string
   fontSize?: number | null
+  showTitle?: boolean
+  lineHeight?: number | null
+  panelWidth?: number | null
 }
 
 export interface ScreenContent {

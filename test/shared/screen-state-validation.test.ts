@@ -43,3 +43,10 @@ test('reports a text size out of range on the workout field', () => {
     ['workout']
   )
 })
+
+test('reports a panel width out of range on the workout field', () => {
+  assert.deepEqual(
+    invalidScreenStateFieldsOf({ workoutId: null, workout: { title: 'Fran', description: '', panelWidth: 60 }, timer: EMOM_TIMER, status: 'idle' }),
+    ['workout']
+  )
+})

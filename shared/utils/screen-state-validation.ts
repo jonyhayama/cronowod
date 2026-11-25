@@ -1,6 +1,8 @@
 import { isJsonObject } from './json-object.ts'
 import { timerConfigErrorsOf } from './timer-validation.ts'
 import { isWorkoutFontSizeChoice } from './workout-font-size.ts'
+import { isWorkoutLineHeightChoice } from './workout-line-height.ts'
+import { isWorkoutPanelWidthChoice } from './workout-panel-width.ts'
 import type { TimerState } from './timer-state.ts'
 
 type ScreenStatus = TimerState['status']
@@ -43,11 +45,19 @@ const isTimerFor = (timer: unknown, status: ScreenStatus) =>
 
 const isWorkoutId = (value: unknown) => value === null || (typeof value === 'string' && UUID_PATTERN.test(value))
 
-const isSnapshotFontSize = (value: unknown) => value === undefined || isWorkoutFontSizeChoice(value)
+const OPTIONAL_WORKOUT_FIELD_RULES: Record<string, (value: unknown) => boolean> = {
+  fontSize: isWorkoutFontSizeChoice,
+  showTitle: value => typeof value === 'boolean',
+  lineHeight: isWorkoutLineHeightChoice,
+  panelWidth: isWorkoutPanelWidthChoice
+}
+
+const hasValidOptionalFields = (workout: Record<string, unknown>) =>
+  Object.entries(OPTIONAL_WORKOUT_FIELD_RULES).every(([field, isValid]) => workout[field] === undefined || isValid(workout[field]))
 
 const isWorkout = (value: unknown) =>
   value === null
-  || (isJsonObject(value) && typeof value.title === 'string' && typeof value.description === 'string' && isSnapshotFontSize(value.fontSize))
+  || (isJsonObject(value) && typeof value.title === 'string' && typeof value.description === 'string' && hasValidOptionalFields(value))
 
 const fieldChecksOf = (state: Record<string, unknown>, status: ScreenStatus): [ScreenStateField, boolean][] => [
   ...FIELDS_BY_STATUS[status].map((field): [ScreenStateField, boolean] => [field, STATUS_FIELD_RULES[field](state[field])]),
