@@ -17,6 +17,8 @@ const screenState = computed(() => screenStateOf(screen.value?.state))
 
 const { nowMs, display } = useTimerDisplay(() => screenState.value.timer, screenState, clock.offsetMs, TV_TIMER_TICK_MS)
 
+const clockTime = computed(() => clockTimeOf(nowMs.value + clock.offsetMs.value))
+
 const pairingCodeSecondsLeft = computed(() =>
   pairingCode.value ? Math.max(0, Math.ceil((pairingCode.value.replacedAtMs - nowMs.value) / MS_PER_SECOND)) : 0)
 
@@ -73,6 +75,7 @@ const startTv = () => {
       <TvIdleScreen
         v-else
         :name="screen.name"
+        :time="clockTime"
       />
     </template>
     <TvPairingCode

@@ -1,16 +1,21 @@
 <script setup lang="ts">
 defineProps<{
   name: string
+  time: string
 }>()
 </script>
 
 <template>
-  <section class="flex flex-1 flex-col items-center justify-center gap-[calc(4*var(--tv-h))] px-[calc(6*var(--tv-w))] text-center">
-    <p class="text-[length:calc(14*var(--tv-h))] font-bold leading-none">
-      {{ name }}
+  <section class="relative flex flex-1 flex-col items-center justify-center px-[calc(6*var(--tv-w))] text-center">
+    <p
+      class="font-bold leading-none"
+      :class="TIMER_PHASE_COLORS.idle"
+      :style="{ fontSize: timerDigitsSizeCssOf(null) }"
+    >
+      <TimerDigits :text="time" />
     </p>
-    <p class="text-[length:calc(8*var(--tv-h))] font-semibold uppercase tracking-widest text-neutral-400">
-      Aguardando
+    <p class="absolute bottom-[calc(4*var(--tv-h))] max-w-full truncate px-[calc(6*var(--tv-w))] text-[length:calc(3.5*var(--tv-h))] font-semibold leading-none text-neutral-500">
+      {{ name }}
     </p>
   </section>
 </template>

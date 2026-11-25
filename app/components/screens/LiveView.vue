@@ -35,7 +35,7 @@ const badge = computed(() => screenBadgeOf(props.state.status, props.display))
         Nada carregado
       </p>
       <p class="text-sm text-muted">
-        A TV mostra o nome dela e aguarda um treino.
+        A TV mostra um relógio e aguarda um treino.
       </p>
     </template>
   </section>
