@@ -44,7 +44,7 @@ const badge = computed(() => screenBadgeOf(shown.value.status, display.value))
             v-if="shown.timer"
             class="truncate"
           >
-            {{ shown.workout?.title ?? TIMER_TYPE_LABELS[shown.timer.type] }}
+            {{ shown.workout?.title ?? shown.timer.name ?? TIMER_TYPE_LABELS[shown.timer.type] }}
           </span>
         </span>
       </span>
