@@ -68,16 +68,18 @@ export const screenStateOf = (state: unknown): ScreenState =>
 const withTimerState = ({ workoutId, workout, timer }: ScreenState, timerState: TimerState): ScreenState =>
   ({ workoutId, workout, timer, ...timerState })
 
+export const screenWorkoutOf = (workout: LoadableWorkout): ScreenWorkout => ({
+  title: workout.title,
+  description: workout.description,
+  fontSize: workout.font_size,
+  showTitle: workout.show_title,
+  lineHeight: workout.line_height,
+  panelWidth: workout.panel_width
+})
+
 export const loadScreen = (timer: TimerConfig, workout: LoadableWorkout | null): ScreenCommand => () => ({
   workoutId: workout?.id ?? null,
-  workout: workout && {
-    title: workout.title,
-    description: workout.description,
-    fontSize: workout.font_size,
-    showTitle: workout.show_title,
-    lineHeight: workout.line_height,
-    panelWidth: workout.panel_width
-  },
+  workout: workout && screenWorkoutOf(workout),
   timer,
   ...resetTimer()
 })

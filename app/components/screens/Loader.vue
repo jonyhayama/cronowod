@@ -21,6 +21,8 @@ const chosen = shallowRef<WorkoutRow | null>()
 const timerForm = ref<TimerFormState>(emptyTimerForm())
 
 const sortedWorkouts = computed(() => workouts.value.toSorted((first, second) => first.title.localeCompare(second.title, 'pt-BR')))
+const previewWorkout = computed(() => chosen.value ? screenWorkoutOf(chosen.value) : null)
+const previewTimer = computed(() => completeTimerOf(timerForm.value))
 
 const timerOfWorkout = (workout: WorkoutRow) => workout.timer as unknown as TimerConfig
 
@@ -113,6 +115,10 @@ onMounted(async () => {
         {{ chosen.description }}
       </p>
     </div>
+    <TvPreview
+      :workout="previewWorkout"
+      :timer="previewTimer"
+    />
     <p class="text-sm text-muted">
       Ajuste o timer se precisar. A mudança vale só para esta TV.
     </p>
