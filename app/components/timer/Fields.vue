@@ -4,13 +4,14 @@ const form = defineModel<Form>({ required: true })
 const TIMER_TYPE_OPTIONS = Object.entries(TIMER_TYPE_LABELS).map(([value, label]) => ({ value, label }))
 
 const fields = computed(() => timerFieldsOf(form.value.type))
+const durationFields = computed(() => fields.value.filter(isTimerDurationField))
 
 const changeType = (type: TimerType) => {
   form.value = withTimerDefaults({ ...form.value, type })
 }
 
 const changeField = (field: TimerFormField, value: string) => {
-  form.value = { ...form.value, [field]: value }
+  form.value = withTimerField(form.value, field, value)
 }
 </script>
 
@@ -39,18 +40,30 @@ const changeField = (field: TimerFormField, value: string) => {
     />
   </UFormField>
   <UFormField
-    v-for="field in fields"
-    :key="field"
-    :label="TIMER_FIELD_LABELS[field]"
-    :name="field"
+    v-if="fields.includes('rounds')"
+    :label="TIMER_FIELD_LABELS.rounds"
+    name="rounds"
   >
     <UInput
-      :model-value="form[field]"
-      :inputmode="field === 'rounds' ? 'numeric' : 'text'"
-      :placeholder="field === 'rounds' ? '' : '0:00'"
+      :model-value="form.rounds"
+      inputmode="numeric"
       autocomplete="off"
       class="w-full"
-      @update:model-value="value => changeField(field, String(value))"
+      @update:model-value="value => changeField('rounds', String(value))"
     />
   </UFormField>
+  <div class="grid grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] gap-4">
+    <UFormField
+      v-for="field in durationFields"
+      :key="field"
+      :label="TIMER_FIELD_LABELS[field]"
+      :name="field"
+      :hint="timerFieldHintOf(form, field)"
+    >
+      <TimerDurationWheel
+        :model-value="form[field]"
+        @update:model-value="value => changeField(field, value)"
+      />
+    </UFormField>
+  </div>
 </template>

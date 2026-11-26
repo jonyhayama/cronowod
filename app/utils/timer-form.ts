@@ -14,11 +14,15 @@ export interface TimerFormState extends Record<TimerFormField, string> {
 export const TIMER_FIELD_LABELS: Record<TimerFormField, string> = {
   name: 'Nome na TV (opcional)',
   rounds: 'Rounds',
-  durationSeconds: 'Duração (mm:ss)',
-  capSeconds: 'Cap (mm:ss, opcional)',
-  intervalSeconds: 'Intervalo (mm:ss)',
-  workSeconds: 'Trabalho (mm:ss)',
-  restSeconds: 'Descanso (mm:ss)'
+  durationSeconds: 'Duração',
+  capSeconds: 'Cap (opcional)',
+  intervalSeconds: 'Intervalo',
+  workSeconds: 'Trabalho',
+  restSeconds: 'Descanso'
+}
+
+const SKIPPED_FIELD_HINTS: Partial<Record<TimerFormField, string>> = {
+  capSeconds: 'Sem cap'
 }
 
 const UNKNOWN_TYPE_MESSAGE = 'Escolha o tipo de timer.'
@@ -36,7 +40,7 @@ const NUMBER_MESSAGES: Record<'rounds' | 'duration', Record<TimerNumberProblem, 
     too_large: `Use no máximo ${MAX_TIMER_ROUNDS} rounds.`
   },
   duration: {
-    not_whole_number: 'Informe a duração como minutos e segundos, por exemplo 1:30.',
+    not_whole_number: 'Escolha a duração.',
     too_small: 'A duração precisa ser maior que 0:00.',
     too_large: `Use no máximo ${MAX_DURATION_TEXT}.`
   }
@@ -96,6 +100,17 @@ const valueOfField = (field: TimerFormField, text: string) => {
 }
 
 const isSkipped = (field: TimerFormField, text: string) => OPTIONAL_FIELDS.includes(field) && !text.trim()
+
+export const isTimerDurationField = (field: TimerFormField) => field !== 'name' && field !== 'rounds'
+
+const isZeroOptionalDuration = (field: TimerFormField, text: string) =>
+  OPTIONAL_FIELDS.includes(field) && isTimerDurationField(field) && secondsOfDurationText(text) === 0
+
+export const withTimerField = <Form extends TimerFormState>(form: Form, field: TimerFormField, text: string): Form =>
+  ({ ...form, [field]: isZeroOptionalDuration(field, text) ? '' : text })
+
+export const timerFieldHintOf = (form: TimerFormState, field: TimerFormField) =>
+  isSkipped(field, form[field]) ? SKIPPED_FIELD_HINTS[field] : undefined
 
 const timerDraftOf = (form: TimerFormState) => {
   const fields: TimerFormField[] = ['name', ...timerFieldsOf(form.type)]

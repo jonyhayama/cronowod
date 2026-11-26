@@ -1,9 +1,22 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { completeTimerOf, emptyTimerForm, timerFormErrorsOf, timerFormOf, timerOfForm, withTimerDefaults } from '../../app/utils/timer-form.ts'
+import {
+  completeTimerOf,
+  emptyTimerForm,
+  isTimerDurationField,
+  TIMER_FIELD_LABELS,
+  timerFieldHintOf,
+  timerFormErrorsOf,
+  timerFormOf,
+  timerOfForm,
+  withTimerDefaults,
+  withTimerField
+} from '../../app/utils/timer-form.ts'
 import type { TimerFormState } from '../../app/utils/timer-form.ts'
 
 const formOf = (fields: Partial<TimerFormState>): TimerFormState => ({ ...emptyTimerForm(), ...fields })
+
+const TIMER_FORM_FIELDS = ['name', 'rounds', 'durationSeconds', 'capSeconds', 'intervalSeconds', 'workSeconds', 'restSeconds'] as const
 
 test('starts an empty timer form as a for time with every field blank', () => {
   assert.deepEqual(emptyTimerForm(), {
@@ -142,10 +155,10 @@ test('rejects a duration over the maximum', () => {
   )
 })
 
-test('rejects a duration that is not minutes and seconds', () => {
+test('asks for a duration the coach has not chosen yet', () => {
   assert.deepEqual(
-    timerFormErrorsOf(formOf({ type: 'amrap', durationSeconds: '90' })),
-    [{ name: 'durationSeconds', message: 'Informe a duração como minutos e segundos, por exemplo 1:30.' }]
+    timerFormErrorsOf(formOf({ type: 'amrap', durationSeconds: '' })),
+    [{ name: 'durationSeconds', message: 'Escolha a duração.' }]
   )
 })
 
@@ -154,6 +167,58 @@ test('rejects a for time cap of 0:00 but accepts it empty', () => {
     [timerFormErrorsOf(formOf({ type: 'for_time', capSeconds: '0:00' })), timerFormErrorsOf(formOf({ type: 'for_time' }))],
     [[{ name: 'capSeconds', message: 'A duração precisa ser maior que 0:00.' }], []]
   )
+})
+
+test('clears the cap when the coach sets it to 0:00, so the for time has no cap', () => {
+  const form = withTimerField(formOf({ type: 'for_time', capSeconds: '12:00' }), 'capSeconds', '0:00')
+
+  assert.deepEqual([form.capSeconds, timerOfForm(form)], ['', { type: 'for_time' }])
+})
+
+test('keeps a required duration set to 0:00 so the form can reject it', () => {
+  const form = withTimerField(formOf({ type: 'amrap', durationSeconds: '20:00' }), 'durationSeconds', '0:00')
+
+  assert.deepEqual(
+    [form.durationSeconds, timerFormErrorsOf(form)],
+    ['0:00', [{ name: 'durationSeconds', message: 'A duração precisa ser maior que 0:00.' }]]
+  )
+})
+
+test('keeps a timer name that reads like 0:00', () => {
+  assert.equal(withTimerField(formOf({ type: 'for_time' }), 'name', '0:00').name, '0:00')
+})
+
+test('keeps the other fields of a larger form when changing one timer field', () => {
+  assert.equal(withTimerField({ ...formOf({ type: 'amrap' }), title: 'Cindy' }, 'durationSeconds', '20:00').title, 'Cindy')
+})
+
+test('hints that a for time without a cap has no cap', () => {
+  assert.deepEqual(
+    [timerFieldHintOf(formOf({ type: 'for_time' }), 'capSeconds'), timerFieldHintOf(formOf({ type: 'for_time', capSeconds: '12:00' }), 'capSeconds')],
+    ['Sem cap', undefined]
+  )
+})
+
+test('hints nothing for the other blank timer fields', () => {
+  const fields = TIMER_FORM_FIELDS.filter(field => field !== 'capSeconds')
+
+  assert.deepEqual(fields.map(field => timerFieldHintOf(formOf({}), field)), Array(fields.length).fill(undefined))
+})
+
+test('treats every timer field but the name and the rounds as a duration', () => {
+  assert.deepEqual(TIMER_FORM_FIELDS.filter(isTimerDurationField), ['durationSeconds', 'capSeconds', 'intervalSeconds', 'workSeconds', 'restSeconds'])
+})
+
+test('labels the durations without a typing hint', () => {
+  assert.deepEqual(TIMER_FIELD_LABELS, {
+    name: 'Nome na TV (opcional)',
+    rounds: 'Rounds',
+    durationSeconds: 'Duração',
+    capSeconds: 'Cap (opcional)',
+    intervalSeconds: 'Intervalo',
+    workSeconds: 'Trabalho',
+    restSeconds: 'Descanso'
+  })
 })
 
 test('rejects a name over 20 characters', () => {
