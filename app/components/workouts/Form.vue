@@ -44,7 +44,7 @@ const submit = (event: FormSubmitEvent<WorkoutFormState>) => props.save(workoutI
         class="w-full"
       />
     </UFormField>
-    <WorkoutsTvPreview
+    <WorkoutsPanelSettings
       v-model:font-size="form.fontSize"
       v-model:show-title="form.showTitle"
       v-model:line-height="form.lineHeight"

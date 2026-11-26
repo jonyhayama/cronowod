@@ -2,24 +2,13 @@
 import { onKeyStroke, useFullscreen, useScrollLock } from '@vueuse/core'
 
 const props = defineProps<{
-  workout: ScreenWorkout
+  workout: ScreenWorkout | null
   timer: TimerConfig | null
 }>()
 
-const fontSize = defineModel<number | null>('fontSize', { required: true })
-const showTitle = defineModel<boolean>('showTitle', { required: true })
-const lineHeight = defineModel<number | null>('lineHeight', { required: true })
-const panelWidth = defineModel<number | null>('panelWidth', { required: true })
-
-const shownWorkout = computed(() => ({
-  ...props.workout,
-  showTitle: showTitle.value,
-  lineHeight: lineHeight.value,
-  panelWidth: panelWidth.value
-}))
-const titleSwitchId = useId()
-
-const fit = shallowRef<FontSizeFit | null>(null)
+const emit = defineEmits<{
+  fit: [fit: FontSizeFit]
+}>()
 
 const PREVIEW_LEAD_IN_MS = 3 * MS_PER_SECOND
 
@@ -45,14 +34,6 @@ watch(display, (current, previous) => {
   const cue = current && previous && timerCueOf(previous, current)
   if (cue) beep(cue)
 })
-
-const label = computed(() => fit.value && fontSizeLabelOf(fontSize.value, fit.value.size))
-const atSmallest = computed(() => !fit.value || fit.value.size <= WORKOUT_FONT_SIZE_RANGE.min)
-const atLargest = computed(() => !fit.value || fit.value.size >= WORKOUT_FONT_SIZE_RANGE.max)
-
-const resizeBy = (steps: number) => {
-  if (fit.value) fontSize.value = steppedSize(WORKOUT_FONT_SIZE_RANGE, fit.value.size, steps)
-}
 
 const frame = useTemplateRef<HTMLElement>('frame')
 const { isFullscreen, enter: enterFullscreen, exit: exitFullscreen } = useFullscreen(frame)
@@ -104,15 +85,16 @@ onKeyStroke('Escape', () => {
     >
       <TimerStage :class="fullScreen ? 'aspect-video w-[min(100cqw,calc(100cqh*16/9))]' : 'aspect-video w-full'">
         <TimerWorkoutPanel
-          :workout="shownWorkout"
-          :font-size="fontSize"
-          @fit="current => fit = current"
+          v-if="workout"
+          :workout="workout"
+          :font-size="workout.fontSize ?? null"
+          @fit="current => emit('fit', current)"
         />
         <TimerScreen
           v-if="timer && display"
           :timer="timer"
           :display="display"
-          :panel-width="panelWidthOf(shownWorkout)"
+          :panel-width="workout && panelWidthOf(workout)"
         />
         <section
           v-else
@@ -125,7 +107,7 @@ onKeyStroke('Escape', () => {
         v-if="fullScreen"
         class="absolute right-3 top-3 flex items-center gap-2"
       >
-        <WorkoutsPreviewToggle
+        <TvPreviewToggle
           :running="running"
           :disabled="!timer"
           @toggle="togglePreview"
@@ -140,79 +122,13 @@ onKeyStroke('Escape', () => {
       </div>
     </div>
     <div class="flex flex-wrap items-center gap-2">
-      <WorkoutsPreviewToggle
+      <TvPreviewToggle
         :running="running"
         :disabled="!timer"
         @toggle="togglePreview"
       />
-      <UFieldGroup>
-        <UButton
-          label="A−"
-          aria-label="Diminuir texto"
-          color="neutral"
-          variant="outline"
-          :disabled="atSmallest"
-          @click="resizeBy(-1)"
-        />
-        <UButton
-          label="A+"
-          aria-label="Aumentar texto"
-          color="neutral"
-          variant="outline"
-          :disabled="atLargest"
-          @click="resizeBy(1)"
-        />
-      </UFieldGroup>
-      <UButton
-        :label="AUTOMATIC_FONT_SIZE_LABEL"
-        color="neutral"
-        :variant="fontSize === null ? 'solid' : 'outline'"
-        :aria-pressed="fontSize === null"
-        @click="fontSize = null"
-      />
-      <span
-        class="ml-auto text-sm tabular-nums text-muted"
-        aria-live="polite"
-      >
-        {{ label }}
-      </span>
+      <slot name="controls" />
     </div>
-    <div class="flex flex-wrap items-start gap-x-6 gap-y-3">
-      <div class="flex flex-col gap-1">
-        <label
-          :for="titleSwitchId"
-          class="text-xs font-medium text-muted"
-        >
-          Título
-        </label>
-        <div class="flex h-8 items-center">
-          <USwitch
-            :id="titleSwitchId"
-            v-model="showTitle"
-          />
-        </div>
-      </div>
-      <WorkoutsSettingStepper
-        v-model="lineHeight"
-        label="Linhas"
-        decrease-label="Aproximar as linhas"
-        increase-label="Afastar as linhas"
-        :setting="LINE_HEIGHT_SETTING"
-      />
-      <WorkoutsSettingStepper
-        v-model="panelWidth"
-        label="Largura"
-        decrease-label="Estreitar o painel do treino"
-        increase-label="Alargar o painel do treino"
-        :setting="PANEL_WIDTH_SETTING"
-      />
-    </div>
-    <UAlert
-      v-if="fit?.overflows"
-      title="O texto não cabe na TV neste tamanho"
-      icon="i-lucide-triangle-alert"
-      color="warning"
-      variant="subtle"
-    />
+    <slot />
   </section>
 </template>
