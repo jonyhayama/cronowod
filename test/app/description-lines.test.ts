@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { descriptionLinesOf } from '../../app/utils/description-lines.ts'
+import { compactDescriptionOf, descriptionLinesOf } from '../../app/utils/description-lines.ts'
 
 test('bands the first typed line and alternates from there', () => {
   assert.deepEqual(descriptionLinesOf('21 thrusters\n21 pull-ups\n15 thrusters'), [
@@ -72,4 +72,8 @@ test('gives an empty description no lines', () => {
 
 test('gives a description of only blank lines no lines', () => {
   assert.deepEqual(descriptionLinesOf('\n  \n\t\n'), [])
+})
+
+test('drops blank lines when compacting a description so a clamped preview shows only typed lines', () => {
+  assert.equal(compactDescriptionOf('Minutos ímpares:\n12 wall balls\n\n  \nMinutos pares:\r\n10 burpees\n'), 'Minutos ímpares:\n12 wall balls\nMinutos pares:\n10 burpees')
 })

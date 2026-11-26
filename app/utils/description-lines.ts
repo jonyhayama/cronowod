@@ -18,3 +18,6 @@ export const descriptionLinesOf = (description: string): DescriptionLine[] => {
     return { kind: 'line', text: line, banded: nonBlankCount++ % 2 === 0 }
   })
 }
+
+export const compactDescriptionOf = (description: string) =>
+  description.split(/\r?\n/).filter(line => !isBlank(line)).join('\n')

@@ -112,10 +112,6 @@ onMounted(() => reload().catch(showError))
         :busy="busy"
         @load="load"
       />
-      <ScreensWorkoutDescription
-        v-if="state.workout"
-        :workout="state.workout"
-      />
     </template>
 
     <ConfirmModal

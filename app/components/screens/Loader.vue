@@ -84,6 +84,12 @@ onMounted(async () => {
           @click="choose(workout)"
         >
           <span class="truncate font-medium">{{ workout.title }}</span>
+          <span
+            v-if="workout.description"
+            class="line-clamp-3 whitespace-pre-wrap text-sm text-muted"
+          >
+            {{ compactDescriptionOf(workout.description) }}
+          </span>
           <span class="text-sm text-muted">{{ timerSummaryOf(timerOfWorkout(workout)) }}</span>
         </button>
       </li>
@@ -100,10 +106,16 @@ onMounted(async () => {
       <h2 class="truncate text-lg font-semibold">
         {{ chosen?.title ?? TIMER_ONLY_TITLE }}
       </h2>
-      <p class="text-sm text-muted">
-        Ajuste o timer se precisar. A mudança vale só para esta TV.
+      <p
+        v-if="chosen?.description"
+        class="whitespace-pre-wrap text-sm text-muted"
+      >
+        {{ chosen.description }}
       </p>
     </div>
+    <p class="text-sm text-muted">
+      Ajuste o timer se precisar. A mudança vale só para esta TV.
+    </p>
     <TimerFields v-model="timerForm" />
     <div class="flex gap-2">
       <UButton
