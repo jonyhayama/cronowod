@@ -30,10 +30,8 @@ const scrollToValue = (value: number, behavior: ScrollBehavior) => {
   scroller.value.scrollTo({ top: scrollTopOfWheelValue(props.column.range, value, rowHeightOf(rowList.value)), behavior })
 }
 
-const centredValue = () => {
-  if (!scroller.value || !rowList.value) return props.value
-  return wheelValueAtScroll(props.column.range, scroller.value.scrollTop, rowHeightOf(rowList.value))
-}
+const valueAtScroll = (scrollTop: number) =>
+  rowList.value ? wheelValueAtScroll(props.column.range, scrollTop, rowHeightOf(rowList.value)) : props.value
 
 const choose = (value: number) => {
   if (value === props.value) return
@@ -41,17 +39,21 @@ const choose = (value: number) => {
   emit('choose', value)
 }
 
-const settle = () => choose(centredValue())
+const pick = (value: number, behavior: ScrollBehavior = 'smooth') => {
+  choose(value)
+  scrollToValue(value, behavior)
+}
+
+const drag = useWheelDrag(scroller, scrollTop => pick(valueAtScroll(scrollTop), 'instant'))
+
+const settle = () => {
+  if (scroller.value && !drag.isDragging()) choose(valueAtScroll(scroller.value.scrollTop))
+}
 
 const settleSoon = useDebounceFn(settle, SETTLE_FALLBACK_MS)
 
 const onScroll = () => {
   if (!SUPPORTS_SCROLL_END) settleSoon()
-}
-
-const pick = (value: number) => {
-  choose(value)
-  scrollToValue(value, 'smooth')
 }
 
 const onKeydown = (event: KeyboardEvent) => {
@@ -83,10 +85,12 @@ onMounted(() => scrollToValue(props.value, 'instant'))
       :aria-valuetext="column.valueTextOf(value)"
       :aria-disabled="disabled || undefined"
       v-bind="$attrs"
-      class="h-35 snap-y snap-mandatory overflow-y-auto overscroll-contain outline-none mask-y-from-60% [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      class="h-35 cursor-grab snap-y snap-mandatory overflow-y-auto overscroll-contain outline-none select-none mask-y-from-60% active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       @scroll.passive="onScroll"
       @scrollend="settle"
       @keydown="onKeydown"
+      @pointerdown="drag.start"
+      @click.capture="drag.swallowClickAfterDrag"
     >
       <div class="h-14" />
       <div
@@ -96,7 +100,7 @@ onMounted(() => scrollToValue(props.value, 'instant'))
         <div
           v-for="option in values"
           :key="option"
-          class="flex h-7 cursor-pointer snap-center items-center justify-end pr-8 text-lg tabular-nums text-highlighted"
+          class="flex h-7 snap-center items-center justify-end pr-8 text-lg tabular-nums text-highlighted"
           @click="pick(option)"
         >
           {{ column.rowLabelOf(option) }}
