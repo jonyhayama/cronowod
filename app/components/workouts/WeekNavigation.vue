@@ -1,13 +1,17 @@
 <script setup lang="ts">
 const props = defineProps<{
-  weekStart: string
   today: string
 }>()
 
-const label = computed(() => weekRangeLabelOf(props.weekStart, props.today))
-const isThisWeek = computed(() => props.weekStart === weekStartOf(props.today))
-const previousWeekPath = computed(() => workoutsWeekPathFor(addDays(props.weekStart, -DAYS_IN_WEEK)))
-const nextWeekPath = computed(() => workoutsWeekPathFor(addDays(props.weekStart, DAYS_IN_WEEK)))
+const weekStart = defineModel<string>('weekStart', { required: true })
+
+const label = computed(() => weekRangeLabelOf(weekStart.value, props.today))
+const thisWeekStart = computed(() => weekStartOf(props.today))
+const isThisWeek = computed(() => weekStart.value === thisWeekStart.value)
+
+const moveByWeeks = (weeks: number) => {
+  weekStart.value = addDays(weekStart.value, weeks * DAYS_IN_WEEK)
+}
 </script>
 
 <template>
@@ -20,8 +24,7 @@ const nextWeekPath = computed(() => workoutsWeekPathFor(addDays(props.weekStart,
       aria-label="Semana anterior"
       color="neutral"
       variant="outline"
-      :to="previousWeekPath"
-      replace
+      @click="moveByWeeks(-1)"
     />
     <div class="flex min-w-0 grow flex-col items-center">
       <h2 class="text-lg font-semibold">
@@ -40,8 +43,7 @@ const nextWeekPath = computed(() => workoutsWeekPathFor(addDays(props.weekStart,
           variant="link"
           size="sm"
           class="p-0"
-          :to="WORKOUTS_PATH"
-          replace
+          @click="weekStart = thisWeekStart"
         />
       </div>
     </div>
@@ -50,8 +52,7 @@ const nextWeekPath = computed(() => workoutsWeekPathFor(addDays(props.weekStart,
       aria-label="Próxima semana"
       color="neutral"
       variant="outline"
-      :to="nextWeekPath"
-      replace
+      @click="moveByWeeks(1)"
     />
   </nav>
 </template>

@@ -1,53 +1,14 @@
 <script setup lang="ts">
 const route = useRoute()
 const { gymId } = useMembership().current()
-const workoutsApi = useWorkouts()
-const toast = useToast()
 
 const today = calendarDayOf(new Date())
 
-const weekWorkouts = shallowRef<WorkoutRow[]>([])
-const unscheduledWorkouts = shallowRef<WorkoutRow[]>([])
-const loadingWeek = ref(true)
-const loadingUnscheduled = ref(true)
-
 const weekStart = computed(() => weekStartOf(parseCalendarDay(route.query[WEEK_QUERY]) ?? today))
-const weekDays = computed(() => weekDaysOf(weekStart.value).map(day => ({
-  day,
-  workouts: weekWorkouts.value.filter(workout => workout.scheduled_on === day)
-})))
-const sortedUnscheduledWorkouts = computed(() => unscheduledWorkouts.value.toSorted((first, second) => first.title.localeCompare(second.title, 'pt-BR')))
+const { days: weekDays, loading: loadingWeek } = useWeekWorkouts(gymId, () => weekStart.value)
+const { workouts: unscheduledWorkouts, loading: loadingUnscheduled } = useUnscheduledWorkouts(gymId)
 
-const showError = (error: unknown) => toast.add({ title: errorMessageOf(error), color: 'error' })
-
-const loadWeek = async (start: string) => {
-  loadingWeek.value = true
-  try {
-    const workouts = await workoutsApi.listScheduledBetween(gymId, start, addDays(start, DAYS_IN_WEEK - 1))
-    if (start === weekStart.value) weekWorkouts.value = workouts
-  } catch (error) {
-    showError(error)
-  } finally {
-    if (start === weekStart.value) loadingWeek.value = false
-  }
-}
-
-const loadUnscheduled = async () => {
-  try {
-    unscheduledWorkouts.value = await workoutsApi.listUnscheduled(gymId)
-  } catch (error) {
-    showError(error)
-  } finally {
-    loadingUnscheduled.value = false
-  }
-}
-
-watch(weekStart, loadWeek)
-
-onMounted(() => {
-  loadWeek(weekStart.value)
-  loadUnscheduled()
-})
+const showWeek = (start: string) => navigateTo(workoutsWeekPathFor(start), { replace: true })
 </script>
 
 <template>
@@ -65,6 +26,7 @@ onMounted(() => {
     <WorkoutsWeekNavigation
       :week-start="weekStart"
       :today="today"
+      @update:week-start="showWeek"
     />
 
     <div
@@ -103,7 +65,7 @@ onMounted(() => {
         Carregando…
       </p>
       <p
-        v-else-if="!sortedUnscheduledWorkouts.length"
+        v-else-if="!unscheduledWorkouts.length"
         class="text-sm text-muted"
       >
         Nenhum treino sem data.
@@ -113,7 +75,7 @@ onMounted(() => {
         class="flex flex-col gap-2"
       >
         <WorkoutsCard
-          v-for="workout in sortedUnscheduledWorkouts"
+          v-for="workout in unscheduledWorkouts"
           :key="workout.id"
           :workout="workout"
         />
