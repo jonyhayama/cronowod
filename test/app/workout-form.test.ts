@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { emptyWorkoutForm, firstLineOf, workoutFormErrorsOf, workoutFormOf, workoutInputOf } from '../../app/utils/workout-form.ts'
+import { emptyWorkoutForm, firstLineOf, hasTitleOrDescription, withBenchmark, workoutFormErrorsOf, workoutFormOf, workoutInputOf } from '../../app/utils/workout-form.ts'
 import type { WorkoutFormState } from '../../app/utils/workout-form.ts'
 
 const formOf = (fields: Partial<WorkoutFormState>): WorkoutFormState => ({ ...emptyWorkoutForm(), title: 'Fran', ...fields })
@@ -129,4 +129,28 @@ test('previews a description by its first line with text', () => {
 
 test('previews an empty description as nothing', () => {
   assert.equal(firstLineOf(' \n\n'), '')
+})
+
+test('fills the title, description and timer of a form from a benchmark, keeping its date and panel settings', () => {
+  const form = formOf({ title: 'Rascunho', description: 'Aquecimento', scheduledOn: '2026-11-27', fontSize: 6.5, showTitle: false, lineHeight: 1.6, panelWidth: 50, type: 'tabata', name: 'On/Off', rounds: '8', workSeconds: '0:20', restSeconds: '0:10' })
+  const cindy = { category: 'girls' as const, name: 'Cindy', description: 'AMRAP 20 minutos:\n5 pull-ups', timer: { type: 'amrap' as const, durationSeconds: 1_200 } }
+
+  assert.deepEqual(withBenchmark(form, cindy), {
+    ...emptyWorkoutForm('2026-11-27'),
+    title: 'Cindy',
+    description: 'AMRAP 20 minutos:\n5 pull-ups',
+    fontSize: 6.5,
+    showTitle: false,
+    lineHeight: 1.6,
+    panelWidth: 50,
+    type: 'amrap',
+    durationSeconds: '20:00'
+  })
+})
+
+test('tells a form with a title or a description apart from one with neither', () => {
+  assert.deepEqual(
+    [formOf({ title: 'Fran' }), formOf({ title: '', description: '21-15-9' }), formOf({ title: ' ', description: '\n  ' })].map(hasTitleOrDescription),
+    [true, true, false]
+  )
 })

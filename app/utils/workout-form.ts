@@ -1,4 +1,5 @@
 import type { FormError } from '@nuxt/ui'
+import type { Benchmark } from '../../shared/utils/benchmarks.ts'
 import type { TimerConfig } from '../../shared/utils/timer-config.ts'
 import { emptyTimerForm, timerFormErrorsOf, timerFormOf, timerOfForm } from './timer-form.ts'
 import type { TimerFormState } from './timer-form.ts'
@@ -47,6 +48,15 @@ export const workoutFormOf = (workout: Omit<WorkoutInput, 'timer'> & { timer: un
   scheduledOn: workout.scheduled_on ?? '',
   ...timerFormOf(workout.timer as TimerConfig)
 })
+
+export const withBenchmark = (form: WorkoutFormState, benchmark: Benchmark): WorkoutFormState => ({
+  ...form,
+  ...timerFormOf(benchmark.timer),
+  title: benchmark.name,
+  description: benchmark.description
+})
+
+export const hasTitleOrDescription = (form: WorkoutFormState) => !!form.title.trim() || !!form.description.trim()
 
 export const workoutFormErrorsOf = (form: Partial<WorkoutFormState>): FormError[] => [
   ...(form.title?.trim() ? [] : [{ name: 'title', message: TITLE_REQUIRED_MESSAGE }]),

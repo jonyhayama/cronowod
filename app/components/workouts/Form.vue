@@ -5,14 +5,25 @@ const props = defineProps<{
   initial: WorkoutFormState
   submitLabel: string
   save: (input: WorkoutInput) => Promise<void>
+  offersBenchmarks?: boolean
 }>()
 
 const form = ref<WorkoutFormState>({ ...props.initial })
+const replacingWith = shallowRef<Benchmark | null>(null)
 
 const previewWorkout = computed(() => ({ title: form.value.title, description: form.value.description }))
 const previewTimer = computed(() => completeTimerOf(form.value))
 
 const submit = (event: FormSubmitEvent<WorkoutFormState>) => props.save(workoutInputOf(event.data))
+
+const fillFrom = (benchmark: Benchmark) => {
+  form.value = withBenchmark(form.value, benchmark)
+}
+
+const pickBenchmark = (benchmark: Benchmark) => {
+  if (hasTitleOrDescription(form.value)) replacingWith.value = benchmark
+  else fillFrom(benchmark)
+}
 </script>
 
 <template>
@@ -22,6 +33,10 @@ const submit = (event: FormSubmitEvent<WorkoutFormState>) => props.save(workoutI
     class="flex flex-col gap-4"
     @submit="submit"
   >
+    <BenchmarksPickerButton
+      v-if="offersBenchmarks"
+      @pick="pickBenchmark"
+    />
     <UFormField
       label="Título"
       name="title"
@@ -82,6 +97,15 @@ const submit = (event: FormSubmitEvent<WorkoutFormState>) => props.save(workoutI
       type="submit"
       :label="submitLabel"
       block
+    />
+    <ConfirmModal
+      v-if="replacingWith"
+      :open="!!replacingWith"
+      title="Substituir o título e a descrição?"
+      :description="`O treino fica com o título, a descrição e o timer de ${replacingWith.name}.`"
+      confirm-label="Substituir"
+      @update:open="replacingWith = null"
+      @confirm="fillFrom(replacingWith)"
     />
   </UForm>
 </template>

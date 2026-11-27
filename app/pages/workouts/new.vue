@@ -36,6 +36,7 @@ const save = async (input: WorkoutInput) => {
       :initial="initialForm"
       submit-label="Criar treino"
       :save="save"
+      offers-benchmarks
     />
   </div>
 </template>
