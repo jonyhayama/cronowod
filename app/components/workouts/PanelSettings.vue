@@ -20,9 +20,9 @@ const titleSwitchId = useId()
 
 const fit = shallowRef<FontSizeFit | null>(null)
 
-const label = computed(() => fit.value && fontSizeLabelOf(fontSize.value, fit.value.size))
-const atSmallest = computed(() => !fit.value || fit.value.size <= WORKOUT_FONT_SIZE_RANGE.min)
-const atLargest = computed(() => !fit.value || fit.value.size >= WORKOUT_FONT_SIZE_RANGE.max)
+const fontSizeLabel = computed(() => fit.value ? fontSizeLabelOf(fit.value.size) : '')
+const canShrink = computed(() => !!fit.value && fit.value.size > WORKOUT_FONT_SIZE_RANGE.min)
+const canGrow = computed(() => !!fit.value && fit.value.size < WORKOUT_FONT_SIZE_RANGE.max)
 
 const resizeBy = (steps: number) => {
   if (fit.value) fontSize.value = steppedSize(WORKOUT_FONT_SIZE_RANGE, fit.value.size, steps)
@@ -36,39 +36,6 @@ const resizeBy = (steps: number) => {
     playable
     @fit="current => fit = current"
   >
-    <template #controls>
-      <UFieldGroup>
-        <UButton
-          label="A−"
-          aria-label="Diminuir texto"
-          color="neutral"
-          variant="outline"
-          :disabled="atSmallest"
-          @click="resizeBy(-1)"
-        />
-        <UButton
-          label="A+"
-          aria-label="Aumentar texto"
-          color="neutral"
-          variant="outline"
-          :disabled="atLargest"
-          @click="resizeBy(1)"
-        />
-      </UFieldGroup>
-      <UButton
-        :label="AUTOMATIC_FONT_SIZE_LABEL"
-        color="neutral"
-        :variant="fontSize === null ? 'solid' : 'outline'"
-        :aria-pressed="fontSize === null"
-        @click="fontSize = null"
-      />
-      <span
-        class="ml-auto text-sm tabular-nums text-muted"
-        aria-live="polite"
-      >
-        {{ label }}
-      </span>
-    </template>
     <div class="flex flex-wrap items-start gap-x-6 gap-y-3">
       <div class="flex flex-col gap-1">
         <label
@@ -84,6 +51,23 @@ const resizeBy = (steps: number) => {
           />
         </div>
       </div>
+      <WorkoutsStepper
+        label="Texto"
+        :value="fontSizeLabel"
+        decrease-label="Diminuir texto"
+        increase-label="Aumentar texto"
+        :can-decrease="canShrink"
+        :can-increase="canGrow"
+        @step="resizeBy"
+      >
+        <UButton
+          :label="AUTOMATIC_FONT_SIZE_LABEL"
+          color="neutral"
+          :variant="fontSize === null ? 'solid' : 'outline'"
+          :aria-pressed="fontSize === null"
+          @click="fontSize = null"
+        />
+      </WorkoutsStepper>
       <WorkoutsSettingStepper
         v-model="lineHeight"
         label="Linhas"

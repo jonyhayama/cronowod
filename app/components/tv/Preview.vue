@@ -123,18 +123,13 @@ onKeyStroke('Escape', () => {
         />
       </div>
     </div>
-    <div
-      v-if="playable || $slots.controls"
-      class="flex flex-wrap items-center gap-2"
-    >
-      <TvPreviewToggle
-        v-if="playable"
-        :running="running"
-        :disabled="!timer"
-        @toggle="togglePreview"
-      />
-      <slot name="controls" />
-    </div>
+    <TvPreviewToggle
+      v-if="playable"
+      class="self-start"
+      :running="running"
+      :disabled="!timer"
+      @toggle="togglePreview"
+    />
     <slot />
   </section>
 </template>
