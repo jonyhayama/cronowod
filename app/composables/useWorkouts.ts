@@ -13,6 +13,24 @@ export const useWorkouts = () => {
     return data
   }
 
+  const listScheduledBetween = async (gymId: string, firstDay: string, lastDay: string) => {
+    const { data, error } = await supabase
+      .from('workouts')
+      .select()
+      .eq('gym_id', gymId)
+      .gte('scheduled_on', firstDay)
+      .lte('scheduled_on', lastDay)
+      .order('created_at')
+    if (error) throw new AppError(error.code, { cause: error })
+    return data
+  }
+
+  const listUnscheduled = async (gymId: string) => {
+    const { data, error } = await supabase.from('workouts').select().eq('gym_id', gymId).is('scheduled_on', null)
+    if (error) throw new AppError(error.code, { cause: error })
+    return data
+  }
+
   const find = async (workoutId: string) => {
     const { data, error } = await supabase.from('workouts').select().eq('id', workoutId).maybeSingle()
     if (error) throw new AppError(error.code, { cause: error })
@@ -36,5 +54,5 @@ export const useWorkouts = () => {
     if (!data.length) throw new AppError(NOT_ALLOWED)
   }
 
-  return { list, find, create, update, remove }
+  return { list, listScheduledBetween, listUnscheduled, find, create, update, remove }
 }

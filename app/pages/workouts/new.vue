@@ -3,13 +3,15 @@ const { gymId } = useMembership().current()
 const { create } = useWorkouts()
 const toast = useToast()
 
-const initialForm = emptyWorkoutForm(parseCalendarDay(useRoute().query.date) ?? '')
+const plannedDay = parseCalendarDay(useRoute().query[DATE_QUERY])
+const initialForm = emptyWorkoutForm(plannedDay ?? '')
+const backPath = workoutsBackPathOf(useRouter().options.history.state.back, workoutsWeekPathFor(plannedDay))
 
 const save = async (input: WorkoutInput) => {
   try {
     await create(gymId, input)
     toast.add({ title: `${input.title} foi criado.`, color: 'success' })
-    await navigateTo(WORKOUTS_PATH)
+    await navigateTo(workoutsWeekPathFor(input.scheduled_on))
   } catch (error) {
     toast.add({ title: errorMessageOf(error), color: 'error' })
   }
@@ -25,7 +27,7 @@ const save = async (input: WorkoutInput) => {
       <UButton
         label="Voltar"
         icon="i-lucide-arrow-left"
-        :to="WORKOUTS_PATH"
+        :to="backPath"
         color="neutral"
         variant="ghost"
       />

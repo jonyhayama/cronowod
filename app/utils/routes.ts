@@ -1,3 +1,5 @@
+import { weekStartOf } from './calendar-days.ts'
+
 export const LOGIN_PATH = '/'
 export const TV_PATH = '/tv'
 export const PASSWORD_PATH = '/password'
@@ -8,6 +10,8 @@ export const NEW_WORKOUT_PATH = '/workouts/new'
 export const ADMIN_PATH_PREFIX = '/admin/'
 export const COACHES_PATH = '/admin/coaches'
 export const REDIRECT_QUERY = 'redirect'
+export const WEEK_QUERY = 'week'
+export const DATE_QUERY = 'date'
 
 const INTERNAL_ORIGIN = 'http://cronowod.internal'
 
@@ -27,5 +31,14 @@ export const signedInRouteOf = (mustChangePassword: boolean, redirect: unknown) 
 }
 
 export const workoutPathOf = (workoutId: string) => `${WORKOUTS_PATH}/${workoutId}`
+
+export const workoutsWeekPathFor = (calendarDay: string | null) => calendarDay ? `${WORKOUTS_PATH}?${WEEK_QUERY}=${weekStartOf(calendarDay)}` : WORKOUTS_PATH
+
+export const newWorkoutPathOn = (calendarDay: string) => `${NEW_WORKOUT_PATH}?${DATE_QUERY}=${calendarDay}`
+
+export const workoutsBackPathOf = (previousPath: unknown, fallback: string) => {
+  const path = internalPathOf(previousPath)
+  return path && new URL(path, INTERNAL_ORIGIN).pathname === WORKOUTS_PATH ? path : fallback
+}
 
 export const screenPathOf = (screenId: string) => `${HOME_PATH}/${screenId}`

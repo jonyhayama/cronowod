@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { internalPathOf, loginRouteFor, screenPathOf, signedInRouteOf } from '../../app/utils/routes.ts'
+import { internalPathOf, loginRouteFor, newWorkoutPathOn, screenPathOf, signedInRouteOf, workoutsBackPathOf, workoutsWeekPathFor } from '../../app/utils/routes.ts'
 
 const SCANNED_PAIR_PATH = '/screens/pair?code=K7QM4XPA'
 
@@ -45,4 +45,27 @@ test('sends a coach who must change their password and asked for no page to the 
 
 test('puts a screen\'s remote control under the screens list', () => {
   assert.equal(screenPathOf('00000000-0000-4000-8000-000000000301'), '/screens/00000000-0000-4000-8000-000000000301')
+})
+
+test('opens the Treinos week that holds a day, by that week\'s Monday', () => {
+  assert.equal(workoutsWeekPathFor('2026-11-27'), '/workouts?week=2026-11-23')
+})
+
+test('opens the Treinos page on this week for no day', () => {
+  assert.equal(workoutsWeekPathFor(null), '/workouts')
+})
+
+test('opens a new workout planned for a day', () => {
+  assert.equal(newWorkoutPathOn('2026-11-24'), '/workouts/new?date=2026-11-24')
+})
+
+test('goes back from the workout editor to the Treinos week the coach came from', () => {
+  assert.equal(workoutsBackPathOf('/workouts?week=2026-11-30', '/workouts?week=2026-11-23'), '/workouts?week=2026-11-30')
+})
+
+test('goes back from the workout editor to the fallback week when the coach came from anywhere but Treinos', () => {
+  assert.deepEqual(
+    [undefined, null, '/screens', '/workouts/new', '/workouts/00000000-0000-4000-8000-000000000401', '//evil.example/workouts'].map(previous => workoutsBackPathOf(previous, '/workouts?week=2026-11-23')),
+    Array(6).fill('/workouts?week=2026-11-23')
+  )
 })

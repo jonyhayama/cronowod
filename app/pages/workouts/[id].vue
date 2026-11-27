@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const workoutId = String(useRoute().params.id)
+const previousPath = useRouter().options.history.state.back
 const { find, update, remove } = useWorkouts()
 const toast = useToast()
 
@@ -7,13 +8,15 @@ const workout = shallowRef<WorkoutRow | null>(null)
 const loading = ref(true)
 const deleting = ref(false)
 
+const backPath = computed(() => workoutsBackPathOf(previousPath, workoutsWeekPathFor(workout.value?.scheduled_on ?? null)))
+
 const showError = (error: unknown) => toast.add({ title: errorMessageOf(error), color: 'error' })
 
 const save = async (input: WorkoutInput) => {
   try {
     await update(workoutId, input)
     toast.add({ title: `${input.title} foi salvo.`, color: 'success' })
-    await navigateTo(WORKOUTS_PATH)
+    await navigateTo(workoutsWeekPathFor(input.scheduled_on))
   } catch (error) {
     showError(error)
   }
@@ -24,7 +27,7 @@ const deleteWorkout = async () => {
   try {
     await remove(workoutId)
     toast.add({ title: `${workout.value.title} foi excluído.`, color: 'success' })
-    await navigateTo(WORKOUTS_PATH)
+    await navigateTo(backPath.value)
   } catch (error) {
     showError(error)
   }
@@ -50,7 +53,7 @@ onMounted(async () => {
       <UButton
         label="Voltar"
         icon="i-lucide-arrow-left"
-        :to="WORKOUTS_PATH"
+        :to="backPath"
         color="neutral"
         variant="ghost"
       />
