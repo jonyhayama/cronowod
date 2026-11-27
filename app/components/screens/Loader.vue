@@ -19,6 +19,7 @@ const workouts = shallowRef<WorkoutRow[]>([])
 const loading = ref(true)
 const chosen = shallowRef<WorkoutRow | null>()
 const timerForm = ref<TimerFormState>(emptyTimerForm())
+const adjustingTimer = ref(false)
 
 const sortedWorkouts = computed(() => workouts.value.toSorted((first, second) => first.title.localeCompare(second.title, 'pt-BR')))
 const previewWorkout = computed(() => chosen.value ? screenWorkoutOf(chosen.value) : null)
@@ -30,6 +31,7 @@ const timerOfWorkout = (workout: WorkoutRow) => workout.timer as unknown as Time
 const choose = (workout: WorkoutRow | null) => {
   chosen.value = workout
   timerForm.value = workout ? timerFormOf(timerOfWorkout(workout)) : emptyTimerForm()
+  adjustingTimer.value = !workout
 }
 
 const submit = (event: FormSubmitEvent<TimerFormState>) => emit('load', timerOfForm(event.data), chosen.value ?? null)
@@ -104,6 +106,7 @@ onMounted(async () => {
     :validate="timerFormErrorsOf"
     class="flex flex-col gap-4"
     @submit="submit"
+    @error="adjustingTimer = true"
   >
     <h2
       v-if="titleHiddenOnTv"
@@ -115,10 +118,29 @@ onMounted(async () => {
       :workout="previewWorkout"
       :timer="previewTimer"
     />
-    <p class="text-sm text-muted">
-      Ajuste o timer se precisar. A mudança vale só para esta TV.
-    </p>
-    <TimerFields v-model="timerForm" />
+    <UCollapsible v-model:open="adjustingTimer">
+      <UButton
+        label="Ajustar o timer"
+        icon="i-lucide-timer"
+        trailing-icon="i-lucide-chevron-down"
+        color="neutral"
+        variant="outline"
+        block
+        class="group"
+        :ui="{ trailingIcon: 'transition-transform group-data-[state=open]:rotate-180' }"
+      />
+      <template #content>
+        <div class="flex flex-col gap-4 pt-4">
+          <p
+            v-if="chosen"
+            class="text-sm text-muted"
+          >
+            A mudança vale só para esta TV.
+          </p>
+          <TimerFields v-model="timerForm" />
+        </div>
+      </template>
+    </UCollapsible>
     <div class="flex gap-2">
       <UButton
         label="Voltar"
