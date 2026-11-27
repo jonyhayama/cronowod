@@ -141,7 +141,7 @@ onMounted(async () => {
         </div>
       </template>
     </UCollapsible>
-    <div class="flex gap-2">
+    <div class="sticky bottom-0 z-10 -mx-4 flex gap-2 border-t border-default bg-default px-4 py-3">
       <UButton
         label="Voltar"
         icon="i-lucide-arrow-left"
