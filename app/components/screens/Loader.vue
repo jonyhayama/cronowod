@@ -1,4 +1,11 @@
 <script setup lang="ts">
+type PickerView = 'today' | 'week' | 'unscheduled'
+
+interface Choice {
+  workout: WorkoutRow | null
+  timer: TimerConfig | null
+}
+
 defineProps<{
   busy: boolean
 }>()
@@ -7,84 +14,60 @@ const emit = defineEmits<{
   load: [timer: TimerConfig, workout: WorkoutRow | null]
 }>()
 
-const TIMER_ONLY_TITLE = 'Só cronômetro'
+const TIMER_ONLY: Choice = { workout: null, timer: null }
 
-const { gymId } = useMembership().current()
-const workoutsApi = useWorkouts()
-const toast = useToast()
+const view = ref<PickerView>('today')
+const chosen = shallowRef<Choice | null>(null)
+const pickerScrollTop = ref(0)
 
-const workouts = shallowRef<WorkoutRow[]>([])
-const loading = ref(true)
-const chosen = shallowRef<WorkoutRow | null>()
+const show = (next: PickerView) => {
+  view.value = next
+  window.scrollTo({ top: 0 })
+}
 
-const sortedWorkouts = computed(() => workouts.value.toSorted((first, second) => first.title.localeCompare(second.title, 'pt-BR')))
+const choose = (choice: Choice) => {
+  pickerScrollTop.value = window.scrollY
+  chosen.value = choice
+  window.scrollTo({ top: 0 })
+}
 
-const timerOfWorkout = (workout: WorkoutRow) => workout.timer as unknown as TimerConfig
+const chooseWorkout = (workout: WorkoutRow) => choose({ workout, timer: timerOfWorkout(workout) })
 
-const load = (timer: TimerConfig) => emit('load', timer, chosen.value ?? null)
+const backToPicker = async () => {
+  chosen.value = null
+  await nextTick()
+  window.scrollTo({ top: pickerScrollTop.value })
+}
 
-onMounted(async () => {
-  try {
-    workouts.value = await workoutsApi.list(gymId)
-  } catch (error) {
-    toast.add({ title: errorMessageOf(error), color: 'error' })
-  } finally {
-    loading.value = false
-  }
-})
+const load = (timer: TimerConfig) => emit('load', timer, chosen.value?.workout ?? null)
 </script>
 
 <template>
-  <section
-    v-if="chosen === undefined"
-    class="flex flex-col gap-3"
-  >
-    <h2 class="text-lg font-semibold">
-      O que mostrar na TV?
-    </h2>
-    <UButton
-      :label="TIMER_ONLY_TITLE"
-      color="neutral"
-      variant="outline"
-      size="lg"
-      block
-      @click="chosen = null"
+  <div v-show="!chosen">
+    <ScreensPickerToday
+      v-show="view === 'today'"
+      @choose="chooseWorkout"
+      @show-week="show('week')"
+      @show-unscheduled="show('unscheduled')"
+      @choose-timer-only="choose(TIMER_ONLY)"
     />
-    <p
-      v-if="loading"
-      class="text-muted"
-    >
-      Carregando treinos…
-    </p>
-    <p
-      v-else-if="!sortedWorkouts.length"
-      class="text-muted"
-    >
-      Nenhum treino ainda. Crie um em Treinos ou use só o cronômetro.
-    </p>
-    <ul
-      v-else
-      class="flex flex-col gap-2"
-    >
-      <li
-        v-for="workout in sortedWorkouts"
-        :key="workout.id"
-      >
-        <WorkoutsChoice
-          :title="workout.title"
-          :description="workout.description"
-          :timer="timerOfWorkout(workout)"
-          @click="chosen = workout"
-        />
-      </li>
-    </ul>
-  </section>
+    <ScreensPickerWeek
+      v-if="view === 'week'"
+      @choose="chooseWorkout"
+      @back="show('today')"
+    />
+    <ScreensPickerUnscheduled
+      v-if="view === 'unscheduled'"
+      @choose="chooseWorkout"
+      @back="show('today')"
+    />
+  </div>
   <ScreensLoadForm
-    v-else
-    :workout="chosen"
-    :timer="chosen && timerOfWorkout(chosen)"
+    v-if="chosen"
+    :workout="chosen.workout"
+    :timer="chosen.timer"
     :busy="busy"
     @load="load"
-    @back="chosen = undefined"
+    @back="backToPicker"
   />
 </template>

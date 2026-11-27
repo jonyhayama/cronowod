@@ -1,6 +1,7 @@
 const CALENDAR_DAY_PATTERN = /^\d{4}-\d{2}-\d{2}$/
 export const DAYS_IN_WEEK = 7
 const WEEKDAY_LABELS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb']
+const TODAY_LABEL = 'Hoje'
 const MONTH_LABELS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez']
 
 const twoDigits = (value: number) => String(value).padStart(2, '0')
@@ -33,6 +34,8 @@ export const dayLabelOf = (calendarDay: string) => {
   const date = utcMidnightOf(calendarDay)
   return `${WEEKDAY_LABELS[date.getUTCDay()]} ${date.getUTCDate()}`
 }
+
+export const todayLabelOf = (today: string) => `${TODAY_LABEL} · ${dayLabelOf(today).toLocaleLowerCase('pt-BR')}`
 
 const dayAndMonthOf = (date: Date) => `${date.getUTCDate()} ${MONTH_LABELS[date.getUTCMonth()]}`
 

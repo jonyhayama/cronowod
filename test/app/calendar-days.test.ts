@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { addDays, calendarDayOf, dayLabelOf, parseCalendarDay, weekDaysOf, weekRangeLabelOf, weekStartOf } from '../../app/utils/calendar-days.ts'
+import { addDays, calendarDayOf, dayLabelOf, parseCalendarDay, todayLabelOf, weekDaysOf, weekRangeLabelOf, weekStartOf } from '../../app/utils/calendar-days.ts'
 
 process.env.TZ = 'America/Sao_Paulo'
 
@@ -69,6 +69,10 @@ test('lists a week that runs into the next month', () => {
 
 test('labels each day of a week by its weekday and day of the month', () => {
   assert.deepEqual(weekDaysOf('2026-11-30').map(dayLabelOf), ['Seg 30', 'Ter 1', 'Qua 2', 'Qui 3', 'Sex 4', 'Sáb 5', 'Dom 6'])
+})
+
+test('labels today as today with its weekday and day of the month', () => {
+  assert.equal(todayLabelOf('2026-11-27'), 'Hoje · sex 27')
 })
 
 test('labels a week within one month by its first and last day and the month', () => {

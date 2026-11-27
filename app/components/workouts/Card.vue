@@ -3,7 +3,7 @@ const props = defineProps<{
   workout: WorkoutRow
 }>()
 
-const summary = computed(() => timerSummaryOf(props.workout.timer as unknown as TimerConfig))
+const summary = computed(() => timerSummaryOf(timerOfWorkout(props.workout)))
 const preview = computed(() => firstLineOf(props.workout.description))
 </script>
 

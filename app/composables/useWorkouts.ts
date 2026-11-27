@@ -2,16 +2,12 @@ import type { Json, Tables } from '#shared/types/database'
 
 export type WorkoutRow = Tables<'workouts'>
 
+export const timerOfWorkout = (workout: WorkoutRow) => workout.timer as unknown as TimerConfig
+
 const toJson = (input: WorkoutInput) => ({ ...input, timer: input.timer as unknown as NonNullable<Json> })
 
 export const useWorkouts = () => {
   const supabase = useSupabase()
-
-  const list = async (gymId: string) => {
-    const { data, error } = await supabase.from('workouts').select().eq('gym_id', gymId)
-    if (error) throw new AppError(error.code, { cause: error })
-    return data
-  }
 
   const listScheduledBetween = async (gymId: string, firstDay: string, lastDay: string) => {
     const { data, error } = await supabase
@@ -54,5 +50,5 @@ export const useWorkouts = () => {
     if (!data.length) throw new AppError(NOT_ALLOWED)
   }
 
-  return { list, listScheduledBetween, listUnscheduled, find, create, update, remove }
+  return { listScheduledBetween, listUnscheduled, find, create, update, remove }
 }
