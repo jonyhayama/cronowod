@@ -76,3 +76,16 @@ values
     E'5 minutos de mobilidade de quadril e ombros',
     '{"type": "for_time", "capSeconds": 300}', '00000000-0000-4000-8000-000000000102'
   );
+
+insert into public.workouts (gym_id, title, description, timer, scheduled_on, created_by)
+values
+  (
+    '00000000-0000-4000-8000-000000000001', 'Força: back squat',
+    E'5x5 back squat a 75% do 1RM\nDescanso de 2 minutos entre as séries',
+    '{"type": "for_time", "capSeconds": 1200}', current_date, '00000000-0000-4000-8000-000000000102'
+  ),
+  (
+    '00000000-0000-4000-8000-000000000001', 'Remo intervalado',
+    E'8 rounds:\n250 m de remo\nDescanso de 1 minuto',
+    '{"type": "for_time", "capSeconds": 1500}', current_date + 1, '00000000-0000-4000-8000-000000000102'
+  );
