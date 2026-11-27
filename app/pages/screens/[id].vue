@@ -61,7 +61,7 @@ const confirm = () => {
   if (pending.value) send(pending.value.seen, commandOf(pending.value.action))
 }
 
-const load = (timer: TimerConfig, workout: WorkoutRow | null) => {
+const load = (timer: TimerConfig, workout: LoadableWorkout | null) => {
   if (screen.value) send(screen.value, loadScreen(timer, workout))
 }
 

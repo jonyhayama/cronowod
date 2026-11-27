@@ -3,6 +3,7 @@ const emit = defineEmits<{
   choose: [workout: WorkoutRow]
   showWeek: []
   showUnscheduled: []
+  showBenchmarks: []
   chooseTimerOnly: []
 }>()
 
@@ -69,6 +70,15 @@ onMounted(async () => {
         size="lg"
         block
         @click="emit('showUnscheduled')"
+      />
+      <UButton
+        label="Benchmarks"
+        icon="i-lucide-trophy"
+        color="neutral"
+        variant="outline"
+        size="lg"
+        block
+        @click="emit('showBenchmarks')"
       />
       <UButton
         label="Só cronômetro"

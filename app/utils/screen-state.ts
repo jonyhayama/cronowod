@@ -1,6 +1,7 @@
 import { invalidScreenStateFieldsOf } from '../../shared/utils/screen-state-validation.ts'
 import { MS_PER_SECOND } from '../../shared/utils/timer-segments.ts'
 import { pauseTimer, resetTimer, resumeTimer, startTimer } from '../../shared/utils/timer-state.ts'
+import type { Benchmark } from '../../shared/utils/benchmarks.ts'
 import type { TimerConfig } from '../../shared/utils/timer-config.ts'
 import type { TimerDisplay } from '../../shared/utils/timer-display.ts'
 import type { TimerState } from '../../shared/utils/timer-state.ts'
@@ -29,7 +30,7 @@ export type ScreenCommand = (state: ScreenState, nowMs: number) => ScreenState
 export type ScreenAction = 'start' | 'pause' | 'resume' | 'zero' | 'clear'
 
 export interface LoadableWorkout {
-  id: string
+  id: string | null
   title: string
   description: string
   font_size: number | null
@@ -75,6 +76,16 @@ export const screenWorkoutOf = (workout: LoadableWorkout): ScreenWorkout => ({
   showTitle: workout.show_title,
   lineHeight: workout.line_height,
   panelWidth: workout.panel_width
+})
+
+export const benchmarkWorkoutOf = (benchmark: Benchmark): LoadableWorkout => ({
+  id: null,
+  title: benchmark.name,
+  description: benchmark.description,
+  font_size: null,
+  show_title: true,
+  line_height: null,
+  panel_width: null
 })
 
 export const loadScreen = (timer: TimerConfig, workout: LoadableWorkout | null): ScreenCommand => () => ({

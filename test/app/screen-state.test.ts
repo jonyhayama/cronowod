@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import {
+  benchmarkWorkoutOf,
   clearScreen,
   EMPTY_SCREEN_STATE,
   isTimerInProgress,
@@ -54,6 +55,17 @@ test('reads a stored state the validator rejects as an empty idle screen', () =>
 
 test('loads a workout as an idle screen with its timer and a snapshot of its title, description and panel settings', () => {
   assert.deepEqual(loadScreen(EMOM_TIMER, WORKOUT)(EMPTY_SCREEN_STATE, PRESSED_MS), LOADED)
+})
+
+test('loads a benchmark as a workout with no stored id, titled by its name, with the panel settings of a new workout', () => {
+  const fran = { category: 'girls' as const, name: 'Fran', description: '21-15-9 repetições de:\nThrusters\nPull-ups', timer: { type: 'for_time' as const } }
+
+  assert.deepEqual(loadScreen(fran.timer, benchmarkWorkoutOf(fran))(EMPTY_SCREEN_STATE, PRESSED_MS), {
+    workoutId: null,
+    workout: { title: 'Fran', description: '21-15-9 repetições de:\nThrusters\nPull-ups', fontSize: null, showTitle: true, lineHeight: null, panelWidth: null },
+    timer: { type: 'for_time' },
+    status: 'idle'
+  })
 })
 
 test('loads the text size, title switch, line height and panel width a coach chose for a workout into its snapshot', () => {

@@ -1,8 +1,8 @@
 <script setup lang="ts">
-type PickerView = 'today' | 'week' | 'unscheduled'
+type PickerView = 'today' | 'week' | 'unscheduled' | 'benchmarks'
 
 interface Choice {
-  workout: WorkoutRow | null
+  workout: LoadableWorkout | null
   timer: TimerConfig | null
 }
 
@@ -11,7 +11,7 @@ defineProps<{
 }>()
 
 const emit = defineEmits<{
-  load: [timer: TimerConfig, workout: WorkoutRow | null]
+  load: [timer: TimerConfig, workout: LoadableWorkout | null]
 }>()
 
 const TIMER_ONLY: Choice = { workout: null, timer: null }
@@ -33,6 +33,8 @@ const choose = (choice: Choice) => {
 
 const chooseWorkout = (workout: WorkoutRow) => choose({ workout, timer: timerOfWorkout(workout) })
 
+const chooseBenchmark = (benchmark: Benchmark) => choose({ workout: benchmarkWorkoutOf(benchmark), timer: benchmark.timer })
+
 const backToPicker = async () => {
   chosen.value = null
   await nextTick()
@@ -49,6 +51,7 @@ const load = (timer: TimerConfig) => emit('load', timer, chosen.value?.workout ?
       @choose="chooseWorkout"
       @show-week="show('week')"
       @show-unscheduled="show('unscheduled')"
+      @show-benchmarks="show('benchmarks')"
       @choose-timer-only="choose(TIMER_ONLY)"
     />
     <ScreensPickerWeek
@@ -61,6 +64,16 @@ const load = (timer: TimerConfig) => emit('load', timer, chosen.value?.workout ?
       @choose="chooseWorkout"
       @back="show('today')"
     />
+    <section
+      v-if="view === 'benchmarks'"
+      class="flex flex-col"
+    >
+      <ScreensPickerHeader
+        title="Benchmarks"
+        @back="show('today')"
+      />
+      <BenchmarksPicker @pick="chooseBenchmark" />
+    </section>
   </div>
   <ScreensLoadForm
     v-if="chosen"
