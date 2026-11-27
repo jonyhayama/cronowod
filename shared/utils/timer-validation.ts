@@ -68,7 +68,7 @@ const nameErrorsOf = (config: Record<string, unknown>): TimerConfigError[] => {
   return problem ? [{ field: 'name', problem }] : []
 }
 
-const isTimerType = (value: unknown): value is TimerType =>
+export const isTimerType = (value: unknown): value is TimerType =>
   typeof value === 'string' && Object.hasOwn(RULES_BY_TYPE, value)
 
 // private.is_valid_timer in supabase/migrations applies the same rules; change both together

@@ -1,0 +1,1877 @@
+category,name,description,timer_type,rounds,duration_seconds,cap_seconds,interval_seconds,work_seconds,rest_seconds,source_url,notes
+girls,Amanda,"9-7-5 repetições de:
+Muscle-ups
+Snatches (61/43 kg)",for_time,,,,,,,https://www.crossfit.com/benchmark/amanda,
+girls,Andi,"100 hang power snatches (29/20 kg)
+100 push presses (29/20 kg)
+100 sumo deadlift high pulls (29/20 kg)
+100 front squats (29/20 kg)",for_time,,,,,,,https://www.crossfit.com/benchmark/andi,"New Girl (Jan 2021). Official gives 65/45 lb; the same load for all four movements per the Morning Chalk Up listing, crossfit.com page shows a single load line."
+girls,Angie,"100 pull-ups
+100 push-ups
+100 sit-ups
+100 air squats",for_time,,,,,,,https://www.crossfit.com/benchmark/angie,
+girls,Annie,"50-40-30-20-10 repetições de:
+Double unders
+Sit-ups",for_time,,,,,,,https://www.crossfit.com/benchmark/annie,
+girls,Barbara,"5 rounds de:
+20 pull-ups
+30 push-ups
+40 sit-ups
+50 air squats
+
+Descanse 3 minutos entre os rounds",for_time,,,,,,,https://www.crossfit.com/benchmark/barbara,Rest between rounds does not fit a timer type; stated in description. Time includes the rests.
+girls,Barbara Ann,"5 rounds, cada um para tempo:
+20 handstand push-ups
+30 deadlifts (61/43 kg)
+40 sit-ups
+50 double unders
+
+Descanse exatamente 3 minutos entre os rounds",for_time,,,,,,,https://www.crossfit.com/benchmark/barbara-ann,New Girl (Jan 2021). Rest between rounds does not fit a timer type; stated in description. Official page lists loads as 95/135 lb (order female/male).
+girls,Candy,"5 rounds de:
+20 pull-ups
+40 push-ups
+60 air squats",for_time,,,,,,,https://www.crossfit.com/benchmark/candy,
+girls,Chelsea,"EMOM 30:
+5 pull-ups
+10 push-ups
+15 air squats",emom,30,,,60,,,https://www.crossfit.com/benchmark/chelsea,
+girls,Cindy,"AMRAP 20 minutos:
+5 pull-ups
+10 push-ups
+15 air squats",amrap,,1200,,,,,https://www.crossfit.com/benchmark/cindy,
+girls,Diane,"21-15-9 repetições de:
+Deadlifts (102/70 kg)
+Handstand push-ups",for_time,,,,,,,https://www.crossfit.com/benchmark/diane,Official 225/155 lb converted to kg. Older sources cap Diane at 10 minutes; crossfit.com states no cap.
+girls,Elizabeth,"21-15-9 repetições de:
+Cleans (61/43 kg)
+Ring dips",for_time,,,,,,,https://www.crossfit.com/benchmark/elizabeth,
+girls,Ellen,"3 rounds de:
+20 burpees
+21 dumbbell snatches (23/16 kg, 1 halter)
+12 dumbbell thrusters (23/16 kg, 2 halteres)",for_time,,,,,,,https://www.crossfit.com/benchmark/ellen,"New Girl (Jan 2021). Official 50/35 lb dumbbells; single dumbbell on snatches, pair on thrusters."
+girls,Eva,"5 rounds de:
+Corrida de 800 m
+30 kettlebell swings (32/24 kg)
+30 pull-ups",for_time,,,,,,,https://www.crossfit.com/benchmark/eva,"Official lists 2/1,5 pood (72/54 lb); crossfit.com also prints 33/25 kg. Used standard 32/24 kg; confirm with coach."
+girls,Fran,"21-15-9 repetições de:
+Thrusters (43/30 kg)
+Pull-ups",for_time,,,,,,,https://www.crossfit.com/benchmark/fran,
+girls,Freestyle Diane,"45 deadlifts (102/70 kg)
+45 handstand push-ups",for_time,,,,,,,https://www.crossfit.com/benchmark/freestyle-diane-new,Official 225/155 lb.
+girls,GHD Annie,"50-40-30-20-10 repetições de:
+Double unders
+GHD sit-ups",for_time,,,,,,,https://www.crossfit.com/benchmark/ghd-annie,
+girls,Grace,30 clean and jerks (61/43 kg),for_time,,,,,,,https://www.crossfit.com/benchmark/grace,
+girls,Grettel,"10 rounds de:
+3 clean and jerks (61/43 kg)
+3 burpees over the bar",for_time,,,,,,,https://www.crossfit.com/benchmark/grettel,New Girl (Jan 2021).
+girls,Gwen,"Para carga:
+Clean and jerk, 15-12-9 repetições
+
+Touch and go no chão, sem soltar a barra. Mesma carga nas 3 séries. Descanse como precisar entre as séries.",for_time,,,,,,,https://www.crossfit.com/benchmark/gwen,"Max-load workout (not for time); no timer type fits, for_time used as the closest. No load given because the score is the load."
+girls,Heavy Grace,30 clean and jerks (102/70 kg),for_time,,,,,,,https://www.crossfit.com/benchmark/heavy-grace-new,Official 225/155 lb.
+girls,Helen,"3 rounds de:
+Corrida de 400 m
+21 kettlebell swings (24/16 kg)
+12 pull-ups",for_time,,,,,,,https://www.crossfit.com/benchmark/helen,
+girls,Hope,"3 rounds de:
+1 minuto de cada estação, sem pausa entre elas:
+Burpees
+Power snatches (34 kg)
+Box jumps (60 cm)
+Thrusters (34 kg)
+Chest-to-bar pull-ups
+
+Descanse 1 minuto entre os rounds
+Pontuação: total de repetições",emom,17,,,60,,,https://www.crossfit.com/benchmark/hope,"Official page gives 75 lb (female/male not split) and a 24 in box, and does not spell out the 1-minute stations except in its prose. Modeled as EMOM 17 (3 x 5 stations + 2 rests; no rest after round 3), like Fight Gone Bad."
+girls,Ingrid,"10 rounds de:
+3 snatches (61/43 kg)
+3 burpees over the bar",for_time,,,,,,,https://www.crossfit.com/benchmark/ingrid,New Girl (Jan 2021).
+girls,Isabel,30 snatches (61/43 kg),for_time,,,,,,,https://www.crossfit.com/benchmark/isabel,
+girls,Jackie,"Remo de 1.000 m
+50 thrusters (20/16 kg)
+30 pull-ups",for_time,,,,,,,https://www.crossfit.com/benchmark/jackie,Official 45/35 lb barbell.
+girls,Karen,"150 wall balls (9/6 kg)
+Alvo: 3/2,7 m",for_time,,,,,,,https://www.crossfit.com/benchmark/karen,Official 20/14 lb ball to 10/9 ft.
+girls,Kelly,"5 rounds de:
+Corrida de 400 m
+30 box jumps (60/50 cm)
+30 wall balls (9/6 kg)",for_time,,,,,,,https://www.crossfit.com/benchmark/kelly,
+girls,Ladder Nancy,"5 overhead squats (84/57 kg)
+Corrida de 400 m
+10 overhead squats (70/48 kg)
+Corrida de 400 m
+15 overhead squats (61/43 kg)
+Corrida de 400 m
+20 overhead squats (43/30 kg)
+Corrida de 400 m
+25 overhead squats (20/16 kg)
+Corrida de 400 m",for_time,,,,,,,https://www.crossfit.com/benchmark/ladder-nancy-new,"Load drops each set: 185/125, 155/105, 135/95, 95/65, 45/35 lb."
+girls,Lane,"5 rounds para máximo de repetições:
+Hang power snatches (¾ do peso corporal)
+Handstand push-ups
+
+Descanse como precisar entre os rounds",for_time,,,,,,,https://www.crossfit.com/benchmark/lane,"New Girl (Jan 2021). Max reps per round, scored as total reps; no timer type fits, for_time used as the closest."
+girls,Linda,"10-9-8-7-6-5-4-3-2-1 repetições de:
+Deadlifts (1,5x peso corporal)
+Bench press (1x peso corporal)
+Squat cleans (0,75x peso corporal)",for_time,,,,,,,https://www.crossfit.com/benchmark/linda,Loads are bodyweight multiples (no kg). Also known as 3 Bars of Death.
+girls,Lyla,"10-9-8-7-6-5-4-3-2-1 repetições de:
+Muscle-ups
+Clean and jerks (peso corporal)",for_time,,,,,,,https://www.crossfit.com/benchmark/lyla,New Girl (Jan 2021). Bodyweight load.
+girls,Lynne,"5 rounds para máximo de repetições:
+Bench press (peso corporal)
+Pull-ups
+
+Descanse como precisar entre os rounds",for_time,,,,,,,https://www.crossfit.com/benchmark/lynne,"Max reps per round, scored as total reps; no timer type fits, for_time used as the closest."
+girls,Maggie,"5 rounds de:
+20 handstand push-ups
+40 pull-ups
+60 pistols (alternando as pernas)",for_time,,,,,,,https://www.crossfit.com/benchmark/maggie,
+girls,Marguerita,"50 repetições, cada uma com:
+Burpee
+Push-up
+Jumping jack
+Sit-up
+Handstand",for_time,,,,,,,https://www.crossfit.com/benchmark/marguerita,"Read as one rep = burpee, push-up, jumping jack, sit-up and handstand in a row; coach to confirm."
+girls,Mary,"AMRAP 20 minutos:
+5 handstand push-ups
+10 pistols (alternando as pernas)
+15 pull-ups",amrap,,1200,,,,,https://www.crossfit.com/benchmark/mary,
+girls,Nancy,"5 rounds de:
+Corrida de 400 m
+15 overhead squats (43/30 kg)",for_time,,,,,,,https://www.crossfit.com/benchmark/nancy,
+girls,Nasty Girls,"3 rounds de:
+50 air squats
+7 muscle-ups
+10 hang power cleans (61 kg)",for_time,,,,,,,https://www.crossfit.com/benchmark/nasty-girls,Official page lists a single 135 lb load with no female load.
+girls,Nasty Girls V2,"3 rounds de:
+50 alternating single-leg squats
+7 muscle-ups
+10 hang power cleans (79/57 kg)",for_time,,,,,,,https://www.crossfit.com/benchmark/nasty-girls-v2-new,Official 175/125 lb.
+girls,Nicole,"AMRAP 20 minutos:
+Corrida de 400 m
+Máximo de pull-ups",amrap,,1200,,,,,https://www.crossfit.com/benchmark/nicole,Score is the pull-ups total across rounds; run is part of each round.
+girls,Partner Kelly,"Em dupla, 5 rounds de:
+Corrida de 400 m (juntos)
+30 box jumps (60/50 cm)
+30 wall balls (9/6 kg)
+
+Dividam box jumps e wall balls como quiserem",for_time,,,,,,,https://www.crossfit.com/benchmark/partner-kelly,Partner workout.
+girls,Power Amanda,"9-7-5 repetições de:
+Ring muscle-ups
+Power snatches (61/43 kg)",for_time,,,,,,,https://www.crossfit.com/benchmark/power-amanda,Official 135/95 lb.
+girls,Strict Elizabeth,"21-15-9 repetições de:
+Squat cleans (61/43 kg)
+Strict ring dips",for_time,,,,,,,https://www.crossfit.com/benchmark/strict-elizabeth-new,Official 135/95 lb.
+girls,Time Priority Angie,"4 blocos de 3 minutos, máximo de repetições em cada:
+Pull-ups
+Push-ups
+Sit-ups
+Air squats
+
+Pontuação: total de repetições",emom,4,,,180,,,https://www.crossfit.com/benchmark/time-priority-angie,Scored in reps; EMOM 4 x 3 min marks each block.
+heroes,Abbate,"Corrida de 1,6 km
+21 clean and jerks (70/48 kg)
+Corrida de 800 m
+21 clean and jerks (70/48 kg)
+Corrida de 1,6 km",for_time,,,,,,,https://www.crossfit.com/benchmark/abbate,
+heroes,Adam Brown,"2 rounds de:
+24 deadlifts (134/88 kg)
+24 box jumps (60/50 cm)
+24 wall balls (9/6 kg, alvo 3/2,7 m)
+24 bench presses (88/61 kg)
+24 box jumps (60/50 cm)
+24 wall balls (9/6 kg, alvo 3/2,7 m)
+24 cleans (66/43 kg)",for_time,,,,,,,https://www.crossfit.com/benchmark/adambrown,
+heroes,Adrian,"7 rounds de:
+3 forward rolls
+5 wall climbs
+7 toes-to-bar
+9 box jumps (75/60 cm)",for_time,,,,,,,https://www.crossfit.com/benchmark/adrian,
+heroes,Alec,"3 rounds de:
+8 burpees
+28 air squats
+9 push-ups
+
+Depois:
+Corrida de 1.000 m
+25 sandbag cleans por cima do ombro (45/34 kg)
+Corrida de 1.000 m
+
+Depois, 5 rounds de:
+10 deadlifts (102/70 kg)
+14 box jumps (60/50 cm)
+10 burpees",for_time,,,,,,,https://www.crossfit.com/benchmark/alec,
+heroes,Alexander,"5 rounds de:
+31 back squats (61/43 kg)
+12 power cleans (84/57 kg)",for_time,,,,,,,https://www.crossfit.com/benchmark/alexander,
+heroes,Andy,"25 thrusters (52/34 kg)
+50 box jumps (60/50 cm)
+75 deadlifts (52/34 kg)
+Corrida de 2,4 km
+75 deadlifts (52/34 kg)
+50 box jumps (60/50 cm)
+25 thrusters (52/34 kg)
+
+Com colete (9/6 kg)",for_time,,,,,,,https://www.crossfit.com/benchmark/andy,
+heroes,Arnie,"Para tempo, com um único kettlebell (32/24 kg):
+21 Turkish get-ups, braço direito
+50 kettlebell swings
+21 overhead squats, braço esquerdo
+50 kettlebell swings
+21 overhead squats, braço direito
+50 kettlebell swings
+21 Turkish get-ups, braço esquerdo",for_time,,,,,,,https://www.crossfit.com/benchmark/arnie,
+heroes,Artie,"AMRAP 20 minutos:
+5 pull-ups
+10 push-ups
+15 air squats
+5 pull-ups
+10 thrusters (43/30 kg)",amrap,,1200,,,,,https://www.crossfit.com/benchmark/artie,"Official lists the movements as 5 pull-ups, 10 push-ups, 15 squats, 5 pull-ups, 10 thrusters in a single round (pull-ups appear twice)."
+heroes,Badger,"3 rounds de:
+30 squat cleans (43/30 kg)
+30 pull-ups
+Corrida de 800 m",for_time,,,,,,,https://www.crossfit.com/benchmark/badger,
+heroes,Barraza,"AMRAP 18 minutos:
+Corrida de 200 m
+9 deadlifts (125/84 kg)
+6 burpee bar muscle-ups",amrap,,1080,,,,,https://www.crossfit.com/benchmark/barraza,
+heroes,Bell,"3 rounds de:
+21 deadlifts (84/57 kg)
+15 pull-ups
+9 front squats (84/57 kg)",for_time,,,,,,,https://www.crossfit.com/benchmark/bell,
+heroes,Bert,"50 burpees
+Corrida de 400 m
+100 push-ups
+Corrida de 400 m
+150 walking lunges
+Corrida de 400 m
+200 air squats
+Corrida de 400 m
+150 walking lunges
+Corrida de 400 m
+100 push-ups
+Corrida de 400 m
+50 burpees",for_time,,,,,,,https://www.crossfit.com/benchmark/bert,
+heroes,Big Sexy,"5 rounds de:
+6 deadlifts (143/93 kg)
+6 burpees
+5 cleans (102/70 kg)
+5 chest-to-bar pull-ups
+4 thrusters (70/48 kg)
+4 muscle-ups",for_time,,,,,,,https://www.crossfit.com/benchmark/big-sexy,
+heroes,Blake,"4 rounds de:
+Overhead walking lunge de 30 m (20/11 kg)
+30 box jumps (60/50 cm)
+20 wall balls (9/6 kg, alvo 3/2,7 m)
+10 handstand push-ups",for_time,,,,,,,https://www.crossfit.com/benchmark/blake,
+heroes,Bowen,"3 rounds de:
+Corrida de 800 m
+7 deadlifts (125/84 kg)
+10 burpee pull-ups
+14 kettlebell thrusters com um braço (7 por braço) (24/16 kg)
+20 box jumps (60/50 cm)",for_time,,,,,,,https://www.crossfit.com/benchmark/bowen,
+heroes,Bradley,"10 rounds de:
+Sprint de 100 m
+10 pull-ups
+Sprint de 100 m
+10 burpees
+Descanse 30 segundos",for_time,,,,,,,https://www.crossfit.com/benchmark/bradley,Rest 30 s inside each round is not representable in the timer; included in the description.
+heroes,Bradshaw,"10 rounds de:
+3 handstand push-ups
+6 deadlifts (102/70 kg)
+12 pull-ups
+24 double unders",for_time,,,,,,,https://www.crossfit.com/benchmark/bradshaw,
+heroes,Brehm,"10 rope climbs (4,5 m)
+20 back squats (102/70 kg)
+30 handstand push-ups
+Remo de 40 calorias",for_time,,,,,,,https://www.crossfit.com/benchmark/brehm,
+heroes,Brenton,"5 rounds de:
+Bear crawl de 30 m
+Standing broad jump de 30 m
+
+3 burpees a cada 5 broad jumps
+
+Se tiver colete (9 kg) ou colete balístico, use",for_time,,,,,,,https://www.crossfit.com/benchmark/brenton,
+heroes,Brian,"3 rounds de:
+5 rope climbs (4,5 m)
+25 back squats (84/57 kg)",for_time,,,,,,,https://www.crossfit.com/benchmark/brian,
+heroes,Bruck,"4 rounds de:
+Corrida de 400 m
+24 back squats (84/57 kg)
+24 jerks (61/43 kg)",for_time,,,,,,,https://www.crossfit.com/benchmark/bruck,
+heroes,Bulger,"10 rounds de:
+Corrida de 150 m
+7 chest-to-bar pull-ups
+7 front squats (61/43 kg)
+7 handstand push-ups",for_time,,,,,,,https://www.crossfit.com/benchmark/bulger,
+heroes,Bull,"2 rounds de:
+200 double unders
+50 overhead squats (61/43 kg)
+50 pull-ups
+Corrida de 1,6 km",for_time,,,,,,,https://www.crossfit.com/benchmark/bull,
+heroes,Buriak,"AMRAP 20 minutos:
+5 squat cleans (70/61 kg)
+10 burpees over the bar
+15 pull-ups
+Corrida de 200 m",amrap,,1200,,,,,https://www.crossfit.com/benchmark/buriak,
+heroes,Cameron,"50 walking lunges
+25 chest-to-bar pull-ups
+50 box jumps (60/50 cm)
+25 triple unders
+50 back extensions
+25 ring dips
+50 knees-to-elbows
+25 wall balls dois-em-um (9/6 kg, alvo 3/2,7 m)
+50 sit-ups
+5 rope climbs (4,5 m)",for_time,,,,,,,https://www.crossfit.com/benchmark/cameron,
+heroes,Capoot,"100 push-ups
+Corrida de 800 m
+75 push-ups
+Corrida de 1,2 km
+50 push-ups
+Corrida de 1,6 km
+25 push-ups
+Corrida de 2 km",for_time,,,,,,,https://www.crossfit.com/benchmark/capoot,
+heroes,Carse,"21-18-15-12-9-6-3 repetições de:
+Squat cleans (61/43 kg)
+Double unders
+Deadlifts (84/57 kg)
+Box jumps (60/50 cm)
+
+Comece cada round com bear crawl de 50 m",for_time,,,,,,,https://www.crossfit.com/benchmark/carse,
+heroes,Chad1000x,"1.000 step-ups com mochila (20/16 kg)
+Caixa de 50 cm",for_time,,,,,,,https://www.crossfit.com/benchmark/chad1000x,"Rx version only; the page also lists intermediate (30/20 lb ruck) and beginner (500 step-ups, 12 in box) versions."
+heroes,City 100,"Em dupla, para tempo:
+31 shuttle runs (7 m ida, 7 m volta)
+
+Depois, 10 rounds de:
+7 deadlifts (70/48 kg)
+7 hang power cleans (70/48 kg)
+Overhead walking lunge de 7 m
+
+Um parceiro segura a barra em front rack enquanto o outro faz o round inteiro. Ao terminar, troquem.",for_time,,,,,,,https://www.crossfit.com/benchmark/city-100-hero,Partner workout.
+heroes,Clovis,"Corrida de 16 km
+150 burpee pull-ups
+
+Divida a corrida e os burpee pull-ups como quiser",for_time,,,,,,,https://www.crossfit.com/benchmark/clovis,
+heroes,Coe,"10 rounds de:
+10 thrusters (43/30 kg)
+10 ring push-ups",for_time,,,,,,,https://www.crossfit.com/benchmark/coe,
+heroes,Coffey,"Corrida de 800 m
+50 back squats (61/43 kg)
+50 bench presses (61/43 kg)
+Corrida de 800 m
+35 back squats
+35 bench presses
+Corrida de 800 m
+20 back squats
+20 bench presses
+Corrida de 800 m
+1 muscle-up",for_time,,,,,,,https://www.crossfit.com/benchmark/coffey,
+heroes,Coffland,"Pendure-se na barra por 6 minutos.
+Cada vez que soltar da barra, faça:
+Corrida de 800 m
+30 push-ups",amrap,,360,,,,,https://www.crossfit.com/benchmark/coffland,Hang-based workout with penalties; no good timer type. Using a 6-minute countdown (amrap) as the closest option.
+heroes,Collin,"6 rounds de:
+Sandbag carry de 400 m (23/16 kg)
+12 push presses (52/34 kg)
+12 box jumps (60/50 cm)
+12 sumo deadlift high pulls (43/30 kg)",for_time,,,,,,,https://www.crossfit.com/benchmark/collin,
+heroes,Crain,"2 rounds de:
+34 push-ups
+Sprint de 46 m
+34 deadlifts (61/43 kg)
+Sprint de 46 m
+34 box jumps (60 cm)
+Sprint de 46 m
+34 clean and jerks (43/30 kg)
+Sprint de 46 m
+34 burpees
+Sprint de 46 m
+34 wall balls (9/6 kg, alvo 3/2,7 m)
+Sprint de 46 m
+34 pull-ups
+Sprint de 46 m",for_time,,,,,,,https://www.crossfit.com/benchmark/crain,
+heroes,Dae Han,"3 rounds de:
+Corrida de 800 m com barra vazia
+3 rope climbs (4,5 m)
+12 thrusters (61/43 kg)",for_time,,,,,,,https://www.crossfit.com/benchmark/dae-han,
+heroes,Dallas 5,"5 estações de 5 minutos, descanse 1 minuto entre elas.
+Máximo de repetições em cada estação:
+
+1) Burpees
+2) 7 deadlifts (70/48 kg) + 7 box jumps (60/50 cm)
+3) Turkish get-ups (18/14 kg)
+4) 7 snatches (34/25 kg) + 7 push-ups
+5) Remo para calorias",amrap,,1740,,,,,https://www.crossfit.com/benchmark/dallas-5,Five 5-min stations with 1 min rest = 29 min total; no exact timer fit. Using AMRAP 29 min as a single countdown. Station 1 'Burpees' and 3/5 have no fixed reps (max reps).
+heroes,Daniel,"50 pull-ups
+Corrida de 400 m
+21 thrusters (43/30 kg)
+Corrida de 800 m
+21 thrusters (43/30 kg)
+Corrida de 400 m
+50 pull-ups",for_time,,,,,,,https://www.crossfit.com/benchmark/daniel,
+heroes,Daniel Ray,"5 rounds de:
+Front-rack lunge de 7,5 m com 2 kettlebells (24/16 kg)
+9 strict pull-ups
+Overhead carry de 15 m com 2 kettlebells
+16 hand-release push-ups
+Front-rack carry de 23 m com 2 kettlebells
+23 air squats
+Farmers carry de 30 m com 2 kettlebells
+Corrida de 400 m
+
+Use colete se tiver",for_time,,,,,,,https://www.crossfit.com/benchmark/daniel-ray,
+heroes,Danny,"AMRAP 20 minutos:
+30 box jumps (60/50 cm)
+20 push presses (52/34 kg)
+30 pull-ups",amrap,,1200,,,,,https://www.crossfit.com/benchmark/danny,
+heroes,Del,"25 burpees
+Corrida de 400 m com medicine ball (9/6 kg)
+25 pull-ups com halter (9/7 kg)
+Corrida de 400 m com medicine ball
+25 handstand push-ups
+Corrida de 400 m com medicine ball
+25 chest-to-bar pull-ups
+Corrida de 400 m com medicine ball
+25 burpees",for_time,,,,,,,https://www.crossfit.com/benchmark/del,
+heroes,Desforges,"5 rounds de:
+12 deadlifts (102/70 kg)
+20 pull-ups
+12 clean and jerks (61/43 kg)
+20 knees-to-elbows",for_time,,,,,,,https://www.crossfit.com/benchmark/desforges,
+heroes,DG,"AMRAP 10 minutos:
+8 toes-to-bar
+8 dumbbell thrusters (16/9 kg)
+12 dumbbell walking lunges",amrap,,600,,,,,https://www.crossfit.com/benchmark/dg,
+heroes,Dobogai,"7 rounds de:
+8 muscle-ups
+Farmers carry de 20 m (23/16 kg cada)",for_time,,,,,,,https://www.crossfit.com/benchmark/dobogai,
+heroes,Dominic J. Hall,"Relógio corrido de 48 minutos:
+0:00-12:23 Máximo de step-ups na caixa (50 cm)
+12:23-15:00 Descanso
+15:00-48:00 AMRAP de:
+9 deadlifts (125/84 kg)
+Corrida de 400 m
+22 push-ups
+
+Com colete (9/6 kg)",amrap,,2880,,,,,https://www.crossfit.com/benchmark/dominic-j-hall,Three-phase workout on a running clock; amrap 48 min used as the closest fit. Official lists 20 in box for both; vest 20/14 lb = 9/6 kg; deadlift 275/185 lb.
+heroes,Donny,"21-15-9-9-15-21 repetições de:
+Deadlifts (102/70 kg)
+Burpees",for_time,,,,,,,https://www.crossfit.com/benchmark/donny,
+heroes,Dork,"6 rounds de:
+60 double unders
+30 kettlebell swings (24/16 kg)
+15 burpees",for_time,,,,,,,https://www.crossfit.com/benchmark/dork,
+heroes,Dragon,"Corrida de 5 km
+4 minutos para achar o 4RM de deadlift
+Corrida de 5 km
+4 minutos para achar o 4RM de push jerk",for_time,,,,,,,https://www.crossfit.com/benchmark/dragon,Includes max-load lift segments; for_time fits only loosely.
+heroes,Drew,"Para tempo (cada round homenageia um herói):
+Kraus: corrida de 200 m, 30 pull-ups, 30 hand-release push-ups, 4 deadlifts*
+Descanse 30 segundos
+Scott: corrida de 400 m, 25 pull-ups, 25 hand-release push-ups, 4 deadlifts*
+Descanse 30 segundos
+Good: corrida de 600 m, 20 pull-ups, 20 hand-release push-ups, 4 deadlifts*
+Descanse 30 segundos
+Cully: corrida de 800 m, 15 pull-ups, 15 hand-release push-ups, 4 deadlifts*
+Night Stalkers: 269 step-ups
+
+*Deadlifts com 1,5x o peso corporal
+Com colete",for_time,,,,,,,https://www.crossfit.com/benchmark/drew,Rests are 30 s between rounds; vest weight not specified on the official page.
+heroes,DT,"5 rounds de:
+12 deadlifts (70/48 kg)
+9 hang power cleans (70/48 kg)
+6 push jerks (70/48 kg)",for_time,,,,,,,https://www.crossfit.com/benchmark/dt-new,
+heroes,Dunn,"AMRAP 19 minutos:
+3 muscle-ups
+1 shuttle sprint (4,5 m, 9 m, 13,5 m)
+6 burpee box jump-overs (50 cm)
+
+Pule por cima da caixa sem tocar nela nos burpees",amrap,,1140,,,,,https://www.crossfit.com/benchmark/dunn,
+heroes,DVB,"Corrida de 1,6 km com medicine ball (9/6 kg)
+
+Depois, 8 rounds de:
+10 wall balls (alvo 3/2,7 m)
+1 rope climb
+
+Corrida de 800 m com medicine ball
+
+Depois, 4 rounds de:
+10 wall balls
+1 rope climb
+
+Corrida de 400 m com medicine ball
+
+Depois, 2 rounds de:
+10 wall balls
+1 rope climb",for_time,,,,,,,https://www.crossfit.com/benchmark/dvb,
+heroes,Emily,"10 rounds de:
+30 double unders
+15 pull-ups
+30 air squats
+Sprint de 100 m
+Descanse 2 minutos",for_time,,,,,,,https://www.crossfit.com/benchmark/emily,Official says 'squats'; written as air squats. Rest 2 min each round is in the description only.
+heroes,Erin,"5 rounds de:
+15 dumbbell split cleans (18/14 kg)
+21 pull-ups",for_time,,,,,,,https://www.crossfit.com/benchmark/erin,
+heroes,Estrada,"100 box step-ups com mochila (23/16 kg), caixa de 50 cm
+
+Depois, 3 rounds de:
+Corrida de 800 m
+Bike de 17 calorias
+25 front squats (84/61 kg)",for_time,,,,,,,https://www.crossfit.com/benchmark/estrada,
+heroes,Eva Strong,"Em dupla, 5 rounds de:
+24 double unders (cada)
+19 toes-to-bar (total)
+2 clean and jerks (total) (93/61 kg)
+Corrida de 400 m (juntos)",for_time,,,,,,,https://www.crossfit.com/benchmark/eva-strong,Partner workout. Official weights 205/135 lb = 93/61 kg.
+heroes,Falkel,"AMRAP 25 minutos:
+8 handstand push-ups
+8 box jumps (75/60 cm)
+1 rope climb (4,5 m)",amrap,,1500,,,,,https://www.crossfit.com/benchmark/falkel,
+heroes,Feeks,"2 shuttle sprints de 100 m
+2 dumbbell squat clean thrusters
+4 shuttle sprints de 100 m
+4 dumbbell squat clean thrusters
+6 shuttle sprints de 100 m
+6 dumbbell squat clean thrusters
+8 shuttle sprints de 100 m
+8 dumbbell squat clean thrusters
+10 shuttle sprints de 100 m
+10 dumbbell squat clean thrusters
+12 shuttle sprints de 100 m
+12 dumbbell squat clean thrusters
+14 shuttle sprints de 100 m
+14 dumbbell squat clean thrusters
+16 shuttle sprints de 100 m
+16 dumbbell squat clean thrusters
+
+Halteres (29/20 kg)",for_time,,,,,,,https://www.crossfit.com/benchmark/feeks,
+heroes,FERN,"Corrida de 3,2 km
+
+Depois, 9 rounds de:
+Remo de 20 calorias
+20 burpees
+
+Depois, 3 rounds de:
+30 push-ups
+30 pull-ups
+30 burpees
+
+Com colete (9/6 kg)",for_time,,,3600,,,,https://www.crossfit.com/benchmark/fern,Official gives a 60-minute time cap for the whole workout (3600 s). Weight vest 20/14 lb.
+heroes,Finseth,"Relógio de 18 minutos:
+83 wall balls (9/6 kg, alvo 3/2,7 m)
+
+Depois, AMRAP no tempo restante de:
+2 power cleans (84/57 kg)
+18 push-ups
+24 double unders",amrap,,1080,,,,,https://www.crossfit.com/benchmark/finseth,"Wall balls are done first, then AMRAP in the remaining time, all inside an 18-minute clock; amrap 18 min used as closest fit."
+heroes,Foo,"13 bench presses (77/50 kg) para tempo.
+
+Depois, AMRAP 20 minutos de:
+7 chest-to-bar pull-ups
+77 double unders
+2 squat clean thrusters (77/50 kg)
+28 sit-ups",amrap,,1200,,,,,https://www.crossfit.com/benchmark/foo,"Two-part workout: 13 bench presses, then a 20-minute AMRAP; the timer covers only the AMRAP. Official gives one load (170/110 lb) and it is applied to both lifts, which is an assumption."
+heroes,Forrest,"3 rounds de:
+20 L pull-ups
+30 toes-to-bar
+40 burpees
+Corrida de 800 m",for_time,,,,,,,https://www.crossfit.com/benchmark/forrest,
+heroes,Fournier,"50 shoulder-to-overheads (52/34 kg)
+Sled pull de 15 m, braço sobre braço
+40 burpees
+Sled pull de 15 m, braço sobre braço
+30 sumo deadlift high pulls (39/25 kg)
+Sled pull de 15 m, braço sobre braço
+
+Carga do sled: desafiadora, mas sem exigir pausas longas",for_time,,,,,,,https://www.crossfit.com/benchmark/fournier,"Sled load not fixed; shoulder-to-overhead 115/75 lb, SDHP 85/55 lb."
+heroes,Gage,"Remo de 1.996 m
+
+Depois, 3 rounds de:
+12 power cleans (70/48 kg)
+11 back squats (70/48 kg)
+3 rope climbs (4,5 m)
+27 burpees
+
+Depois, remo de 2.024 m",for_time,,,,,,,https://www.crossfit.com/benchmark/gage,
+heroes,Gale Force,"AMRAP 30 minutos:
+20 box step-ups com mochila (23/16 kg) (60/50 cm)
+23 burpees-over-backpack
+19 air squats
+
+Ao final dos 30 minutos, todos juntos fazem mais um set de 19 air squats",amrap,,1800,,,,,https://www.crossfit.com/benchmark/gale-force,"Group finisher (one more set of 19 squats together) cannot be expressed in the timer. Box 24/20 in, backpack 50/35 lb."
+heroes,Gallant,"Corrida de 1,6 km com medicine ball (9/6 kg)
+60 burpee pull-ups
+Corrida de 800 m com medicine ball
+30 burpee pull-ups
+Corrida de 400 m com medicine ball
+15 burpee pull-ups",for_time,,,,,,,https://www.crossfit.com/benchmark/gallant,
+heroes,Garbo,"Relógio de 21 minutos:
+Corrida de 400 m
+
+Depois, AMRAP no tempo restante de:
+10 hand-release push-ups
+4 strict pull-ups
+20 kettlebell swings (24/16 kg)
+10 kettlebell goblet squats",amrap,,1260,,,,,https://www.crossfit.com/benchmark/garbo,"Run first, then AMRAP inside a 21-minute clock; amrap 21 min used as closest fit."
+heroes,Garrett,"3 rounds de:
+75 air squats
+25 ring handstand push-ups
+25 L pull-ups",for_time,,,,,,,https://www.crossfit.com/benchmark/garrett,
+heroes,Gator,"8 rounds de:
+5 front squats (84/57 kg)
+26 ring push-ups",for_time,,,,,,,https://www.crossfit.com/benchmark/gator,
+heroes,Gavin,"20 rounds de:
+5 pull-ups
+10 push-ups
+15 air squats
+Corrida de 200 m
+
+Com colete (9/6 kg)",for_time,,,,,,,https://www.crossfit.com/benchmark/gavin,
+heroes,Gaza,"5 rounds de:
+35 kettlebell swings (24/16 kg)
+30 push-ups
+25 pull-ups
+20 box jumps (75/60 cm)
+Corrida de 1,6 km",for_time,,,,,,,https://www.crossfit.com/benchmark/gaza,
+heroes,Glen,"30 clean and jerks (61/43 kg)
+Corrida de 1,6 km
+10 rope climbs (4,5 m)
+Corrida de 1,6 km
+100 burpees",for_time,,,,,,,https://www.crossfit.com/benchmark/glen,
+heroes,Goose,"Em dupla, para tempo:
+106 deadlifts (61/43 kg)
+
+Depois, 7 rounds de:
+3 rope climbs (4,5 m)
+15 thrusters (61/43 kg)
+15 kettlebell swings (32/24 kg)
+
+Depois, corrida de 400 m com anilha (20/11 kg)
+Os dois carregam uma anilha",for_time,,,,,,,https://www.crossfit.com/benchmark/goose,Partner workout. Official gives rope as 15 ft; kettlebell 70/53 lb.
+heroes,Griff,"Corrida de 800 m
+Corrida de 400 m de costas
+Corrida de 800 m
+Corrida de 400 m de costas",for_time,,,,,,,https://www.crossfit.com/benchmark/griff,
+heroes,Gunny,"Corrida de 1,6 km com carga de 23 kg
+50 push-ups
+50 sit-ups
+Corrida de 1,6 km com carga
+50 push-ups
+50 sit-ups
+Corrida de 1,6 km com carga
+
+Use colete, colete balístico ou mochila para somar 23 kg nas corridas",for_time,,,,,,,https://www.crossfit.com/benchmark/gunny,
+heroes,Hall,"5 rounds de:
+3 cleans (102/70 kg)
+Sprint de 200 m
+20 kettlebell snatches, 10 por braço (24/16 kg)
+Descanse 2 minutos entre os rounds",for_time,,,,,,,https://www.crossfit.com/benchmark/hall,Rest between rounds is in the description only.
+heroes,Hamilton,"3 rounds de:
+Remo de 1.000 m
+50 push-ups
+Corrida de 1.000 m
+50 pull-ups",for_time,,,,,,,https://www.crossfit.com/benchmark/hamilton,
+heroes,Hammer,"5 rounds, cada um para tempo, de:
+5 power cleans (61/43 kg)
+10 front squats (61/43 kg)
+5 jerks (61/43 kg)
+20 pull-ups
+Descanse 90 segundos entre os rounds",for_time,,,,,,,https://www.crossfit.com/benchmark/hammer,Each round is timed separately with 90 s rest; for_time (no cap) used. Official load 135/95 lb for all lifts.
+heroes,Hammy,"Corrida de 1.200 m
+80 box step-overs (60/50 cm)
+40 hand-release push-ups
+Corrida de 800 m
+40 burpees to target (15 cm)
+20 strict pull-ups
+Corrida de 400 m
+20 burpee box jumps
+10 ring muscle-ups
+Corrida de 400 m
+40 burpees to target
+20 strict pull-ups
+Corrida de 800 m
+80 box step-overs
+40 hand-release push-ups
+Corrida de 1.200 m",for_time,,,,,,,https://www.crossfit.com/benchmark/hammy,
+heroes,Hansen,"5 rounds de:
+30 kettlebell swings (32/24 kg)
+30 burpees
+30 GHD sit-ups",for_time,,,,,,,https://www.crossfit.com/benchmark/hansen,
+heroes,Harper,"AMRAP 23 minutos:
+9 chest-to-bar pull-ups
+15 power cleans (61/43 kg)
+21 air squats
+Corrida de 400 m com anilha (20/11 kg)",amrap,,1380,,,,,https://www.crossfit.com/benchmark/harper,
+heroes,Havana,"AMRAP 25 minutos:
+150 double unders
+50 push-ups
+15 power cleans (84/57 kg)",amrap,,1500,,,,,https://www.crossfit.com/benchmark/havana,
+heroes,Helton,"3 rounds de:
+Corrida de 800 m
+30 dumbbell squat cleans (23/16 kg)
+30 burpees",for_time,,,,,,,https://www.crossfit.com/benchmark/helton,
+heroes,Hidalgo,"Corrida de 3,2 km
+Descanse 2 minutos
+20 squat cleans (61/43 kg)
+20 box jumps (60/50 cm)
+20 overhead walking lunges (20/11 kg)
+20 box jumps
+20 squat cleans
+Descanse 2 minutos
+Corrida de 3,2 km
+
+Use colete (9 kg) ou colete balístico, se tiver",for_time,,,,,,,https://www.crossfit.com/benchmark/hidalgo,Vest is optional; rests are in the description only.
+heroes,Hildy,"Remo de 100 calorias
+75 thrusters (20/16 kg)
+50 pull-ups
+75 wall balls (9/6 kg, alvo 3/2,7 m)
+Remo de 100 calorias
+
+Com colete (9/6 kg)",for_time,,,,,,,https://www.crossfit.com/benchmark/hildy,
+heroes,Holbrook,"10 rounds de:
+5 thrusters (52/34 kg)
+10 pull-ups
+Sprint de 100 m
+Descanse 1 minuto entre os rounds",for_time,,,,,,,https://www.crossfit.com/benchmark/holbrook,Each round is timed with 1 min rest; for_time (no cap) used.
+heroes,Holleyman,"30 rounds de:
+5 wall balls (9/6 kg, alvo 3/2,7 m)
+3 handstand push-ups
+1 power clean (102/70 kg)",for_time,,,,,,,https://www.crossfit.com/benchmark/holleyman-new,
+heroes,Hollywood,"Corrida de 2 km
+22 wall balls (14/9 kg, alvo 3/2,7 m)
+22 muscle-ups
+22 wall balls
+22 power cleans (84/57 kg)
+22 wall balls
+Corrida de 2 km",for_time,,,,,,,https://www.crossfit.com/benchmark/hollywood,
+heroes,Hoover,"8 rounds de:
+Corrida de 400 m
+15 burpee box jump-overs (60/50 cm)
+Bike de 10 calorias
+6 dumbbell snatches alternados (34/23 kg)",for_time,,,,,,,https://www.crossfit.com/benchmark/hoover-hero,
+heroes,Hortman,"AMRAP 45 minutos:
+Corrida de 800 m
+80 air squats
+8 muscle-ups",amrap,,2700,,,,,https://www.crossfit.com/benchmark/hortman,
+heroes,Horton,"Em dupla, 9 rounds de:
+9 bar muscle-ups
+11 clean and jerks (70/48 kg)
+Buddy carry de 46 m
+
+Dividam o trabalho; um de cada vez
+Sem parceiro: 5 reps de cada por round e sandbag pesado",for_time,,,,,,,https://www.crossfit.com/benchmark/horton,Partner workout; solo option noted in description. Buddy carry 50 yd ~ 46 m.
+heroes,Hotshots 19,"6 rounds de:
+30 air squats
+19 power cleans (61/43 kg)
+7 strict pull-ups
+Corrida de 400 m",for_time,,,,,,,https://www.crossfit.com/benchmark/hotshots-19,
+heroes,J.J.,"1 squat clean (84/57 kg)
+10 parallette handstand push-ups
+2 squat cleans
+9 parallette handstand push-ups
+3 squat cleans
+8 parallette handstand push-ups
+4 squat cleans
+7 parallette handstand push-ups
+5 squat cleans
+6 parallette handstand push-ups
+6 squat cleans
+5 parallette handstand push-ups
+7 squat cleans
+4 parallette handstand push-ups
+8 squat cleans
+3 parallette handstand push-ups
+9 squat cleans
+2 parallette handstand push-ups
+10 squat cleans
+1 parallette handstand push-up",for_time,,,,,,,https://www.crossfit.com/benchmark/j-j,
+heroes,Jack,"AMRAP 20 minutos:
+10 push presses (52/34 kg)
+10 kettlebell swings (24/16 kg)
+10 box jumps (60/50 cm)",amrap,,1200,,,,,https://www.crossfit.com/benchmark/jack,
+heroes,Jack's Triangle,"Relógio de 23 minutos, total de repetições:
+0:00-2:00 Máximo de deadlifts (102/70 kg)
+2:00-21:00 AMRAP de:
+4 strict pull-ups
+11 box jumps (75/60 cm)
+13 hand-release push-ups
+Bike de 23 calorias
+21:00-23:00 Máximo de deadlifts",amrap,,1380,,,,,https://www.crossfit.com/benchmark/jacks-triangle-h,"Multi-phase on one clock; amrap 23 min used as closest fit. Box 30/24 in, deadlift 225/155 lb."
+heroes,Jag 28,"Corrida de 800 m
+28 kettlebell swings (32/24 kg)
+28 strict pull-ups
+28 kettlebell clean and jerks
+28 strict pull-ups
+Corrida de 800 m",for_time,,,,,,,https://www.crossfit.com/benchmark/jag-28,
+heroes,Jared,"4 rounds de:
+Corrida de 800 m
+40 pull-ups
+70 push-ups",for_time,,,,,,,https://www.crossfit.com/benchmark/jared,
+heroes,Jason,"100 air squats
+5 muscle-ups
+75 air squats
+10 muscle-ups
+50 air squats
+15 muscle-ups
+25 air squats
+20 muscle-ups",for_time,,,,,,,https://www.crossfit.com/benchmark/jason,
+heroes,JBo,"AMRAP 28 minutos:
+9 overhead squats (52/34 kg)
+12 bench presses (52/34 kg)",amrap,,1680,,,,,https://www.crossfit.com/benchmark/jbo,
+heroes,Jennifer,"AMRAP 26 minutos:
+10 pull-ups
+15 kettlebell swings (24/16 kg)
+20 box jumps (60/50 cm)",amrap,,1560,,,,,https://www.crossfit.com/benchmark/jennifer,
+heroes,Jenny,"AMRAP 20 minutos:
+20 overhead squats (20/16 kg)
+20 back squats (20/16 kg)
+Corrida de 400 m",amrap,,1200,,,,,https://www.crossfit.com/benchmark/jenny,
+heroes,Jerry,"Corrida de 1,6 km
+Remo de 2.000 m
+Corrida de 1,6 km",for_time,,,,,,,https://www.crossfit.com/benchmark/jerry,
+heroes,Johnson,"AMRAP 20 minutos:
+9 deadlifts (111/75 kg)
+8 muscle-ups
+9 squat cleans (70/48 kg)",amrap,,1200,,,,,https://www.crossfit.com/benchmark/johnson,
+heroes,Jonathon Farmer,"Remo de 1.500 m
+
+Depois, 2 rounds de:
+53 push-ups
+11 pull-ups
+5 shoulder presses (61/43 kg)
+Farmers carry de 100 m (32/16 kg)
+Sled push de 50 m (41/20 kg)
+Sprint de 300 m
+
+Depois, remo de 1.500 m",for_time,,,,,,,https://www.crossfit.com/benchmark/jonathon-farmer,Farmers carry and sled loads from the official page (70/35 lb and 90/45 lb); unclear if carry load is per hand or total.
+heroes,Jorge,"30 GHD sit-ups
+15 squat cleans (70/48 kg)
+24 GHD sit-ups
+12 squat cleans
+18 GHD sit-ups
+9 squat cleans
+12 GHD sit-ups
+6 squat cleans
+6 GHD sit-ups
+3 squat cleans",for_time,,,,,,,https://www.crossfit.com/benchmark/jorge,
+heroes,Josh,"21 overhead squats (43/30 kg)
+42 pull-ups
+15 overhead squats
+30 pull-ups
+9 overhead squats
+18 pull-ups",for_time,,,,,,,https://www.crossfit.com/benchmark/josh,
+heroes,Josh-O,"Em dupla, para tempo:
+Corrida de 400 m
+
+2 rounds de:
+44 dumbbell front squats
+44 dumbbell floor presses
+44 dumbbell hang clean and jerks
+
+Remo de 1.979 m
+
+2 rounds de:
+44 dumbbell deadlifts
+44 dumbbell bent-over rows
+44 dumbbell lunges
+
+Corrida de 400 m
+
+Dois halteres (23/16 kg cada); corram juntos e dividam o resto",for_time,,,,,,,https://www.crossfit.com/benchmark/josh-o,Partner workout. Dumbbell 50/35 lb each.
+heroes,Joshie,"3 rounds de:
+21 dumbbell snatches, braço direito (18/11 kg)
+21 L pull-ups
+21 dumbbell snatches, braço esquerdo
+21 L pull-ups",for_time,,,,,,,https://www.crossfit.com/benchmark/joshie,
+heroes,Josie,"Corrida de 1,6 km
+
+Depois, 3 rounds de:
+30 burpees
+4 power cleans (70/48 kg)
+6 front squats (70/48 kg)
+
+Depois, corrida de 1,6 km
+
+Com colete (9 kg)",for_time,,,,,,,https://www.crossfit.com/benchmark/josie,
+heroes,JT,"21-15-9 repetições de:
+Handstand push-ups
+Ring dips
+Push-ups",for_time,,,,,,,https://www.crossfit.com/benchmark/jt,
+heroes,Justin,"30-20-10 repetições de:
+Back squats (peso corporal)
+Bench presses (peso corporal)
+Strict pull-ups",for_time,,,,,,,https://www.crossfit.com/benchmark/justin,
+heroes,K27,"27 rounds de:
+5 hang power cleans (84/48 kg)
+5 burpees
+15 double unders",for_time,,,,,,,https://www.crossfit.com/benchmark/k27,
+heroes,Kelly Brown,"5 rounds de:
+Remo de 440 m
+10 box jumps (75/60 cm)
+10 deadlifts (125/84 kg)
+10 wall balls (14/9 kg, alvo 3/2,7 m)",for_time,,,,,,,https://www.crossfit.com/benchmark/kelly-brown,
+heroes,Kerrie,"10 rounds de:
+Sprint de 100 m
+5 burpees
+20 sit-ups
+15 push-ups
+Sprint de 100 m
+Descanse 2 minutos
+
+Com colete",for_time,,,,,,,https://www.crossfit.com/benchmark/kerrie,Fetched via a summarizing tool (raw page not parseable); vest weight not stated; verify against the page.
+heroes,Kev,"Em dupla, AMRAP 26 minutos:
+6 deadlifts, cada (143/93 kg)
+9 synchronized bar-facing burpees
+9 bar muscle-ups, cada
+Carregue a barra com o parceiro por 17 m",amrap,,1560,,,,,https://www.crossfit.com/benchmark/kev,Partner workout. Carry is 55 ft ~ 17 m.
+heroes,Kevin,"3 rounds de:
+32 deadlifts (84/57 kg)
+32 hanging hip touches, alternando os braços
+Farmers carry correndo de 800 m (7/5 kg cada)",for_time,,,,,,,https://www.crossfit.com/benchmark/kevin,
+heroes,Klepto,"4 rounds de:
+27 box jumps (60/50 cm)
+20 burpees
+11 squat cleans (66/43 kg)",for_time,,,,,,,https://www.crossfit.com/benchmark/klepto,
+heroes,Kutschbach,"7 rounds de:
+11 back squats (84/57 kg)
+10 jerks (61/43 kg)",for_time,,,,,,,https://www.crossfit.com/benchmark/kutschbach,
+heroes,Larry,"21-18-15-12-9-6-3 repetições de:
+Front squats (52/34 kg)
+Bar-facing burpees",for_time,,,,,,,https://www.crossfit.com/benchmark/larry,
+heroes,Laura,"Em dupla, AMRAP 21 minutos:
+Remo de 30 calorias
+20 burpees over the rower
+10 power cleans (70/48 kg)",amrap,,1260,,,,,https://www.crossfit.com/benchmark/laura,Partner workout.
+heroes,Ledesma,"AMRAP 20 minutos:
+5 parallette handstand push-ups
+10 toes-to-rings
+15 medicine ball cleans (9/6 kg)",amrap,,1200,,,,,https://www.crossfit.com/benchmark/ledesma,
+heroes,Lee,"5 rounds de:
+Corrida de 400 m
+1 deadlift (156/102 kg)
+3 squat cleans (84/57 kg)
+5 push jerks (84/57 kg)
+3 muscle-ups
+1 rope climb (4,5 m)",for_time,,,,,,,https://www.crossfit.com/benchmark/lee,
+heroes,Leehan,"7 rounds de:
+6 deadlifts (84/57 kg)
+6 air squats
+6 box jumps (60/50 cm)
+
+Depois, remo de 1.742 m",for_time,,,,,,,https://www.crossfit.com/benchmark/leehan,
+heroes,Liam,"Corrida de 800 m com anilha (20/11 kg)
+100 toes-to-bar
+50 front squats (70/48 kg)
+10 rope climbs (4,5 m)
+Corrida de 800 m com anilha
+
+Divida os toes-to-bar, front squats e rope climbs como quiser",for_time,,,,,,,https://www.crossfit.com/benchmark/liam,
+heroes,Locke,"Remo ou corrida de 565 m
+
+Depois, 7 rounds de:
+9 deadlifts (84/57 kg)
+25 push-ups
+21 box step-ups (60/50 cm)
+
+Depois, remo ou corrida de 565 m",for_time,,,,,,,https://www.crossfit.com/benchmark/locke,
+heroes,Loredo,"6 rounds de:
+24 air squats
+24 push-ups
+24 walking lunge steps
+Corrida de 400 m",for_time,,,,,,,https://www.crossfit.com/benchmark/loredo,
+heroes,Lorenzo,"Corrida de 1.000 m
+
+Depois, 5 rounds de:
+15 push-ups
+20 medicine ball cleans
+21 burpees
+
+Depois, corrida de 1.000 m",for_time,,,,,,,https://www.crossfit.com/benchmark/lorenzo,Medicine ball weight not given on the official page.
+heroes,Luce,"Com colete (9/6 kg), 3 rounds de:
+Corrida de 1 km
+10 muscle-ups
+100 air squats",for_time,,,,,,,https://www.crossfit.com/benchmark/luce,
+heroes,Luke,"Corrida de 400 m
+15 clean and jerks (70/48 kg)
+Corrida de 400 m
+30 toes-to-bar
+Corrida de 400 m
+45 wall balls (9/6 kg, alvo 3/2,7 m)
+Corrida de 400 m
+45 kettlebell swings (24/16 kg)
+Corrida de 400 m
+30 ring dips
+Corrida de 400 m
+15 front-rack weighted lunges (70/48 kg)
+Corrida de 400 m",for_time,,,,,,,https://www.crossfit.com/benchmark/luke,Ball is 20/14 lb. Lunge load assumed same barbell as the clean and jerk (official lists one barbell load).
+heroes,Lumberjack 20,"20 deadlifts (125/84 kg)
+Corrida de 400 m
+20 kettlebell swings (32/24 kg)
+Corrida de 400 m
+20 overhead squats (52/34 kg)
+Corrida de 400 m
+20 burpees
+Corrida de 400 m
+20 chest-to-bar pull-ups
+Corrida de 400 m
+20 box jumps (60/50 cm)
+Corrida de 400 m
+20 dumbbell squat cleans (20/14 kg)
+Corrida de 400 m",for_time,,,,,,,https://www.crossfit.com/benchmark/lumberjack-20,
+heroes,Maloney,"6 rounds de:
+Shuttle run de 300 m (6x50 m ida e volta, depois 3x100 m ida e volta)
+16 deadlifts (84/57 kg)
+6 hang power cleans (84/57 kg)
+
+Descanse 2 minutos entre os rounds",for_time,,,,,,,https://www.crossfit.com/benchmark/maloney,Rest of 2 min between rounds is in the description only; the shuttle run order is as written by CrossFit.
+heroes,Manion,"7 rounds de:
+Corrida de 400 m
+29 back squats (61/43 kg)",for_time,,,,,,,https://www.crossfit.com/benchmark/manion,
+heroes,Manuel,"5 rounds de:
+3 minutos de Rope climbs
+2 minutos de Air squats
+2 minutos de Push-ups
+3 minutos para correr 400 m (descanse o que sobrar dos 3 minutos)
+
+Com colete ou colete balístico",emom,5,,,720,,,https://www.crossfit.com/benchmark/manuel,"Each round is a fixed 12 min block with four sub-blocks (3/2/2/3 min), scored in reps; modeled as 5 rounds x 720 s. Official spec gives no vest weight. Score is total reps, not time."
+heroes,Marco,"3 rounds de:
+21 pull-ups
+15 handstand push-ups
+9 thrusters (61/43 kg)",for_time,,,,,,,https://www.crossfit.com/benchmark/marco,
+heroes,Marston,"AMRAP 20 minutos:
+1 deadlift (184/125 kg)
+10 toes-to-bar
+15 bar-facing burpees",amrap,,1200,,,,,https://www.crossfit.com/benchmark/marston,
+heroes,Martin,"Para tempo, em dupla:
+Remo de 2000 m
+100 deadlifts com peso do corpo
+50 thrusters (43/30 kg)
+Remo de 1000 m
+100 hand-release push-ups
+50 pull-ups
+Remo de 500 m
+100 sit-ups
+100 wall balls (9/6 kg)",for_time,,,,,,,https://www.crossfit.com/benchmark/martin,Partner workout; the official spec is a single list with no explicit rounds. Wall ball weight (20/14 lb) comes from the ball weight listed on the page.
+heroes,Matt 16,"16 deadlifts (125/84 kg)
+16 hang power cleans (84/57 kg)
+16 push presses (61/43 kg)
+Corrida de 800 m
+16 deadlifts
+16 hang power cleans
+16 push presses
+Corrida de 800 m
+16 deadlifts
+16 hang power cleans
+16 push presses",for_time,,,,,,,https://www.crossfit.com/benchmark/matt-16,
+heroes,Maupin,"4 rounds de:
+Corrida de 800 m
+49 push-ups
+49 sit-ups
+49 air squats",for_time,,,,,,,https://www.crossfit.com/benchmark/maupin,
+heroes,Maxim 56,"Para tempo, em dupla:
+Buy-in: cada atleta faz 56 segundos de handstand hold ou wall sit
+
+Depois, cada atleta faz:
+56 burpees
+56 flutter kicks (contagem de 4)
+56 walking lunges
+56 hand-release push-ups
+56 air squats
+
+Cash-out: corrida de 5600 m",for_time,,,,,,,https://www.crossfit.com/benchmark/maxim-56,Partner workout; the official spec doesn't say how reps are split between partners (each athlete completes the list).
+heroes,Maxton,"13 rounds de:
+8 strict pull-ups
+26 box step-ups (60/50 cm)
+21 burpees
+
+Com colete (9/6 kg)",for_time,,,,,,,https://www.crossfit.com/benchmark/maxton,
+heroes,McCartney,"Para tempo, em times de 3:
+Remo de 2000 m
+14 dumbbell thrusters (23/16 kg)
+34 kettlebell swings (32/24 kg)
+484 double unders
+108 burpees
+Remo de 2000 m
+18 deadlifts (102/70 kg)",for_time,,,,,,,https://www.crossfit.com/benchmark/mccartney,Team of 3; the official spec doesn't state how work is divided.
+heroes,McCluskey,"3 rounds de:
+9 muscle-ups
+15 burpee pull-ups
+21 pull-ups
+Corrida de 800 m
+
+Com colete (9 kg), se tiver",for_time,,,,,,,https://www.crossfit.com/benchmark/mccluskey,"Vest is optional in the official spec (20 lb, no female weight given)."
+heroes,McGhee,"AMRAP 30 minutos:
+5 deadlifts (125/84 kg)
+13 push-ups
+9 box jumps (60/50 cm)",amrap,,1800,,,,,https://www.crossfit.com/benchmark/mcghee,
+heroes,Meadows,"20 muscle-ups
+25 descidas lentas dos anéis, de invertido, corpo e braços retos
+30 ring handstand push-ups
+35 ring rows
+40 ring push-ups",for_time,,,,,,,https://www.crossfit.com/benchmark/meadows,
+heroes,Michael,"3 rounds de:
+Corrida de 800 m
+50 back extensions
+50 sit-ups",for_time,,,,,,,https://www.crossfit.com/benchmark/michael,
+heroes,Miron,"5 rounds de:
+Corrida de 800 m
+23 back squats (3/4 do peso do corpo)
+13 deadlifts (1 1/2 do peso do corpo)",for_time,,,,,,,https://www.crossfit.com/benchmark/miron,
+heroes,Monti,"5 rounds de:
+50 barbell step-ups (20/16 kg) (caixa de 50 cm)
+15 cleans (61/43 kg)
+50 barbell step-ups
+10 snatches (61/43 kg)",for_time,,,,,,,https://www.crossfit.com/benchmark/monti,Official spec lists one load for 'clean and snatch' per sex; applied to both lifts.
+heroes,Moon,"7 rounds de:
+10 dumbbell hang split snatches, braço direito (18/14 kg)
+1 rope climb (4,5 m)
+10 dumbbell hang split snatches, braço esquerdo
+1 rope climb
+
+Alterne os pés nos split snatches",for_time,,,,,,,https://www.crossfit.com/benchmark/moon,
+heroes,Moore,"AMRAP 20 minutos:
+1 rope climb (4,5 m)
+Corrida de 400 m
+Máximo de Handstand push-ups",amrap,,1200,,,,,https://www.crossfit.com/benchmark/moore,
+heroes,Morrison,"50-40-30-20-10 repetições de:
+Wall balls (9/6 kg) (alvo 3/2,7 m)
+Box jumps (60/50 cm)
+Kettlebell swings (24/16 kg)",for_time,,,,,,,https://www.crossfit.com/benchmark/morrison,
+heroes,Mr. Joshua,"5 rounds de:
+Corrida de 400 m
+30 GHD sit-ups
+15 deadlifts (113/79 kg)",for_time,,,,,,,https://www.crossfit.com/benchmark/mr-joshua,
+heroes,Muller,"Corrida de 1000 m
+Carregar anilha por 710 m (20/11 kg)
+
+Depois, 5 rounds de:
+13 burpee pull-ups
+13 deadlifts (102/70 kg)
+
+Depois:
+Carregar anilha por 710 m
+Corrida de 1000 m",for_time,,,,,,,https://www.crossfit.com/benchmark/muller,
+heroes,Murph,"Corrida de 1,6 km
+100 pull-ups
+200 push-ups
+300 air squats
+Corrida de 1,6 km
+
+Divida pull-ups, push-ups e squats como quiser
+Com colete (9/6 kg)",for_time,,,,,,,https://www.crossfit.com/benchmark/murph,
+heroes,Nate,"AMRAP 20 minutos:
+2 muscle-ups
+4 handstand push-ups
+8 kettlebell swings (32/24 kg)",amrap,,1200,,,,,https://www.crossfit.com/benchmark/nate,
+heroes,Ned,"7 rounds de:
+11 back squats (peso do corpo)
+Remo de 1000 m",for_time,,,,,,,https://www.crossfit.com/benchmark/ned,
+heroes,Nick,"12 rounds de:
+10 dumbbell hang squat cleans (20/14 kg)
+6 handstand push-ups sobre os dumbbells",for_time,,,,,,,https://www.crossfit.com/benchmark/nick,
+heroes,Nickman,"10 rounds de:
+Farmers carry de 200 m (25/18 kg)
+10 pull-ups com carga (16/9 kg)
+20 dumbbell alternating power snatches (25/18 kg)",for_time,,,,,,,https://www.crossfit.com/benchmark/nickman,
+heroes,Northrup,"26 barbell back-rack step-ups (43/30 kg) (caixa 60/50 cm)
+
+Depois, 3 rounds de:
+17 power cleans (43/30 kg)
+19 sit-ups
+21 deadlifts (43/30 kg)
+
+Depois:
+Remo de 31 calorias",for_time,,,,,,,https://www.crossfit.com/benchmark/northrup,"Official page lists one barbell load per sex for the step-ups, cleans and deadlifts (95/65 lb); it may be the same bar for all three but the page doesn't say."
+heroes,Nukes,"8 minutos para completar:
+Corrida de 1,6 km
+Máximo de Deadlifts (143/93 kg)
+
+Depois, 10 minutos para completar:
+Corrida de 1,6 km
+Máximo de Power cleans (102/70 kg)
+
+Depois, 12 minutos para completar:
+Corrida de 1,6 km
+Máximo de Overhead squats (61/43 kg)
+
+Sem descanso entre os rounds",for_time,,,,,,,https://www.crossfit.com/benchmark/nukes,Three consecutive timed blocks (8/10/12 min) of run + max reps; no single timer type fits (nested 30 min total). for_time without cap is the closest; coach may prefer manual timing per block.
+heroes,Nunez,"Corrida de 800 m
+60 burpee box jump overs (50 cm)
+50 pull-ups
+40 squats (43/30 kg)
+
+Corrida de 600 m
+30 burpee box jump overs
+25 chest-to-bar pull-ups
+20 squats (84/57 kg)
+
+Corrida de 400 m
+15 burpee box jump overs
+12 bar muscle-ups
+10 squat cleans (102/70 kg)",for_time,,,,,,,https://www.crossfit.com/benchmark/nunez,Loads differ in each of the three parts; mapped from 'weight 1/2/3' on the official page.
+heroes,Nutts,"10 handstand push-ups
+15 deadlifts (113/79 kg)
+25 box jumps (75/60 cm)
+50 pull-ups
+100 wall balls (9/6 kg) (alvo 3/2,7 m)
+200 double unders
+Corrida de 400 m com anilha (20/11 kg)",for_time,,,,,,,https://www.crossfit.com/benchmark/nutts,
+heroes,ODA 7313,"7 rounds de:
+Corrida leve de 300 m
+10 dumbbell thrusters, braço esquerdo (14/9 kg)
+10 dumbbell thrusters, braço direito
+7 strict pull-ups",for_time,,,,,,,https://www.crossfit.com/benchmark/oda-7313,Spec says 'jog' for the 300 m.
+heroes,Omar,"10 thrusters (43/30 kg)
+15 bar-facing burpees
+20 thrusters
+25 bar-facing burpees
+30 thrusters
+35 bar-facing burpees",for_time,,,,,,,https://www.crossfit.com/benchmark/omar,
+heroes,Operation Red Wings,"Corrida de 1,2 km
+
+Depois, 16 rounds de:
+8 toes-to-bar
+8 burpee box jump overs (60/50 cm)
+
+Depois:
+47 goblet squats (32/24 kg)",for_time,,,,,,,https://www.crossfit.com/benchmark/operationredwings,Page lists a kettlebell and box height but not which weight applies to the goblet squats; assumed the kettlebell is for them.
+heroes,Otis,"AMRAP 15 minutos (máximo de repetições):
+1 back squat, 1 shoulder press, 1 deadlift
+2 back squats, 2 shoulder presses, 2 deadlifts
+3 back squats, 3 shoulder presses, 3 deadlifts
+E assim por diante
+
+Squat e deadlift com 1,5x o peso do corpo
+Shoulder press com 3/4 do peso do corpo",amrap,,900,,,,,https://www.crossfit.com/benchmark/otis,Ascending ladder with no pause; scored as total reps in 15 min.
+heroes,Owen,"5 rounds de:
+24 back squats (peso do corpo)
+Corrida de 800 m",for_time,,,,,,,https://www.crossfit.com/benchmark/owen,
+heroes,Ozzy,"7 rounds de:
+11 deficit handstand push-ups
+Corrida de 1000 m",for_time,,,,,,,https://www.crossfit.com/benchmark/ozzy,
+heroes,Partner Weston,"5 rounds para tempo, em dupla:
+Remo de 1000 m
+Farmers carry de 200 m com dumbbell (20/16 kg)
+Waiters walk de 50 m com 1 dumbbell, braço direito
+Waiters walk de 50 m com 1 dumbbell, braço esquerdo
+
+Um atleta trabalha por vez",for_time,,,,,,,https://www.crossfit.com/benchmark/partner-weston,Partner version; loads from the page are 45 lb men / 35 lb women (the solo Weston page says 45/30 lb).
+heroes,Pat,"Corrida de 800 m com anilha (11 kg)
+
+Depois, 14 rounds de:
+5 strict pull-ups
+4 burpee box jumps (60/50 cm)
+3 cleans (84/57 kg)
+
+Depois:
+Corrida de 800 m com anilha",for_time,,,,,,,https://www.crossfit.com/benchmark/pat,Plate is 25 lb (11 kg) for both sexes on the official page.
+heroes,Paul,"5 rounds de:
+50 double unders
+35 knees-to-elbows
+Overhead walk de 18 m (84/57 kg)",for_time,,,,,,,https://www.crossfit.com/benchmark/paul,Spec says 20-yard overhead walk (about 18 m); load comes from the page's weight standard.
+heroes,Paul Pena,"7 rounds, cada um para tempo, de:
+Sprint de 100 m
+19 kettlebell swings (32/24 kg)
+10 burpee box jumps (60/50 cm)
+
+Descanse 3 minutos entre os rounds",for_time,,,,,,,https://www.crossfit.com/benchmark/scooter,The CrossFit data for 'Paul Pena' is served under the /benchmark/scooter URL (likely a CMS slug mix-up); the URL may show Scooter. Each round is timed separately.
+heroes,Peyton,"AMRAP 20 minutos de:
+10 chest-to-bar pull-ups
+10 dumbbell thrusters (23/16 kg)
+
+A cada 2 minutos (inclusive aos 0:00), pare e faça 40 double unders
+
+Aos 20:00, corrida de 3,2 km",amrap,,1200,,,,,https://www.crossfit.com/benchmark/peyton,"AMRAP 20 min with 40 double-unders every 2 min, followed by a 2-mile run at the 20:00 mark; the run isn't part of the timer."
+heroes,Pheezy,"3 rounds de:
+5 front squats (75/52 kg)
+18 pull-ups
+5 deadlifts (102/70 kg)
+18 toes-to-bar
+5 push jerks (75/52 kg)
+18 hand-release push-ups",for_time,,,,,,,https://www.crossfit.com/benchmark/pheezy,
+heroes,Pike,"5 rounds de:
+20 thrusters (34/25 kg)
+10 strict ring dips
+20 push-ups
+10 strict handstand push-ups
+Bear crawl de 50 m",for_time,,,,,,,https://www.crossfit.com/benchmark/pike,
+heroes,Pikey,"Corrida de 400 m
+12 burpee bar muscle-ups
+15 squat snatches (70/48 kg)
+Corrida de 800 m
+12 burpee bar muscle-ups
+20 clean and jerks (70/48 kg)
+Corrida de 800 m
+12 burpee bar muscle-ups
+18 thrusters (70/48 kg)
+Corrida de 400 m",for_time,,,,,,,https://www.crossfit.com/benchmark/pikey,
+heroes,PK,"5 rounds de:
+10 back squats (102/70 kg)
+10 deadlifts (125/84 kg)
+Sprint de 400 m
+
+Descanse 2 minutos entre os rounds",for_time,,,,,,,https://www.crossfit.com/benchmark/pk,
+heroes,Rahoi,"AMRAP 12 minutos:
+12 box jumps (60/50 cm)
+6 thrusters (43/30 kg)
+6 bar-facing burpees",amrap,,720,,,,,https://www.crossfit.com/benchmark/rahoi,
+heroes,Ralph,"4 rounds de:
+8 deadlifts (113/79 kg)
+16 burpees
+3 rope climbs (4,5 m)
+Corrida de 600 m",for_time,,,,,,,https://www.crossfit.com/benchmark/ralph,
+heroes,Randy,75 power snatches (34/25 kg),for_time,,,,,,,https://www.crossfit.com/benchmark/randy,
+heroes,Rankel,"AMRAP 20 minutos:
+6 deadlifts (102/70 kg)
+7 burpee pull-ups
+10 kettlebell swings (32/24 kg)
+Corrida de 200 m",amrap,,1200,,,,,https://www.crossfit.com/benchmark/rankel,
+heroes,René,"7 rounds de:
+Corrida de 400 m
+21 walking lunges
+15 pull-ups
+9 burpees
+
+Com colete (9/6 kg)",for_time,,,,,,,https://www.crossfit.com/benchmark/rene,
+heroes,Restrepo,"5 rounds de:
+Corrida de 400 m
+7 strict pull-ups
+7 strict handstand push-ups
+20 toes-to-bar
+22 dumbbell alternating snatches (23/16 kg)
+Carregar dumbbells por 200 m (23/16 kg)",for_time,,,,,,,https://www.crossfit.com/benchmark/restrepo,Page doesn't say whether the 200 m carry uses one or two dumbbells.
+heroes,Rich,"13 squat snatches (70/48 kg)
+
+Depois, 10 rounds de:
+10 pull-ups
+Sprint de 100 m
+
+Depois:
+13 squat cleans (70/48 kg)",for_time,,,,,,,https://www.crossfit.com/benchmark/rich,Same barbell load listed for the snatches and cleans.
+heroes,Ricky,"AMRAP 20 minutos:
+10 pull-ups
+5 dumbbell deadlifts (34/23 kg)
+8 push presses (61/43 kg)",amrap,,1200,,,,,https://www.crossfit.com/benchmark/ricky,
+heroes,Riley,"Corrida de 2,4 km
+150 burpees
+Corrida de 2,4 km
+
+Com colete ou colete balístico, se tiver",for_time,,,,,,,https://www.crossfit.com/benchmark/riley,"Vest is optional in the official spec, with no weight given."
+heroes,RJ,"5 rounds de:
+Corrida de 800 m
+5 rope climbs (4,5 m)
+50 push-ups",for_time,,,,,,,https://www.crossfit.com/benchmark/rj,
+heroes,Robbie,"AMRAP 25 minutos:
+8 freestanding handstand push-ups
+1 L-sit rope climb (4,5 m)",amrap,,1500,,,,,https://www.crossfit.com/benchmark/robbie,
+heroes,Rocket,"AMRAP 30 minutos:
+Natação de 45 m
+10 push-ups
+15 air squats",amrap,,1800,,,,,https://www.crossfit.com/benchmark/rocket,Swim of 50 yards (about 45 m); needs a pool.
+heroes,Roney,"4 rounds de:
+Corrida de 200 m
+11 thrusters (61/43 kg)
+Corrida de 200 m
+11 push presses (61/43 kg)
+Corrida de 200 m
+11 bench presses (61/43 kg)",for_time,,,,,,,https://www.crossfit.com/benchmark/roney,
+heroes,Roy,"5 rounds de:
+15 deadlifts (102/70 kg)
+20 box jumps (60/50 cm)
+25 pull-ups",for_time,,,,,,,https://www.crossfit.com/benchmark/roy,
+heroes,Ryan,"5 rounds de:
+7 muscle-ups
+21 burpees",for_time,,,,,,,https://www.crossfit.com/benchmark/ryan,
+heroes,Ryan Comas,"Para tempo, em time de 3:
+Versa climb de 325 m (1065 pés) ou remo/ski de 1065 m
+
+Depois, 10 rounds de:
+13 deadlifts (102/75 kg)
+13 pull-ups
+13 calorias de remo
+13 back squats (102/75 kg)
+13 burpees
+
+Depois:
+Versa climb de 325 m (1065 pés) ou remo/ski de 1065 m",for_time,,,,,,,https://www.crossfit.com/benchmark/ryan-comas,"Opening and closing leg: 1,065 ft on the Versa Climber or 1,065 m on rower/ski. Team of 3; split of work not stated."
+heroes,Ryan SO,"Corrida de 1,6 km
+
+Depois, 4 rounds de:
+9 power cleans (61/43 kg)
+2 strict pull-ups
+14 burpees
+
+Depois, 3 rounds de:
+13 box jumps (60/50 cm)
+13 push-ups
+50 double unders
+
+Depois:
+Corrida de 1,6 km
+
+Com colete (9/6 kg) nas corridas",for_time,,,,,,,https://www.crossfit.com/benchmark/ryan-so,
+heroes,Santiago,"7 rounds de:
+18 dumbbell hang squat cleans (16/9 kg)
+18 pull-ups
+10 power cleans (61/43 kg)
+10 handstand push-ups",for_time,,,,,,,https://www.crossfit.com/benchmark/santiago,
+heroes,Santora,"3 rounds por repetições, 1 minuto em cada:
+Squat cleans (70/48 kg)
+Shuttle sprints de 6 m (ida e volta = 1 rep)
+Deadlifts (111/75 kg)
+Burpees
+Jerks (70/48 kg)
+
+Descanse 1 minuto entre os rounds",emom,17,,,60,,,https://www.crossfit.com/benchmark/santora,"Modeled as EMOM 17 x 60 s: 5 work minutes + 1 rest minute, repeated 3 times (minutes 6 and 12 are rest; no rest after the last round). Scored in reps. 20 ft shuttle = about 6 m."
+heroes,Schmalls,"Corrida de 800 m
+
+Depois, 2 rounds de:
+50 burpees
+40 pull-ups
+30 single-leg squats
+20 kettlebell swings (24/16 kg)
+10 handstand push-ups
+
+Depois:
+Corrida de 800 m",for_time,,,,,,,https://www.crossfit.com/benchmark/schmalls,Page also says '1/1.5 pood'; the lb values were used.
+heroes,Scooter,"Relógio de 35 minutos, em dupla. AMRAP 30 minutos:
+30 double unders
+15 pull-ups
+15 push-ups
+Sprint de 100 m
+
+Depois, 5 minutos para achar 1 RM de deadlift em dupla
+
+Um atleta trabalha enquanto o outro descansa; troque a cada round completo",amrap,,1800,,,,,https://www.crossfit.com/benchmark/scooter,Timer is the 30 min AMRAP; the 5 min partner 1RM deadlift that follows (35 min total clock) is only in the description. Solo version: rest 60 s between rounds and a regular 1RM deadlift.
+heroes,Scotty,"AMRAP 11 minutos:
+5 deadlifts (143/93 kg)
+18 wall balls (9/6 kg) (alvo 3/2,7 m)
+17 burpees over the bar",amrap,,660,,,,,https://www.crossfit.com/benchmark/scotty,
+heroes,Sean,"10 rounds de:
+11 chest-to-bar pull-ups
+22 front squats (34/25 kg)",for_time,,,,,,,https://www.crossfit.com/benchmark/sean,
+heroes,Servais,"Corrida de 2,4 km
+
+Depois, 8 rounds de:
+19 pull-ups
+19 push-ups
+19 burpees
+
+Depois:
+Carregar sandbag pesado por 400 m
+Farmers carry de 1,6 km (20/14 kg)",for_time,,,,,,,https://www.crossfit.com/benchmark/servais,'Heavy sandbag' has no stated weight.
+heroes,Severin,"50 strict pull-ups
+100 hand-release push-ups
+Corrida de 5 km
+
+Com colete (9/6 kg)",for_time,,,,,,,https://www.crossfit.com/benchmark/severin,
+heroes,Sham,"7 rounds de:
+11 deadlifts (peso do corpo)
+Sprint de 100 m",for_time,,,,,,,https://www.crossfit.com/benchmark/sham,
+heroes,Shawn,"Corrida de 8 km
+
+Corra em intervalos de 5 minutos; ao fim de cada um, pare e faça 50 air squats e 50 push-ups antes do próximo intervalo de 5 minutos",for_time,,,,,,,https://www.crossfit.com/benchmark/shawn,Official spec is a 5 mile run in 5-minute segments with bodyweight work after each; the exercise isn't a standard timer type. 5 miles = 8 km.
+heroes,Ship,"9 rounds de:
+7 squat cleans (84/57 kg)
+8 burpee box jumps (90/75 cm)",for_time,,,,,,,https://www.crossfit.com/benchmark/ship,
+heroes,Sisson,"AMRAP 20 minutos:
+1 rope climb (4,5 m)
+5 burpees
+Corrida de 200 m
+
+Com colete (9/6 kg)",amrap,,1200,,,,,https://www.crossfit.com/benchmark/sisson,
+heroes,Small,"3 rounds de:
+Remo de 1000 m
+50 burpees
+50 box jumps (60/50 cm)
+Corrida de 800 m",for_time,,,,,,,https://www.crossfit.com/benchmark/small,
+heroes,Smykowski,"Corrida de 6 km
+60 burpee pull-ups
+
+Com colete (14 kg) ou colete balístico, se tiver",for_time,,,,,,,https://www.crossfit.com/benchmark/smykowski,"Vest is optional in the official spec (30 lb, no female weight)."
+heroes,Spehar,"100 thrusters (61/43 kg)
+100 chest-to-bar pull-ups
+Corrida de 9,7 km
+
+Divida thrusters, pull-ups e corrida como quiser",for_time,,,,,,,https://www.crossfit.com/benchmark/spehar,
+heroes,Stephen,"30-25-20-15-10-5 repetições de:
+GHD sit-ups
+Back extensions
+Knees-to-elbows
+Stiff-legged deadlifts (43/30 kg)",for_time,,,,,,,https://www.crossfit.com/benchmark/stephen,
+heroes,Strange,"8 rounds de:
+Corrida de 600 m
+11 pull-ups com carga (24/16 kg)
+11 walking lunges com 2 kettlebells (24/16 kg)
+11 kettlebell thrusters (24/16 kg)",for_time,,,,,,,https://www.crossfit.com/benchmark/strange,Page lists a single load per sex for all weighted items; unclear whether the 53/35 lb is per kettlebell.
+heroes,Swift 1-1,"5 rounds de:
+31 calorias de bike
+33 dumbbell lunges (23/16 kg)
+21 toes-to-bar
+21 push-ups
+19 dumbbell alternating snatches (23/16 kg)
+
+Segure o dumbbell em qualquer posição nos lunges",for_time,,,,,,,https://www.crossfit.com/benchmark/swift11,
+heroes,T,"5 rounds de:
+Sprint de 100 m
+10 squat clean thrusters (52/34 kg)
+15 kettlebell swings (24/16 kg)
+Sprint de 100 m
+
+Descanse 2 minutos entre os rounds",for_time,,,,,,,https://www.crossfit.com/benchmark/t,Rest of 2 min is on the official page after the last item; read as rest between rounds.
+heroes,T.J.,"10 bench presses (84/57 kg)
+10 strict pull-ups
+Máximo de Thrusters (61/43 kg)
+
+Repita o tríplice até completar 100 thrusters",for_time,,,,,,,https://www.crossfit.com/benchmark/t-j,
+heroes,T.U.P.,"15-12-9-6-3 repetições de:
+Power cleans (61/43 kg)
+Pull-ups
+Front squats (61/43 kg)
+Pull-ups",for_time,,,,,,,https://www.crossfit.com/benchmark/t-u-p,
+heroes,Tama,"Farmers carry de 800 m, com 1 barra (20/16 kg)
+31 toes-to-bar
+31 push-ups
+31 front squats (43/30 kg)
+Farmers carry de 400 m, com 1 barra (43/30 kg)
+31 toes-to-bar
+31 push-ups
+31 hang power cleans (61/43 kg)
+Farmers carry de 200 m, com 1 barra (61/43 kg)",for_time,,,,,,,https://www.crossfit.com/benchmark/tama,"Carry loads increase across the three carries (45/95/135 lb men, 35/65/95 lb women); mapped in order from the page."
+heroes,Taylor,"4 rounds de:
+Corrida de 400 m
+5 burpee muscle-ups
+
+Com colete (9/6 kg)",for_time,,,,,,,https://www.crossfit.com/benchmark/taylor,
+heroes,Terry,"Corrida de 1,6 km
+100 push-ups
+Bear crawl de 100 m
+Corrida de 1,6 km
+Bear crawl de 100 m
+100 push-ups
+Corrida de 1,6 km",for_time,,,,,,,https://www.crossfit.com/benchmark/terry,
+heroes,The Don,"66 deadlifts (50/32 kg)
+66 box jumps (60/50 cm)
+66 kettlebell swings (24/16 kg)
+66 knees-to-elbows
+66 sit-ups
+66 pull-ups
+66 thrusters (25/16 kg)
+66 wall balls (9/6 kg) (alvo 3/2,7 m)
+66 burpees
+66 double unders",for_time,,,,,,,https://www.crossfit.com/benchmark/the-don-hero,Deadlift at 110/70 lb (50/32 kg) per the official page.
+heroes,The Lyon,"5 rounds, cada um para tempo, de:
+7 squat cleans (75/52 kg)
+7 shoulder-to-overheads (75/52 kg)
+7 burpee chest-to-bar pull-ups
+
+Descanse 2 minutos entre os rounds",for_time,,,,,,,https://www.crossfit.com/benchmark/the-lyon,
+heroes,The Seven,"7 rounds de:
+7 handstand push-ups
+7 thrusters (61/43 kg)
+7 knees-to-elbows
+7 deadlifts (111/75 kg)
+7 burpees
+7 kettlebell swings (32/24 kg)
+7 pull-ups",for_time,,,,,,,https://www.crossfit.com/benchmark/the-seven-new,
+heroes,Thompson,"10 rounds de:
+1 rope climb (4,5 m)
+29 back squats (43/30 kg)
+Farmers carry de 10 m com barra (61/43 kg)
+
+Comece os rope climbs sentado no chão",for_time,,,,,,,https://www.crossfit.com/benchmark/thompson,
+heroes,Tiff,"Relógio de 25 minutos:
+Corrida de 2,4 km
+
+No tempo que sobrar, AMRAP de:
+11 chest-to-bar pull-ups
+7 hang squat cleans (70/48 kg)
+7 push presses (70/48 kg)",amrap,,1500,,,,,https://www.crossfit.com/benchmark/tiff,Timer set as a 25 min AMRAP; the 1.5 mile run uses the start of the clock and the AMRAP runs in the remaining time.
+heroes,Timothy Helton,"Para tempo, em time de 3:
+Remo de 2364 m
+
+Depois, 10 rounds de:
+49 wall balls (9/6 kg) (alvo 3/2,7 m)
+26 pull-ups
+Corrida de 200 m
+8 ring muscle-ups
+40 deadlifts (70/48 kg)
+
+Depois:
+Chegue a um back squat pesado de 1 repetição para cada atleta do time",for_time,,,,,,,https://www.crossfit.com/benchmark/timothy-helton,"Team of 3; ends with a max-load back squat per athlete, which can't be timed."
+heroes,TK,"AMRAP 20 minutos:
+8 strict pull-ups
+8 box jumps (90/75 cm)
+12 kettlebell swings (32/24 kg)",amrap,,1200,,,,,https://www.crossfit.com/benchmark/tk,
+heroes,Tom,"AMRAP 25 minutos:
+7 muscle-ups
+11 thrusters (70/48 kg)
+14 toes-to-bar",amrap,,1500,,,,,https://www.crossfit.com/benchmark/tom,
+heroes,Tommy V,"21 thrusters (52/34 kg)
+12 rope climbs (4,5 m)
+15 thrusters
+9 rope climbs
+9 thrusters
+6 rope climbs",for_time,,,,,,,https://www.crossfit.com/benchmark/tommy-v,
+heroes,TommyG3x,"Farmers carry de 300 m (23/16 kg)
+
+Depois, 3 rounds de:
+7 power cleans (61/43 kg)
+9 push-ups
+
+Depois:
+42 burpees
+
+Depois, 3 rounds de:
+5 pull-ups
+7 deadlifts (102/70 kg)
+
+Depois:
+Farmers carry de 200 m
+
+Com colete (9/6 kg)",for_time,,,,,,,https://www.crossfit.com/benchmark/tommyg3x,Whether the farmers carry uses two dumbbells isn't stated; one load listed.
+heroes,Topsy,"AMRAP 25 minutos:
+3 ring muscle-ups
+8 thrusters (52/34 kg)
+17 calorias de remo",amrap,,1500,,,,,https://www.crossfit.com/benchmark/topsy,
+heroes,TPT9000,"Corrida de 100 m
+
+Depois, 9 rounds de:
+8 burpees
+26 kettlebell swings (20/16 kg)
+21 wall balls (9/6 kg) (alvo 3/2,7 m)
+Corrida de 100 m
+
+Com colete (9/6 kg), se tiver",for_time,,,,,,,https://www.crossfit.com/benchmark/tpt9000-hero,Kettlebell is 44/35 lb on the page (20/16 kg). Vest optional. Page title says 'TPT9000 Hero'.
+heroes,Triple Deuce,"AMRAP 20 minutos:
+22 burpees
+22 air squats
+22 pull-ups
+22 sandbag ground-to-over-the-shoulder (27/18 kg)
+Sprint de 722 m",amrap,,1200,,,,,https://www.crossfit.com/benchmark/triple-deuce,
+heroes,Tully,"4 rounds de:
+Natação de 200 m
+23 dumbbell squat cleans (18/14 kg)",for_time,,,,,,,https://www.crossfit.com/benchmark/tully,Needs a pool.
+heroes,Tumilson,"8 rounds de:
+Corrida de 200 m
+11 dumbbell burpee deadlifts (27/20 kg)",for_time,,,,,,,https://www.crossfit.com/benchmark/tumilson-hero,
+heroes,Tyler,"5 rounds de:
+7 muscle-ups
+21 sumo deadlift high pulls (43/30 kg)",for_time,,,,,,,https://www.crossfit.com/benchmark/tyler,
+heroes,Viola,"AMRAP 20 minutos:
+Corrida de 400 m
+11 power snatches (43/30 kg)
+17 pull-ups
+13 power cleans (43/30 kg)",amrap,,1200,,,,,https://www.crossfit.com/benchmark/viola,
+heroes,Wade,"Corrida de 1,2 km
+
+Depois, 4 rounds de:
+12 strict pull-ups
+9 strict dips
+6 strict handstand push-ups
+
+Depois:
+Corrida de 1,2 km
+
+Com colete (9 kg) ou colete balístico",for_time,,,,,,,https://www.crossfit.com/benchmark/wade,
+heroes,Walsh,"4 rounds de:
+22 burpee pull-ups
+22 back squats (84/57 kg)
+Corrida de 200 m com anilha acima da cabeça (20/11 kg)",for_time,,,,,,,https://www.crossfit.com/benchmark/walsh,
+heroes,War Frank,"3 rounds de:
+25 muscle-ups
+100 air squats
+35 GHD sit-ups",for_time,,,,,,,https://www.crossfit.com/benchmark/war-frank,
+heroes,Weaver,"4 rounds de:
+10 L pull-ups
+15 push-ups
+15 chest-to-bar pull-ups
+15 push-ups
+20 pull-ups
+15 push-ups",for_time,,,,,,,https://www.crossfit.com/benchmark/weaver,
+heroes,Wes,"Corrida de 800 m com anilha (11 kg)
+
+Depois, 14 rounds de:
+5 strict pull-ups
+4 burpee box jumps (60 cm)
+3 cleans (84 kg)
+
+Depois:
+Corrida de 800 m com anilha",for_time,,,,,,,https://www.crossfit.com/benchmark/wes,Official page lists only the male standard (nearly identical to Pat). Looks like a duplicate of Pat with male weights; check before use.
+heroes,Wesley,"Relógio de 35 minutos:
+Corrida de 800 m
+
+No tempo que sobrar, AMRAP de:
+8 box jumps
+6 strict pull-ups
+Walking lunge de 19 m com anilha acima da cabeça (20 kg)",amrap,,2100,,,,,https://www.crossfit.com/benchmark/wesley,Timer set as 35 min AMRAP; the 800 m run is at the start. Box height/plate weight: page shows 45 lb plate (20 kg) but no box height.
+heroes,Weston,"5 rounds de:
+Remo de 1000 m
+Farmers carry de 200 m (20/14 kg)
+Waiters walk de 50 m com dumbbell, braço direito
+Waiters walk de 50 m com dumbbell, braço esquerdo",for_time,,,,,,,https://www.crossfit.com/benchmark/weston,
+heroes,White,"5 rounds de:
+3 rope climbs (4,5 m)
+10 toes-to-bar
+21 overhead walking lunges com anilha (20/11 kg)
+Corrida de 400 m",for_time,,,,,,,https://www.crossfit.com/benchmark/white-hero,
+heroes,Whitt,"3 rounds de:
+Corrida de 800 m com medicine ball (14/9 kg)
+30 wall balls (14/9 kg)
+30 ball slams (14/9 kg)",for_time,,,,,,,https://www.crossfit.com/benchmark/whitt-hero,Official page says '3 rounds for time'; medicine ball 30/20 lb (14/9 kg).
+heroes,Whitten,"5 rounds de:
+22 kettlebell swings (32/24 kg)
+22 box jumps (60/50 cm)
+Corrida de 400 m
+22 burpees
+22 wall balls (9/6 kg) (alvo 3/2,7 m)",for_time,,,,,,,https://www.crossfit.com/benchmark/whitten,"Men's kettlebell is 72 lb on the page (32 kg), which is probably a typo for 70 lb; same in kg."
+heroes,Willy,"3 rounds de:
+Corrida de 800 m
+5 front squats (102/70 kg)
+Corrida de 200 m
+11 chest-to-bar pull-ups
+Corrida de 400 m
+12 kettlebell swings (32/24 kg)",for_time,,,,,,,https://www.crossfit.com/benchmark/willy,
+heroes,Wilmot,"6 rounds de:
+50 air squats
+25 ring dips",for_time,,,,,,,https://www.crossfit.com/benchmark/wilmot,
+heroes,Wittman,"7 rounds de:
+15 kettlebell swings (24/16 kg)
+15 power cleans (43/30 kg)
+15 box jumps (60/50 cm)",for_time,,,,,,,https://www.crossfit.com/benchmark/wittman,
+heroes,Woehlke,"3 rounds, cada um para tempo, de:
+4 jerks (84/57 kg)
+5 front squats (84/57 kg)
+6 power cleans (84/57 kg)
+40 pull-ups
+50 push-ups
+60 sit-ups
+
+Descanse 3 minutos entre os rounds",for_time,,,,,,,https://www.crossfit.com/benchmark/woehlke-hero,
+heroes,Wood,"5 rounds de:
+Corrida de 400 m
+10 burpee box jumps (60/50 cm)
+10 sumo deadlift high pulls (43/30 kg)
+10 thrusters (43/30 kg)
+
+Descanse 1 minuto entre os rounds",for_time,,,,,,,https://www.crossfit.com/benchmark/wood,Page lists '1 minute rest' as the last item; read as rest between rounds.
+heroes,Wyk,"5 rounds de:
+5 front squats (102/70 kg)
+5 rope climbs (4,5 m)
+Corrida de 400 m com anilha (20/11 kg)",for_time,,,,,,,https://www.crossfit.com/benchmark/wyk,
+heroes,Yeti,"25 pull-ups
+10 muscle-ups
+Corrida de 2,4 km
+10 muscle-ups
+25 pull-ups",for_time,,,,,,,https://www.crossfit.com/benchmark/yeti,
+heroes,Zembiec,"5 rounds de:
+11 back squats (84/57 kg)
+7 strict burpee pull-ups
+Corrida de 400 m",for_time,,,,,,,https://www.crossfit.com/benchmark/zembiec,
+heroes,Zeus,"3 rounds de:
+30 wall balls (9/6 kg) (alvo 3/2,7 m)
+30 sumo deadlift high pulls (34/25 kg)
+30 box jumps (60/50 cm)
+30 push presses (34/25 kg)
+30 calorias de remo
+30 push-ups
+10 back squats (peso do corpo)",for_time,,,,,,,https://www.crossfit.com/benchmark/zeus,
+heroes,Zimmerman,"AMRAP 25 minutos:
+11 chest-to-bar pull-ups
+2 deadlifts (143/93 kg)
+10 handstand push-ups",amrap,,1500,,,,,https://www.crossfit.com/benchmark/zimmerman,
+notables,2007 Hopper,"Remo de 1.000 m
+Depois, 5 rounds de:
+25 pull-ups
+7 shoulder to overhead (61/39 kg)",for_time,,,1200,,,,https://www.crossfit.com/benchmark/2007-hopper,Official 135/85 lb and a 20-minute cap.
+notables,CrossFit Total,"Para carga, 1RM de cada:
+Back squat
+Shoulder press
+Deadlift
+
+3 tentativas por levantamento; termine um antes de começar o próximo. Total = soma dos três",for_time,,,,,,,https://www.crossfit.com/benchmark/crossfit-total,"Max-load workout; no timer type fits, for_time used as the closest."
+notables,Fight Gone Bad,"3 rounds, 1 minuto em cada estação:
+Wall balls (9/6 kg)
+Sumo deadlift high pulls (34/25 kg)
+Box jumps (50 cm)
+Push press (34/25 kg)
+Remo (calorias)
+
+Descanse 1 minuto entre os rounds
+Pontuação: total de repetições",emom,17,,,60,,,https://www.crossfit.com/benchmark/fight-gone-bad,"Modeled as EMOM 17 (3 x 5 stations + 2 rests; no rest after round 3, so 17 min). Official: 20/14 lb ball to 10/9 ft, 75/55 lb SDHP and push press, 20 in box for both."
+notables,Filthy 50,"50 box jumps (60/50 cm)
+50 jumping pull-ups
+50 kettlebell swings (16/12 kg)
+50 walking lunges
+50 knees-to-elbows
+50 push presses (20/16 kg)
+50 back extensions
+50 wall balls (9/6 kg)
+50 burpees
+50 double unders",for_time,,,,,,,https://www.crossfit.com/benchmark/filthy-50,"Official: 24/20 in box, 16/12 kg KB, 45/35 lb push press, 20/14 lb ball."
+notables,L1 Benchmark,"3 rounds de:
+15 thrusters (43/30 kg)
+12 burpees",for_time,,,,,,,https://www.crossfit.com/benchmark/l1-benchmark,Official 95/65 lb.
+notables,Run Row Run Rx,"Corrida de 6,4 km
+Remo de 3.000 m
+Corrida de 3,2 km",for_time,,,,,,,https://www.crossfit.com/benchmark/run-row-run-rx,"Official 4 mi / 3,000 m / 2 mi."
+notables,Run Row Run Scaled,"Corrida de 4,8 km
+Remo de 2.000 m
+Corrida de 1,6 km",for_time,,,,,,,https://www.crossfit.com/benchmark/run-row-run-scaled,"Official 3 mi / 2,000 m / 1 mi."
+notables,Run Row Run Sprint,"Corrida de 1,6 km
+Remo de 1.000 m
+Corrida de 1,6 km",for_time,,,,,,,https://www.crossfit.com/benchmark/run-row-run-sprint,"Official 1 mi / 1,000 m / 1 mi."
+notables,Tabata Something Else,"Tabata: 32 intervalos de 20 s de trabalho / 10 s de descanso:
+Intervalos 1-8: pull-ups
+Intervalos 9-16: push-ups
+Intervalos 17-24: sit-ups
+Intervalos 25-32: air squats
+
+Sem descanso entre os exercícios
+Pontuação: total de repetições",tabata,32,,,,20,10,https://www.crossfit.com/benchmark/tabata-something-else,
+notables,Tabata This,"Tabata (8 x 20 s trabalho / 10 s descanso) de cada:
+Remo (calorias)
+Air squats
+Pull-ups
+Push-ups
+Sit-ups
+
+Descanse 1 minuto entre os Tabatas
+Pontuação: menor número de repetições em um intervalo",tabata,8,,,,20,10,https://www.crossfit.com/benchmark/tabata-this,"Five Tabata blocks with 1 min rest between; the timer covers one block only, so the coach must restart it for each block."
+notables,The Chief,"5 ciclos de 3 minutos AMRAP + 1 minuto de descanso:
+3 power cleans (61/43 kg)
+6 push-ups
+9 air squats
+
+Pontuação: rounds por ciclo",emom,5,,,240,,,https://www.crossfit.com/benchmark/the-chief,"Each 4-min interval = 3 min AMRAP + 1 min rest; timer cannot show the split, so the description explains it. Official: 135/95 lb."
+notables,The Ghost,"6 rounds de:
+1 minuto de row
+1 minuto de burpees
+1 minuto de double unders
+1 minuto de descanso
+
+Pontuação: total de repetições",emom,23,,,60,,,https://www.crossfit.com/benchmark/the-ghost,"Modeled as EMOM 23 (6 x 4 min, without the final rest minute)."
+notables,The Other Total,"Para carga, 1RM de cada:
+Clean (power ou squat, do chão)
+Bench press
+Overhead squat
+
+Total = soma dos três",for_time,,,,,,,https://www.crossfit.com/benchmark/the-other-total,"Max-load workout; no timer type fits, for_time used as the closest."
+notables,Twelve Days of Christmas,"12 rounds; a cada round, faça o exercício novo e depois os anteriores:
+1 wall walk
+2 candlesticks
+3 burpees
+4 push-ups
+5 walking lunges
+6 air squats
+7 sit-ups
+8 jumping squats
+9 jumping lunges
+10 broad jumps
+11 handstand push-ups
+12 pistols",for_time,,,,,,,https://www.crossfit.com/benchmark/12-days-of-christmas,Cumulative rounds like the song; one for-time clock.
