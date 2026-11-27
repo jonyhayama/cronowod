@@ -4,6 +4,7 @@ import { onKeyStroke, useFullscreen, useScrollLock } from '@vueuse/core'
 const props = defineProps<{
   workout: ScreenWorkout | null
   timer: TimerConfig | null
+  playable?: boolean
 }>()
 
 const emit = defineEmits<{
@@ -108,6 +109,7 @@ onKeyStroke('Escape', () => {
         class="absolute right-3 top-3 flex items-center gap-2"
       >
         <TvPreviewToggle
+          v-if="playable"
           :running="running"
           :disabled="!timer"
           @toggle="togglePreview"
@@ -121,8 +123,12 @@ onKeyStroke('Escape', () => {
         />
       </div>
     </div>
-    <div class="flex flex-wrap items-center gap-2">
+    <div
+      v-if="playable || $slots.controls"
+      class="flex flex-wrap items-center gap-2"
+    >
       <TvPreviewToggle
+        v-if="playable"
         :running="running"
         :disabled="!timer"
         @toggle="togglePreview"

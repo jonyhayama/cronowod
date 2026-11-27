@@ -33,6 +33,7 @@ const resizeBy = (steps: number) => {
   <TvPreview
     :workout="shownWorkout"
     :timer="timer"
+    playable
     @fit="current => fit = current"
   >
     <template #controls>

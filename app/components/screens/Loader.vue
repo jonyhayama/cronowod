@@ -23,6 +23,7 @@ const timerForm = ref<TimerFormState>(emptyTimerForm())
 const sortedWorkouts = computed(() => workouts.value.toSorted((first, second) => first.title.localeCompare(second.title, 'pt-BR')))
 const previewWorkout = computed(() => chosen.value ? screenWorkoutOf(chosen.value) : null)
 const previewTimer = computed(() => completeTimerOf(timerForm.value))
+const titleHiddenOnTv = computed(() => !!previewWorkout.value && !showsTitle(previewWorkout.value))
 
 const timerOfWorkout = (workout: WorkoutRow) => workout.timer as unknown as TimerConfig
 
@@ -104,17 +105,12 @@ onMounted(async () => {
     class="flex flex-col gap-4"
     @submit="submit"
   >
-    <div class="flex flex-col gap-1">
-      <h2 class="truncate text-lg font-semibold">
-        {{ chosen?.title ?? TIMER_ONLY_TITLE }}
-      </h2>
-      <p
-        v-if="chosen?.description"
-        class="whitespace-pre-wrap text-sm text-muted"
-      >
-        {{ chosen.description }}
-      </p>
-    </div>
+    <h2
+      v-if="titleHiddenOnTv"
+      class="truncate text-lg font-semibold"
+    >
+      {{ chosen?.title }}
+    </h2>
     <TvPreview
       :workout="previewWorkout"
       :timer="previewTimer"
