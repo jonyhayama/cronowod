@@ -10,6 +10,7 @@ export interface WorkoutFormState extends TimerFormState {
   showTitle: boolean
   lineHeight: number | null
   panelWidth: number | null
+  scheduledOn: string
 }
 
 export interface WorkoutInput {
@@ -20,17 +21,19 @@ export interface WorkoutInput {
   show_title: boolean
   line_height: number | null
   panel_width: number | null
+  scheduled_on: string | null
 }
 
 const TITLE_REQUIRED_MESSAGE = 'Dê um título para o treino.'
 
-export const emptyWorkoutForm = (): WorkoutFormState => ({
+export const emptyWorkoutForm = (scheduledOn = ''): WorkoutFormState => ({
   title: '',
   description: '',
   fontSize: null,
   showTitle: true,
   lineHeight: null,
   panelWidth: null,
+  scheduledOn,
   ...emptyTimerForm()
 })
 
@@ -41,6 +44,7 @@ export const workoutFormOf = (workout: Omit<WorkoutInput, 'timer'> & { timer: un
   showTitle: workout.show_title,
   lineHeight: workout.line_height,
   panelWidth: workout.panel_width,
+  scheduledOn: workout.scheduled_on ?? '',
   ...timerFormOf(workout.timer as TimerConfig)
 })
 
@@ -56,7 +60,8 @@ export const workoutInputOf = (form: WorkoutFormState): WorkoutInput => ({
   font_size: form.fontSize,
   show_title: form.showTitle,
   line_height: form.lineHeight,
-  panel_width: form.panelWidth
+  panel_width: form.panelWidth,
+  scheduled_on: form.scheduledOn || null
 })
 
 export const firstLineOf = (description: string) => description.split('\n').find(line => line.trim())?.trim() ?? ''

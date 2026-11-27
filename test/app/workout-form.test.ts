@@ -15,7 +15,8 @@ test('builds an emom workout from the form text', () => {
     font_size: null,
     show_title: true,
     line_height: null,
-    panel_width: null
+    panel_width: null,
+    scheduled_on: null
   })
 })
 
@@ -35,6 +36,22 @@ test('starts an empty workout form showing its title, at the default line height
   assert.deepEqual({ showTitle, lineHeight, panelWidth }, { showTitle: true, lineHeight: null, panelWidth: null })
 })
 
+test('starts an empty workout form with no date', () => {
+  assert.equal(emptyWorkoutForm().scheduledOn, '')
+})
+
+test('starts an empty workout form on the day it is planned for', () => {
+  assert.equal(emptyWorkoutForm('2026-11-24').scheduledOn, '2026-11-24')
+})
+
+test('stores the day a workout is planned for', () => {
+  assert.equal(workoutInputOf(formOf({ scheduledOn: '2026-11-24' })).scheduled_on, '2026-11-24')
+})
+
+test('stores a workout with its date cleared as planned for no day', () => {
+  assert.equal(workoutInputOf(formOf({ scheduledOn: '' })).scheduled_on, null)
+})
+
 test('fills a form from a stored workout', () => {
   const form = workoutFormOf({
     title: 'Tabata',
@@ -43,7 +60,8 @@ test('fills a form from a stored workout', () => {
     font_size: 6.5,
     show_title: false,
     line_height: 1.6,
-    panel_width: 50
+    panel_width: 50,
+    scheduled_on: '2026-11-24'
   })
 
   assert.deepEqual(form, {
@@ -54,6 +72,7 @@ test('fills a form from a stored workout', () => {
     showTitle: false,
     lineHeight: 1.6,
     panelWidth: 50,
+    scheduledOn: '2026-11-24',
     type: 'tabata',
     rounds: '8',
     workSeconds: '0:20',
@@ -62,7 +81,7 @@ test('fills a form from a stored workout', () => {
 })
 
 test('round-trips a workout through the form', () => {
-  const workout = { title: 'Fran', description: '21-15-9', timer: { type: 'for_time', capSeconds: 600 }, font_size: 7.5, show_title: false, line_height: 1.2, panel_width: 55 }
+  const workout = { title: 'Fran', description: '21-15-9', timer: { type: 'for_time', capSeconds: 600 }, font_size: 7.5, show_title: false, line_height: 1.2, panel_width: 55, scheduled_on: '2026-11-30' }
 
   assert.deepEqual(workoutInputOf(workoutFormOf(workout)), workout)
 })
@@ -75,7 +94,8 @@ test('round-trips a workout whose timer has a name for the TV', () => {
     font_size: null,
     show_title: true,
     line_height: null,
-    panel_width: null
+    panel_width: null,
+    scheduled_on: null
   }
 
   assert.deepEqual(workoutInputOf(workoutFormOf(workout)), workout)

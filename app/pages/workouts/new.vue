@@ -3,6 +3,8 @@ const { gymId } = useMembership().current()
 const { create } = useWorkouts()
 const toast = useToast()
 
+const initialForm = emptyWorkoutForm(parseCalendarDay(useRoute().query.date) ?? '')
+
 const save = async (input: WorkoutInput) => {
   try {
     await create(gymId, input)
@@ -29,7 +31,7 @@ const save = async (input: WorkoutInput) => {
       />
     </div>
     <WorkoutsForm
-      :initial="emptyWorkoutForm()"
+      :initial="initialForm"
       submit-label="Criar treino"
       :save="save"
     />

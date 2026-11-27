@@ -33,6 +33,31 @@ const submit = (event: FormSubmitEvent<WorkoutFormState>) => props.save(workoutI
       />
     </UFormField>
     <UFormField
+      label="Data (opcional)"
+      name="scheduledOn"
+    >
+      <UInput
+        v-model="form.scheduledOn"
+        type="date"
+        class="w-full"
+        :ui="{ base: 'min-h-8 [&::-webkit-date-and-time-value]:text-start', trailing: 'pe-1' }"
+      >
+        <template
+          v-if="form.scheduledOn"
+          #trailing
+        >
+          <UButton
+            color="neutral"
+            variant="link"
+            size="sm"
+            icon="i-lucide-circle-x"
+            aria-label="Tirar a data"
+            @click="form.scheduledOn = ''"
+          />
+        </template>
+      </UInput>
+    </UFormField>
+    <UFormField
       label="Descrição"
       name="description"
       help="O texto aparece na TV do jeito que você escrever, com as quebras de linha."
