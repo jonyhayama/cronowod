@@ -83,20 +83,12 @@ onMounted(async () => {
         v-for="workout in sortedWorkouts"
         :key="workout.id"
       >
-        <button
-          type="button"
-          class="flex w-full flex-col gap-1 rounded-lg border border-default p-4 text-left hover:bg-elevated"
+        <WorkoutsChoice
+          :title="workout.title"
+          :description="workout.description"
+          :timer="timerOfWorkout(workout)"
           @click="choose(workout)"
-        >
-          <span class="truncate font-medium">{{ workout.title }}</span>
-          <span
-            v-if="workout.description"
-            class="line-clamp-3 whitespace-pre-wrap text-sm text-muted"
-          >
-            {{ compactDescriptionOf(workout.description) }}
-          </span>
-          <span class="text-sm text-muted">{{ timerSummaryOf(timerOfWorkout(workout)) }}</span>
-        </button>
+        />
       </li>
     </ul>
   </section>
