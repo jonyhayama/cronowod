@@ -48,3 +48,28 @@ A second, unpaired TV holds the pairing code `PAREAR23`, valid for 30 days after
 | `npm run supabase:test` | Runs the pgTAP database tests in `supabase/tests` |
 | `npm run supabase:test:functions` | Calls the locally served Edge Functions as each kind of user (needs `npm run supabase:start`) |
 | `npm run supabase:types` | Regenerates `shared/types/database.ts` from the local database |
+
+## Deploy
+
+A push to `main` runs, in order: the tests, the database migrations on the hosted project, the `admin-users` Edge Function deploy, then the static build published to GitHub Pages at `https://cronowod.jony.dev`. A failing step stops everything after it. Pushes to other branches only run the tests.
+
+| Name | Kind | What it is |
+|---|---|---|
+| `SUPABASE_ACCESS_TOKEN` | Secret | Supabase personal access token, lets the CLI link, migrate and deploy |
+| `SUPABASE_DB_PASSWORD` | Secret | Database password of the hosted project |
+| `SUPABASE_PROJECT_ID` | Variable | Project ref of the hosted project |
+| `NUXT_PUBLIC_SUPABASE_URL` | Variable | API URL of the hosted project |
+| `NUXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Variable | Publishable key of the hosted project |
+| `NUXT_PUBLIC_TURNSTILE_SITE_KEY` | Variable | Site key of the Turnstile widget |
+
+The deploy stops before touching the database when any of the four variables is empty.
+
+### Setting up the hosted project
+
+1. Create the Supabase project.
+2. From a Mac, run `supabase link` and `supabase db push --remote` once, so the sign-up hook function exists before the dashboard needs it.
+3. In the dashboard's Auth settings: enable the before-user-created hook `private.allow_only_anonymous_sign_ups` before or together with "Allow new users to sign up", turn anonymous sign-ins on, turn confirm email off, set the minimum password length to 8, enable Turnstile CAPTCHA with the real secret, and set the site URL to `https://cronowod.jony.dev`.
+4. Create the Turnstile widget in Non-interactive or Invisible mode: a TV remote can't click a challenge.
+5. Add the secrets and variables above to the GitHub repo, set the Pages source to "GitHub Actions" and the custom domain to `cronowod.jony.dev`.
+
+Don't use `supabase config push`: it would send the local `site_url` and the always-pass test CAPTCHA secret to the hosted project, so the auth settings only go through the dashboard.
