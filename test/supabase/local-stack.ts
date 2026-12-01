@@ -1,15 +1,14 @@
-import { execFileSync } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 
-const readLocalStackEnv = () => {
-  const output = execFileSync('supabase', ['status', '-o', 'env'], { encoding: 'utf8' })
-  return Object.fromEntries(Array.from(output.matchAll(/^(\w+)="(.*)"$/gm), ([, key, value]) => [key, value]))
+const requireSecretKey = (secretKey: string | undefined) => {
+  if (!secretKey) throw new Error('LOCAL_SUPABASE_SECRET_KEY is empty: copy SECRET_KEY from `npx supabase status` into .env')
+  return secretKey
 }
 
 const API_URL = 'http://127.0.0.1:54321'
 const PUBLISHABLE_KEY = 'sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH'
-const SECRET_KEY = readLocalStackEnv().SECRET_KEY
+const SECRET_KEY = requireSecretKey(process.env.LOCAL_SUPABASE_SECRET_KEY)
 const ADMIN_USERS_URL = `${API_URL}/functions/v1/admin-users`
 const TEST_EMAIL_DOMAIN = 'admin-users.test'
 

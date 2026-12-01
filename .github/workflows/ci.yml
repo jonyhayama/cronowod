@@ -74,6 +74,9 @@ jobs:
       - name: Start the local stack with the Edge Functions
         run: supabase start -x realtime,storage-api,imgproxy,mailpit,postgres-meta,studio,logflare,vector,supavisor
 
+      - name: Pass the local stack's secret key to the tests
+        run: supabase status -o env | sed -n 's/^SECRET_KEY="\(.*\)"$/LOCAL_SUPABASE_SECRET_KEY=\1/p' >> "$GITHUB_ENV"
+
       - name: Test the Edge Functions
         run: npm run supabase:test:functions
 

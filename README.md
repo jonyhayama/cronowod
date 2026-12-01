@@ -16,6 +16,8 @@ npm run dev
 
 `.env.example` holds the local stack's URL and publishable key, which are the same on every machine. The app runs at `http://localhost:3100`. Stop the local Supabase stack with `npm run supabase:stop`.
 
+Only the Edge Function tests need the secret key: after `npm run supabase:start`, copy `SECRET_KEY` from `npx supabase status` into `LOCAL_SUPABASE_SECRET_KEY` in `.env`.
+
 ### CAPTCHA
 
 Sign-ins and sign-ups go through Cloudflare Turnstile. Locally, both env files hold Cloudflare's published always-pass test keys: the site key in `.env` and the secret in `supabase/.env`, which the Supabase CLI reads for `config.toml`. Supabase Auth still checks every token with Cloudflare, so signing in locally needs an internet connection.
