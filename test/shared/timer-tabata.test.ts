@@ -58,13 +58,16 @@ test('shows a rest interval in full at the instant it starts', () => {
   })
 })
 
-test('finishes at the instant the last work interval ends, with no rest after it', () => {
-  assert.deepEqual(readingsAfter(tabata, started, GO_MS, [50_000, 60_000, 79_999]), [
+test('rests after the last round too, and finishes at the instant that rest ends', () => {
+  assert.deepEqual(readingsAfter(tabata, started, GO_MS, [50_000, 60_000, 79_999, 80_000, 87_000, 89_999]), [
     ['rest', 2, 10],
     ['work', 3, 20],
-    ['work', 3, 1]
+    ['work', 3, 1],
+    ['rest', 3, 10],
+    ['rest', 3, 3],
+    ['rest', 3, 1]
   ])
-  assert.deepEqual(timerDisplayOf(tabata, started, GO_MS + 80_000), {
+  assert.deepEqual(timerDisplayOf(tabata, started, GO_MS + 90_000), {
     phase: 'finished',
     round: 3,
     totalRounds: 3,
@@ -75,9 +78,11 @@ test('finishes at the instant the last work interval ends, with no rest after it
   })
 })
 
-test('finishes the default Tabata after 3 minutes 50 seconds', () => {
-  assert.deepEqual(readingsAfter(DEFAULT_TABATA_TIMER, started, GO_MS, [229_999, 230_000]), [
+test('finishes the default Tabata after 4 minutes', () => {
+  assert.deepEqual(readingsAfter(DEFAULT_TABATA_TIMER, started, GO_MS, [229_999, 230_000, 239_999, 240_000]), [
     ['work', 8, 1],
+    ['rest', 8, 10],
+    ['rest', 8, 1],
     ['finished', 8, 0]
   ])
 })

@@ -31,11 +31,10 @@ const amrapSegmentsOf = (timer: AmrapTimer) => countUpSegmentsOf(timer.durationS
 const emomSegmentsOf = (timer: EmomTimer) =>
   roundsOf(timer.rounds).map(round => segmentOf('work', round, timer.intervalSeconds, 'down'))
 
-const tabataRoundSegmentsOf = (timer: TabataTimer, round: number) => {
-  const work = segmentOf('work', round, timer.workSeconds, 'down')
-  const isLastRound = round === timer.rounds
-  return isLastRound ? [work] : [work, segmentOf('rest', round, timer.restSeconds, 'down')]
-}
+const tabataRoundSegmentsOf = (timer: TabataTimer, round: number) => [
+  segmentOf('work', round, timer.workSeconds, 'down'),
+  segmentOf('rest', round, timer.restSeconds, 'down')
+]
 
 const tabataSegmentsOf = (timer: TabataTimer) => roundsOf(timer.rounds).flatMap(round => tabataRoundSegmentsOf(timer, round))
 

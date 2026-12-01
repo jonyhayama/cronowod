@@ -55,7 +55,11 @@ test('beeps short on each of the last 3 seconds of every interval and long when 
     [11_000, 'short'],
     [12_000, 'short'],
     [13_000, 'short'],
-    [14_000, 'long']
+    [14_000, 'long'],
+    [15_000, 'short'],
+    [16_000, 'short'],
+    [17_000, 'short'],
+    [18_000, 'long']
   ])
 })
 
