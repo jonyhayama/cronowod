@@ -64,6 +64,8 @@ A push to `main` runs, in order: the tests, the database migrations on the hoste
 | `NUXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Variable | Publishable key of the hosted project |
 | `NUXT_PUBLIC_TURNSTILE_SITE_KEY` | Variable | Site key of the Turnstile widget |
 
+Scope the access token to the hosted project with Project settings, API keys, API key secrets and Connection pooling read only, plus Edge Functions read and write. GitHub's runners have no IPv6, so `db push` reaches the database through the pooler, and the CLI looks up the pooler's address with the Connection pooling permission. Without it, `link` succeeds silently and `db push` fails with "IPv6 is not supported on your current network".
+
 The deploy stops before touching the database when any of the four variables is empty.
 
 ### Setting up the hosted project
