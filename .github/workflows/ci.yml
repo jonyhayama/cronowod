@@ -141,7 +141,7 @@ jobs:
       - name: Deploy the admin-users Edge Function
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
-        run: supabase functions deploy admin-users --use-api
+        run: supabase functions deploy admin-users --use-api --yes
 
       - name: Generate the static site
         run: npm run generate
